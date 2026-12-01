@@ -1,0 +1,1997 @@
+{
+  "families": [
+    {
+      "id": "uv-flatbed",
+      "tr": "UV Düz Tabla",
+      "en": "UV Flatbed"
+    },
+    {
+      "id": "uv-roll",
+      "tr": "UV Rulodan Ruloya",
+      "en": "UV Roll-to-Roll"
+    },
+    {
+      "id": "uv-hybrid",
+      "tr": "Hibrit UV",
+      "en": "Hybrid UV"
+    },
+    {
+      "id": "dtf",
+      "tr": "Tekstil DTF",
+      "en": "Textile DTF"
+    },
+    {
+      "id": "uv-dtf",
+      "tr": "UV DTF",
+      "en": "UV DTF"
+    },
+    {
+      "id": "eco-solvent",
+      "tr": "Eko Solvent",
+      "en": "Eco-Solvent"
+    },
+    {
+      "id": "sublimation",
+      "tr": "Süblimasyon",
+      "en": "Dye Sublimation"
+    },
+    {
+      "id": "label",
+      "tr": "Dijital Etiket",
+      "en": "Digital Label"
+    },
+    {
+      "id": "specialty",
+      "tr": "Özel Uygulamalar",
+      "en": "Specialty Printing"
+    },
+    {
+      "id": "accessory",
+      "tr": "DTF Ekipmanı",
+      "en": "DTF Equipment"
+    },
+    {
+      "id": "consumable",
+      "tr": "DTF Sarf Malzemeleri",
+      "en": "DTF Consumables"
+    }
+  ],
+  "products": [
+    {
+      "id": "aj-9060x4-uv",
+      "model": "AJ-9060X4 UV",
+      "family": "uv-flatbed",
+      "image": "images/aj-9060x4-uv.webp",
+      "source": {
+        "file": "AIN AJ-9060X4 UV (1).pdf",
+        "page": 2
+      },
+      "sources": [
+        {
+          "file": "AIN AJ-9060X4 UV (1).pdf",
+          "page": 1
+        },
+        {
+          "file": "AIN AJ-9060X4 UV (1).pdf",
+          "page": 4
+        },
+        {
+          "file": "AIN AJ-9060X4 UV (1).pdf",
+          "page": 5
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "CCD kamera ile görsel konumlama sunan UV düz tabla yazıcı.",
+        "en": "UV flatbed printer with CCD visual positioning."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "3 / 4 Epson"
+        },
+        {
+          "tr": "Baskı alanı",
+          "en": "Print area",
+          "value": "900 × 600 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "LED UV"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Kapakta AJ-9060X4 UV, ürün görselinde AJ-9060UV yazıyor. Sipariş kodunu teyit edin. Teknik tabloda ayrıca AJ-9060X3 UV yer alıyor.",
+        "en": "The cover reads AJ-9060X4 UV, while the product image page reads AJ-9060UV. Confirm the order code. The specification table also lists AJ-9060X3 UV."
+      },
+      "scope": "primary",
+      "variants": [
+        "AJ-9060X3 UV",
+        "AJ-9060X4 UV"
+      ]
+    },
+    {
+      "id": "a-6090-uv",
+      "model": "A-6090 UV",
+      "family": "uv-flatbed",
+      "image": "images/a-6090-uv.webp",
+      "source": {
+        "file": "AIN-6090 灰绿色 自动定位.pdf",
+        "page": 2
+      },
+      "sources": [
+        {
+          "file": "AIN-6090 灰绿色 自动定位.pdf",
+          "page": 3
+        },
+        {
+          "file": "AIN-6090 灰绿色 自动定位.pdf",
+          "page": 4
+        },
+        {
+          "file": "AIN-6090 灰绿色 自动定位.pdf",
+          "page": 5
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "UV DTF uygulamalarını da destekleyen çok amaçlı düz tabla UV yazıcı.",
+        "en": "Multipurpose UV flatbed printer that also supports UV DTF applications."
+      },
+      "specs": [
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK + W + Varnish"
+        },
+        {
+          "tr": "Baskı alanı",
+          "en": "Print area",
+          "value": "600 × 900 mm"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 / 3 × I1600-U1 / I3200-U1"
+        },
+        {
+          "tr": "Malzeme kalınlığı",
+          "en": "Media thickness",
+          "value": "≤ 180 mm"
+        },
+        {
+          "tr": "Azami baskı çözünürlüğü",
+          "en": "Maximum print resolution",
+          "value": "2,400 dpi"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Genel katalogdaki AJ-6090UV PRO ile konfigürasyon eşleşmesi teyit edilmeli.",
+        "en": "Confirm the configuration against AJ-6090UV PRO in the series catalog."
+      },
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-2513-uv-aj-2513t-uv",
+      "model": "AJ-2513 UV / AJ-2513T UV",
+      "family": "uv-flatbed",
+      "image": "images/aj-2513-uv-aj-2513t-uv.webp",
+      "source": {
+        "file": "AIN-2513UV-01(3)(1)(3)(1)(1).pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AIN-2513UV-01(3)(1)(3)(1)(1).pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "Ricoh kafa seçenekli çok amaçlı UV düz tabla yazıcı ailesi.",
+        "en": "Multipurpose UV flatbed printer family with Ricoh printhead options."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "Ricoh Gen5 / Gen6 | Epson T3200 (opt.)"
+        },
+        {
+          "tr": "Baskı alanı",
+          "en": "Print area",
+          "value": "2,500 × 1,300 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "LED UV"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": [
+        "AJ-2513 UV",
+        "AJ-2513T UV"
+      ]
+    },
+    {
+      "id": "aj-3220",
+      "model": "AJ-3220",
+      "family": "uv-flatbed",
+      "image": "images/aj-3220.webp",
+      "source": {
+        "file": "AJ-3220UV(1).pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-3220UV(1).pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "Geniş format UV düz tabla yazıcı.",
+        "en": "Large-format UV flatbed printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı alanı",
+          "en": "Print area",
+          "value": "3,200 × 2,000 mm"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "3–12 × Ricoh Gen5"
+        },
+        {
+          "tr": "Malzeme kalınlığı",
+          "en": "Media thickness",
+          "value": "1–100 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "LED UV"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-1602-uv",
+      "model": "AJ-1602 UV",
+      "family": "uv-roll",
+      "image": "images/aj-1602-uv.webp",
+      "source": {
+        "file": "AIN-1602UV(1).pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AIN-1602UV(1).pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "Film ve rulo medyaya UV baskı için kompakt sistem.",
+        "en": "Compact UV printer for film and roll media."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 × I1600-U1 | I3200-U1 (opt.)"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1,600 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK / W + CMYK"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-1902uv",
+      "model": "AJ-1902UV",
+      "family": "uv-roll",
+      "image": "images/aj-1902uv.webp",
+      "source": {
+        "file": "AJ-1902UV.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1902UV.pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 15
+        }
+      ],
+      "summary": {
+        "tr": "1,9 m rulo medya için UV yazıcı.",
+        "en": "UV printer for 1.9 m roll media."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK / W + CMYK (individual brochure)"
+        },
+        {
+          "tr": "Azami baskı çözünürlüğü",
+          "en": "Maximum print resolution",
+          "value": "2,400 dpi"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Genel katalogda neon konfigürasyonu ve farklı kafa seçenekleri var. Satış konfigürasyonunu teyit edin.",
+        "en": "The series catalog shows a neon configuration with different printhead options. Confirm the commercial configuration."
+      },
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-1904e-uv",
+      "model": "AJ-1904E UV",
+      "family": "uv-roll",
+      "image": "images/aj-1904e-uv.webp",
+      "source": {
+        "file": "AJ-1904E UV.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1904E UV.pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 9
+        }
+      ],
+      "summary": {
+        "tr": "Çok katmanlı UV baskı için 1,9 m rulodan ruloya yazıcı.",
+        "en": "1.9 m roll-to-roll printer for multilayer UV printing."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "4 × I3200-U1 | I1600-U1 (opt.)"
+        },
+        {
+          "tr": "Azami baskı çözünürlüğü",
+          "en": "Maximum print resolution",
+          "value": "2,400 dpi"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Genel katalogda AJ-1904UV yazıyor. E varyantı ile eşleşme teyit edilmeli.",
+        "en": "The series catalog uses AJ-1904UV. Confirm whether it corresponds to the E variant."
+      },
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "a-3202-uv-3203-uv-3204-uv",
+      "model": "A-3202 UV / 3203 UV / 3204 UV",
+      "family": "uv-roll",
+      "image": "images/a-3202-uv-3203-uv-3204-uv.webp",
+      "source": {
+        "file": "AIN-3202 3203 3204UV .pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AIN-3202 3203 3204UV .pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 8
+        }
+      ],
+      "summary": {
+        "tr": "3,2 m UV rulo yazıcı serisi.",
+        "en": "3.2 m UV roll printer series."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "3.2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 / 3 / 4 × I3200-U1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": [
+        "A-3202 UV",
+        "A-3203 UV",
+        "A-3204 UV"
+      ]
+    },
+    {
+      "id": "aj-1800h-aj-1800ht",
+      "model": "AJ-1800H / AJ-1800HT",
+      "family": "uv-hybrid",
+      "image": "images/aj-1800h-aj-1800ht.webp",
+      "source": {
+        "file": "AJ-1800H 1800HT (1)(1)(1)(2).pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1800H 1800HT (1)(1)(1)(2).pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "1,8 m hibrit UV yazıcı ailesi.",
+        "en": "1.8 m hybrid UV printer family."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.8 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "Ricoh Gen5 / Gen6 | Epson T3200 (opt.)"
+        },
+        {
+          "tr": "Baskı alanı",
+          "en": "Print area",
+          "value": "1,800 × 1,900 mm"
+        },
+        {
+          "tr": "Malzeme kalınlığı",
+          "en": "Media thickness",
+          "value": "≤ 29 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "LED UV"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": [
+        "AJ-1800H",
+        "AJ-1800HT"
+      ]
+    },
+    {
+      "id": "aj-3200hs",
+      "model": "AJ-3200HS",
+      "family": "uv-hybrid",
+      "image": "images/aj-3200hs.webp",
+      "source": {
+        "file": "AJ-3200HS.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-3200HS.pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "KM1024A kafa altyapılı hibrit UV yazıcı.",
+        "en": "Hybrid UV printer with KM1024A printheads."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "KM1024A"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "≤ 3,200 mm"
+        },
+        {
+          "tr": "Malzeme kalınlığı",
+          "en": "Media thickness",
+          "value": "35 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "UV: CMYK / W"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "dtf-super-6202-6203-6204",
+      "model": "DTF Super 6202 / 6203 / 6204",
+      "family": "dtf",
+      "image": "images/dtf-super-6202-6203-6204.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 2
+      },
+      "sources": [
+        {
+          "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+          "page": 1
+        },
+        {
+          "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+          "page": 3
+        },
+        {
+          "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+          "page": 4
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 6
+        }
+      ],
+      "summary": {
+        "tr": "Tekstil transfer filmi baskısı, tozlama ve kürleme üretim hattı.",
+        "en": "Production line for textile transfer film printing, powdering and curing."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 / 3 / 4 × I3200-A1"
+        },
+        {
+          "tr": "Baskı malzemesi",
+          "en": "Print media",
+          "value": "PET"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Tekil broşür A-6202/6203/6204, genel katalog AJ-6202/6203/6204 kullanıyor. Sipariş kodu teyit edilmeli.",
+        "en": "Individual and series brochures use A- and AJ- prefixes respectively. Confirm the order code."
+      },
+      "scope": "primary",
+      "variants": [
+        "6202",
+        "6203",
+        "6204"
+      ]
+    },
+    {
+      "id": "aj-600e-pro",
+      "model": "AJ-600E Pro",
+      "family": "uv-dtf",
+      "image": "images/aj-600e-pro.webp",
+      "source": {
+        "file": "Ainkjet-600 Pro 灰绿色新外观 (1).pdf",
+        "page": 2
+      },
+      "sources": [
+        {
+          "file": "Ainkjet-600 Pro 灰绿色新外观 (1).pdf",
+          "page": 3
+        },
+        {
+          "file": "Ainkjet-600 Pro 灰绿色新外观 (1).pdf",
+          "page": 4
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 3
+        }
+      ],
+      "summary": {
+        "tr": "AB filme rulodan ruloya baskı yapan UV DTF kristal etiket yazıcı.",
+        "en": "UV DTF crystal label printer for roll-to-roll printing on AB film."
+      },
+      "specs": [
+        {
+          "tr": "Baskı malzemesi",
+          "en": "Print media",
+          "value": "AB film"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK + W + Varnish"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "≤ 600 mm (A-600 Pro)"
+        },
+        {
+          "tr": "Azami baskı çözünürlüğü",
+          "en": "Maximum print resolution",
+          "value": "2,400 dpi (A-600 Pro)"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Genel katalog AJ-600E Pro, dosya adı 600 Pro. 600 Pro ile konfigürasyon eşleşmesi teyit edilmeli. Ayrı broşür s.3 model tablosunda A-600 Pro yazıyor.",
+        "en": "The series catalog uses AJ-600E Pro and the individual filename uses 600 Pro. Confirm that the configurations match. The individual brochure names A-600 Pro in its specification table on page 3."
+      },
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-1602s",
+      "model": "AJ-1602S",
+      "family": "eco-solvent",
+      "image": "images/aj-1602s.webp",
+      "source": {
+        "file": "AJ-1602S(1)(1)(1).pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1602S(1)(1)(1).pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "Çift kafalı eko solvent yazıcı.",
+        "en": "Dual-head eco-solvent printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 × I3200-E1"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1,600 mm"
+        },
+        {
+          "tr": "Azami baskı çözünürlüğü",
+          "en": "Maximum print resolution",
+          "value": "2,400 dpi"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-1902s",
+      "model": "AJ-1902S",
+      "family": "eco-solvent",
+      "image": "images/aj-1902s.webp",
+      "source": {
+        "file": "AJ-1902S.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1902S.pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 9
+        }
+      ],
+      "summary": {
+        "tr": "1,9 m rulo medya için eko solvent yazıcı.",
+        "en": "Eco-solvent printer for 1.9 m roll media."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 × I3200-E1"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK"
+        },
+        {
+          "tr": "Azami baskı çözünürlüğü",
+          "en": "Maximum print resolution",
+          "value": "2,400 dpi"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "a-3202s-a-3204s",
+      "model": "A-3202S / A-3204S",
+      "family": "eco-solvent",
+      "image": "images/a-3202s-a-3204s.webp",
+      "source": {
+        "file": "AIN-3202 3203 3204S .pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AIN-3202 3203 3204S .pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 8
+        }
+      ],
+      "summary": {
+        "tr": "İki veya dört kafalı geniş format eko solvent yazıcı ailesi.",
+        "en": "Wide-format eco-solvent printer family with two- or four-head configurations."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 / 4 × I3200-E1"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "3.2 m"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Dosya adında 3203S geçiyor. Ürün broşürü 3202S ve 3204S gösteriyor. 3203S varyantını ayrıca teyit edin.",
+        "en": "The filename mentions 3203S. The product brochure shows 3202S and 3204S. Confirm the 3203S variant separately."
+      },
+      "scope": "primary",
+      "variants": [
+        "A-3202S",
+        "A-3204S"
+      ]
+    },
+    {
+      "id": "aj-1902tx",
+      "model": "AJ-1902TX",
+      "family": "sublimation",
+      "image": "images/aj-1902tx.webp",
+      "source": {
+        "file": "AJ-1902TX.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1902TX.pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 12
+        }
+      ],
+      "summary": {
+        "tr": "Çift kafalı süblimasyon yazıcı.",
+        "en": "Dual-head dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 × I3200-A1"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-1903tx-aj-1904tx",
+      "model": "AJ-1903TX / AJ-1904TX",
+      "family": "sublimation",
+      "image": "images/aj-1903tx-aj-1904tx.webp",
+      "source": {
+        "file": "AJ-1903TX&1904TX.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1903TX&1904TX.pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 12
+        }
+      ],
+      "summary": {
+        "tr": "Üç veya dört kafalı süblimasyon yazıcı ailesi.",
+        "en": "Dye-sublimation printer family with three- or four-head configurations."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "3 / 4 × I3200-A1"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": [
+        "AJ-1903TX",
+        "AJ-1904TX"
+      ]
+    },
+    {
+      "id": "aj-1904tx-pro",
+      "model": "AJ-1904TX Pro",
+      "family": "sublimation",
+      "image": "images/aj-1904tx-pro.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 12
+      },
+      "sources": [
+        {
+          "file": "AJ-1904TX Pro.pdf",
+          "page": 1
+        },
+        {
+          "file": "AJ-1904TX Pro.pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "Dört kafalı endüstriyel süblimasyon yazıcı.",
+        "en": "Four-head industrial dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "4 × I3200-A1"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı hızı",
+          "en": "Print speed",
+          "value": "110 m²/h (3-pass; 360 × 1,800 dpi, CMYK)"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-1908tx",
+      "model": "AJ-1908TX",
+      "family": "sublimation",
+      "image": "images/aj-1908tx.webp",
+      "source": {
+        "file": "AJ-1908TX 黑灰(1).pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-1908TX 黑灰(1).pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "1,9 m yüksek hızlı süblimasyon yazıcı.",
+        "en": "1.9 m high-speed dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "8 × I3200-A1"
+        },
+        {
+          "tr": "Baskı malzemesi",
+          "en": "Print media",
+          "value": "Heat transfer paper"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-2008tx-plus",
+      "model": "AJ-2008TX Plus",
+      "family": "sublimation",
+      "image": "images/aj-2008tx-plus.webp",
+      "source": {
+        "file": "AJ-2008TX Plus 黑灰_复制.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-2008TX Plus 黑灰_复制.pdf",
+          "page": 2
+        }
+      ],
+      "summary": {
+        "tr": "2 m yüksek hızlı süblimasyon yazıcı.",
+        "en": "2 m high-speed dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "8 × I3200-A1"
+        },
+        {
+          "tr": "Baskı malzemesi",
+          "en": "Print media",
+          "value": "Heat transfer paper"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-330e",
+      "model": "AJ-330E",
+      "family": "label",
+      "image": "images/aj-330e.webp",
+      "source": {
+        "file": "AJ-330E.pdf",
+        "page": 1
+      },
+      "sources": [
+        {
+          "file": "AJ-330E.pdf",
+          "page": 2
+        },
+        {
+          "file": "AIN SERIES PRINTER.pdf",
+          "page": 5
+        }
+      ],
+      "summary": {
+        "tr": "UV veya su bazlı seçenekli dijital etiket yazıcı.",
+        "en": "Digital label printer with UV or water-based configurations."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "I1600-U1 (UV) | I3200-A1"
+        },
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "110–330 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "UV: CMYK / W + CMYK, or water-based"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "primary",
+      "variants": []
+    },
+    {
+      "id": "aj-a301",
+      "model": "AJ-A301",
+      "family": "uv-flatbed",
+      "image": "images/aj-a301.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 4
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Kompakt çok amaçlı UV düz tabla yazıcı.",
+        "en": "Compact multipurpose UV flatbed printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "1 × I3200HD"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-606-max",
+      "model": "AJ-606 MAX",
+      "family": "dtf",
+      "image": "images/aj-606-max.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 7
+      },
+      "sources": [],
+      "summary": {
+        "tr": "600 mm tekstil transfer sistemi.",
+        "en": "600 mm textile transfer system."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "600 mm"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-1912tx-plus",
+      "model": "AJ-1912TX Plus",
+      "family": "sublimation",
+      "image": "images/aj-1912tx-plus.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 11
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Endüstriyel süblimasyon yazıcı.",
+        "en": "Industrial dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "12 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-1301tx",
+      "model": "AJ-1301TX",
+      "family": "sublimation",
+      "image": "images/aj-1301tx.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 13
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Süblimasyon numune baskısı için tek kafalı yazıcı.",
+        "en": "Single-head dye-sublimation proofing printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "1 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-6800t-uv",
+      "model": "AJ-6800T UV",
+      "family": "uv-roll",
+      "image": "images/aj-6800t-uv.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 14
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Endüstriyel LED UV mürekkep püskürtmeli yazıcı.",
+        "en": "Industrial LED UV inkjet printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "Epson T3200"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-360c",
+      "model": "AJ-360C",
+      "family": "specialty",
+      "image": "images/aj-360c.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 16
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Silindirik ürünler için 360° renkli baskı sistemi.",
+        "en": "360° color printing system for cylindrical objects."
+      },
+      "specs": [
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "4 × Ricoh G6"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-s580",
+      "model": "AJ-S580",
+      "family": "specialty",
+      "image": "images/aj-s580.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 17
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Çok katmanlı, dokulu endüstriyel baskı sistemi.",
+        "en": "Industrial multilayer texture printing system."
+      },
+      "specs": [],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "dtf-powder-shaker",
+      "model": "DTF Powder Shaker",
+      "family": "accessory",
+      "image": "images/dtf-powder-shaker.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 5
+      },
+      "sources": [
+        {
+          "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+          "page": 4
+        }
+      ],
+      "summary": {
+        "tr": "Film üzerinde transfer tozunu uygulayan ve kürleyen ünite.",
+        "en": "Unit for applying and curing transfer powder on film."
+      },
+      "specs": [
+        {
+          "tr": "Besleme gerilimi",
+          "en": "Supply voltage",
+          "value": "220 V"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "as100",
+      "model": "AS100",
+      "family": "accessory",
+      "image": "images/as100.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 8
+      },
+      "sources": [],
+      "summary": {
+        "tr": "DTF hattı için bağımsız yağ dumanı filtresi.",
+        "en": "Standalone oil-fume filter for DTF production."
+      },
+      "specs": [
+        {
+          "tr": "Besleme gerilimi",
+          "en": "Supply voltage",
+          "value": "220 V"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "as50",
+      "model": "AS50",
+      "family": "accessory",
+      "image": "images/as50.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 8
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Kompakt yağ dumanı filtresi.",
+        "en": "Compact oil-fume filter."
+      },
+      "specs": [
+        {
+          "tr": "Besleme gerilimi",
+          "en": "Supply voltage",
+          "value": "220 V"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Aynı sayfada başlık ve tablo AS50, açıklama JS50 yazıyor.",
+        "en": "The title and table use AS50; the paragraph uses JS50."
+      },
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "double-station-heat-press",
+      "model": "Double-station Heat Press",
+      "family": "accessory",
+      "image": "images/double-station-heat-press.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 9
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Çift istasyonlu elektrikli ısı transfer presi.",
+        "en": "Double-station electric heat-transfer press."
+      },
+      "specs": [],
+      "status": "verified",
+      "notes": null,
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "6090ct",
+      "model": "6090CT",
+      "family": "accessory",
+      "image": "images/6090ct.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 10
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Esnek malzemeler için dijital kesim makinesi.",
+        "en": "Digital cutting machine for flexible materials."
+      },
+      "specs": [],
+      "status": "verified",
+      "notes": null,
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "808-dtf-max",
+      "model": "808 DTF MAX",
+      "family": "dtf",
+      "image": "images/808-dtf-max.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 7
+      },
+      "sources": [],
+      "summary": {
+        "tr": "800 mm tekstil DTF baskı sistemi.",
+        "en": "800 mm textile DTF printing system."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "800 mm"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "8 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "a2-dtf-max",
+      "model": "A2 DTF MAX",
+      "family": "dtf",
+      "image": "images/a2-dtf-max.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 7
+      },
+      "sources": [],
+      "summary": {
+        "tr": "420 mm tekstil DTF baskı sistemi.",
+        "en": "420 mm textile DTF printing system."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "420 mm"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "a3-dtf-max",
+      "model": "A3 DTF MAX",
+      "family": "dtf",
+      "image": "images/a3-dtf-max.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 7
+      },
+      "sources": [],
+      "summary": {
+        "tr": "300 mm tekstil DTF baskı sistemi.",
+        "en": "300 mm textile DTF printing system."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "300 mm"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "a301dtf",
+      "model": "A301DTF",
+      "family": "dtf",
+      "image": "images/a301dtf.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 7
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Su bazlı mürekkeple 300 mm DTF baskı.",
+        "en": "300 mm DTF printing with water-based ink."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "300 mm"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "1 × F1080"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "a3-uv-dtf",
+      "model": "A3 UV DTF",
+      "family": "uv-dtf",
+      "image": "images/a3-uv-dtf.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 7
+      },
+      "sources": [],
+      "summary": {
+        "tr": "300 mm UV DTF baskı sistemi.",
+        "en": "300 mm UV DTF printing system."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "300 mm"
+        },
+        {
+          "tr": "Mürekkep",
+          "en": "Ink",
+          "value": "CMYK + W + V"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-3202tx-aj-3203tx-aj-3204tx",
+      "model": "AJ-3202TX / AJ-3203TX / AJ-3204TX",
+      "family": "sublimation",
+      "image": "images/aj-3202tx-aj-3203tx-aj-3204tx.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 8
+      },
+      "sources": [],
+      "summary": {
+        "tr": "3,2 m süblimasyon yazıcı ailesi.",
+        "en": "3.2 m dye-sublimation printer family."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "3.2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 / 3 / 4 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": [
+        "AJ-3202TX",
+        "AJ-3203TX",
+        "AJ-3204TX"
+      ]
+    },
+    {
+      "id": "aj-3202pf-aj-3203pf-aj-3204pf",
+      "model": "AJ-3202PF / AJ-3203PF / AJ-3204PF",
+      "family": "sublimation",
+      "image": "images/aj-3202pf-aj-3203pf-aj-3204pf.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 8
+      },
+      "sources": [],
+      "summary": {
+        "tr": "3,2 m doğrudan süblimasyon yazıcı ailesi.",
+        "en": "3.2 m direct sublimation printer family."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "3.2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "2 / 3 / 4 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": [
+        "AJ-3202PF",
+        "AJ-3203PF",
+        "AJ-3204PF"
+      ]
+    },
+    {
+      "id": "aj-1904s",
+      "model": "AJ-1904S",
+      "family": "eco-solvent",
+      "image": "images/aj-1904s.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 9
+      },
+      "sources": [],
+      "summary": {
+        "tr": "1,9 m dört kafalı eko solvent yazıcı.",
+        "en": "1.9 m four-head eco-solvent printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "4 × I3200-E1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-1903uv",
+      "model": "AJ-1903UV",
+      "family": "uv-roll",
+      "image": "images/aj-1903uv.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 9
+      },
+      "sources": [],
+      "summary": {
+        "tr": "1,9 m çok katmanlı UV rulo yazıcı.",
+        "en": "1.9 m multilayer UV roll printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "3 × I3200-U1 | I1600-U1 (opt.)"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-1904uv",
+      "model": "AJ-1904UV",
+      "family": "uv-roll",
+      "image": "images/aj-1904uv.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 9
+      },
+      "sources": [
+        {
+          "file": "AJ-1904E UV.pdf",
+          "page": 1
+        }
+      ],
+      "summary": {
+        "tr": "1,9 m çok katmanlı UV rulo yazıcı.",
+        "en": "1.9 m multilayer UV roll printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "4 × I3200-U1 | I1600-U1 (opt.)"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "AJ-1904E UV ile eşleşmesi doğrulanana kadar bu kayıt aday üründür.",
+        "en": "This record remains a candidate pending reconciliation with AJ-1904E UV."
+      },
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-1906s-aj-1908s-pro",
+      "model": "AJ-1906S / AJ-1908S Pro",
+      "family": "sublimation",
+      "image": "images/aj-1906s-aj-1908s-pro.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 11
+      },
+      "sources": [],
+      "summary": {
+        "tr": "1,9 m endüstriyel süblimasyon yazıcı ailesi.",
+        "en": "1.9 m industrial dye-sublimation printer family."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "6 / 8 × Epson S3200"
+        }
+      ],
+      "status": "review",
+      "notes": {
+        "tr": "Birleşik katalog kodundaki Pro son ekinin hangi varyantlara ait olduğunu teyit edin.",
+        "en": "Confirm which variants carry the Pro suffix in the combined catalog name."
+      },
+      "scope": "series",
+      "variants": [
+        "AJ-1906S",
+        "AJ-1908S Pro"
+      ]
+    },
+    {
+      "id": "aj-2216tx-plus",
+      "model": "AJ-2216TX Plus",
+      "family": "sublimation",
+      "image": "images/aj-2216tx-plus.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 11
+      },
+      "sources": [],
+      "summary": {
+        "tr": "2,2 m endüstriyel süblimasyon yazıcı.",
+        "en": "2.2 m industrial dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "2.2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "16 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-2008tx-pro-aj-2016tx-pro",
+      "model": "AJ-2008TX Pro / AJ-2016TX Pro",
+      "family": "sublimation",
+      "image": "images/aj-2008tx-pro-aj-2016tx-pro.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 11
+      },
+      "sources": [],
+      "summary": {
+        "tr": "2 m endüstriyel süblimasyon yazıcı ailesi.",
+        "en": "2 m industrial dye-sublimation printer family."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "8 / 16 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": [
+        "AJ-2008TX Pro",
+        "AJ-2016TX Pro"
+      ]
+    },
+    {
+      "id": "aj-3208tx-pro",
+      "model": "AJ-3208TX Pro",
+      "family": "sublimation",
+      "image": "images/aj-3208tx-pro.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 11
+      },
+      "sources": [],
+      "summary": {
+        "tr": "3,2 m endüstriyel süblimasyon yazıcı.",
+        "en": "3.2 m industrial dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "3.2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "8 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-3216tx-plus",
+      "model": "AJ-3216TX Plus",
+      "family": "sublimation",
+      "image": "images/aj-3216tx-plus.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 11
+      },
+      "sources": [],
+      "summary": {
+        "tr": "3,2 m endüstriyel süblimasyon yazıcı.",
+        "en": "3.2 m industrial dye-sublimation printer."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "3.2 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "16 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "aj-1904txq",
+      "model": "AJ-1904TXQ",
+      "family": "sublimation",
+      "image": "images/aj-1904txq.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 12
+      },
+      "sources": [],
+      "summary": {
+        "tr": "Havalı mil sarım sistemine sahip 1,9 m süblimasyon yazıcı.",
+        "en": "1.9 m dye-sublimation printer with an air-shaft take-up system."
+      },
+      "specs": [
+        {
+          "tr": "Baskı genişliği",
+          "en": "Print width",
+          "value": "1.9 m"
+        },
+        {
+          "tr": "Baskı kafası",
+          "en": "Printhead",
+          "value": "4 × I3200-A1"
+        }
+      ],
+      "status": "verified",
+      "notes": null,
+      "scope": "series",
+      "variants": []
+    },
+    {
+      "id": "dtf-pigment-ink",
+      "model": "DTF Pigment Ink",
+      "family": "consumable",
+      "image": "images/dtf-pigment-ink.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 7
+      },
+      "sources": [
+        {
+          "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+          "page": 6
+        }
+      ],
+      "summary": {
+        "tr": "Tekstil DTF transfer baskı mürekkebi.",
+        "en": "Ink for textile DTF transfer printing."
+      },
+      "specs": [],
+      "status": "verified",
+      "notes": null,
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "dtf-pet-film",
+      "model": "DTF PET Film",
+      "family": "consumable",
+      "image": "images/dtf-pet-film.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 7
+      },
+      "sources": [
+        {
+          "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+          "page": 6
+        }
+      ],
+      "summary": {
+        "tr": "DTF tekstil transferi için PET film.",
+        "en": "PET film for DTF textile transfer."
+      },
+      "specs": [],
+      "status": "verified",
+      "notes": null,
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "dtf-hot-melt-powder",
+      "model": "DTF Hot Melt Powder",
+      "family": "consumable",
+      "image": "images/dtf-hot-melt-powder.webp",
+      "source": {
+        "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+        "page": 7
+      },
+      "sources": [
+        {
+          "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+          "page": 6
+        }
+      ],
+      "summary": {
+        "tr": "Tekstil transfer filmi için sıcak eriyen yapıştırıcı toz.",
+        "en": "Hot-melt adhesive powder for textile transfer film."
+      },
+      "specs": [],
+      "status": "verified",
+      "notes": null,
+      "scope": "accessory",
+      "variants": []
+    },
+    {
+      "id": "aj-6090uv-pro",
+      "model": "AJ-6090UV PRO",
+      "family": "uv-flatbed",
+      "image": "images/aj-6090uv-pro.webp",
+      "source": {
+        "file": "AIN SERIES PRINTER.pdf",
+        "page": 2
+      },
+      "sources": [
+        {
+          "file": "AIN-6090 灰绿色 自动定位.pdf",
+          "page": 3
+        }
+      ],
+      "summary": {
+        "tr": "UV düz tabla serisinde UV DTF uygulamalarıyla sunulan yazıcı.",
+        "en": "UV flatbed printer shown with UV DTF applications."
+      },
+      "specs": [],
+      "status": "review",
+      "notes": {
+        "tr": "A-6090 UV ile eşleşmesi doğrulanana kadar bu kayıt aday üründür.",
+        "en": "This record remains a candidate pending reconciliation with A-6090 UV."
+      },
+      "scope": "series",
+      "variants": []
+    }
+  ]
+}
