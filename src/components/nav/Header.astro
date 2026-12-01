@@ -8,9 +8,10 @@ export interface Props {
   locale: Locale;
   routeKey: RouteKey;
   routeExtra?: Partial<Record<Locale, string[]>>;
+  brochureCatalog?: boolean;
 }
 
-const { locale, routeKey, routeExtra = {} } = Astro.props;
+const { locale, routeKey, routeExtra = {}, brochureCatalog = false } = Astro.props;
 const other: Locale = locale === 'tr' ? 'en' : 'tr';
 
 const NAV = [
@@ -23,6 +24,8 @@ const NAV = [
 ] as const;
 
 const current = Astro.url.pathname;
+const quoteLabel = brochureCatalog ? (locale === 'tr' ? 'Teklif talebi' : 'Quote request') : t('getQuote', locale);
+const navigation = brochureCatalog ? NAV.filter(item => item.key !== 'inks' && item.key !== 'service') : NAV;
 const isActive = (href: string) => current === href || current.startsWith(href);
 
 const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
@@ -46,7 +49,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 
     <nav class="site-header__nav" aria-label={t('menu', locale)}>
       <ul role="list">
-        {NAV.map((item) => (
+        {navigation.map((item) => (
           <li data-accent={item.accent}>
             <a
               class="link link--accent"
@@ -61,11 +64,11 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     </nav>
 
     <div class="site-header__actions">
-      <a class="site-header__tel mono" href={`tel:${SITE.contact.phone.e164}`}>
+      {!brochureCatalog && <a class="site-header__tel mono" href={`tel:${SITE.contact.phone.e164}`}>
         {SITE.contact.phone.display[locale]}
-      </a>
+      </a>}
 
-      <a
+      {!brochureCatalog && <a
         class="site-header__icon"
         href={wa}
         target="_blank"
@@ -78,10 +81,10 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
             d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.94 1.34-.5.04-.98.22-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.13-.14-.19-1.13-1.5-1.13-2.87 0-1.36.71-2.03.96-2.31.25-.28.55-.35.73-.35h.52c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47l-.42.49c-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.66-.17 1.34Z"
           />
         </svg>
-      </a>
+      </a>}
 
       <a class="btn site-header__cta" data-accent="cyan" href={path('quote', locale)}>
-        {t('getQuote', locale)}
+        {quoteLabel}
       </a>
 
       <a
@@ -116,7 +119,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 <div class="mobile-nav" id="mobile-nav" data-ground="ink" data-open="false" hidden>
   <nav class="shell" aria-label={t('menu', locale)}>
     <ul role="list">
-      {NAV.map((item) => (
+      {navigation.map((item) => (
         <li data-accent={item.accent}>
           <a href={path(item.key, locale)}>
             <span>{t(item.label, locale)}</span>
@@ -127,11 +130,11 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     </ul>
     <div class="mobile-nav__foot">
       <a class="btn btn--outline" data-accent="cyan" href={path('quote', locale)}>
-        {t('getQuote', locale)}
+        {quoteLabel}
       </a>
-      <a class="mono" href={`tel:${SITE.contact.phone.e164}`}>
+      {!brochureCatalog && <a class="mono" href={`tel:${SITE.contact.phone.e164}`}>
         {SITE.contact.phone.display[locale]}
-      </a>
+      </a>}
     </div>
   </nav>
 </div>
@@ -270,11 +273,11 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     transition: transform var(--d-base) var(--e-out);
   }
 
-  [data-nav-open='true'] .site-header__burger-bar:first-child {
+  .site-header__burger[aria-expanded='true'] .site-header__burger-bar:nth-child(2) {
     transform: translateY(3.25px) rotate(45deg);
   }
 
-  [data-nav-open='true'] .site-header__burger-bar:last-child {
+  .site-header__burger[aria-expanded='true'] .site-header__burger-bar:last-child {
     transform: translateY(-3.25px) rotate(-45deg);
   }
 

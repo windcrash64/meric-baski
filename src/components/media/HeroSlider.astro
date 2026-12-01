@@ -30,6 +30,7 @@ export interface HeroSlide {
   body: string;
   href: string;
   alt: string;
+  specs?: { label: string; value: string }[];
 }
 
 export interface Props {
@@ -41,18 +42,22 @@ export interface Props {
 
 const { slides, locale, heading, intro } = Astro.props;
 const tr = locale === 'tr';
+const brochure = slides[0]?.specs !== undefined;
 ---
 
-<section class="hero" data-ground="paper" data-accent="cyan" data-hero aria-labelledby="hero-title">
+<section class:list={['hero', { 'brochure-hero': brochure }]} data-ground="paper" data-accent="cyan" data-hero aria-labelledby="hero-title">
   <div class="shell hero__grid">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__h1">{heading}</h1>
-      <p class="hero__intro muted">{intro}</p>
+      {intro && <p class="hero__intro muted">{intro}</p>}
 
       <div class="hero__slides">
         {slides.map((slide, i) => (
           <article
             class="hero__slide"
+            id={`hero-slide-${i}`}
+            role="tabpanel"
+            aria-labelledby={`hero-tab-${i}`}
             data-hero-slide
             data-active={i === 0 ? 'true' : 'false'}
             aria-hidden={i === 0 ? undefined : 'true'}
@@ -63,6 +68,9 @@ const tr = locale === 'tr';
               {slide.model.split(' ').map((w, n) => <>{n > 0 ? ' ' : ''}<span>{w}</span></>)}
             </h2>
             <p class="hero__body">{slide.body}</p>
+            {slide.specs?.length && <dl class="model-specs">
+              {slide.specs.map(spec => <div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}
+            </dl>}
             <a class="btn" href={slide.href}>
               {tr ? 'Ürünü İncele' : 'View product'}
               <span class="btn__arrow" aria-hidden="true">→</span>
@@ -73,8 +81,8 @@ const tr = locale === 'tr';
 
       <div class="hero__controls">
         <div class="hero__dots" role="tablist" aria-label={t('carousel', locale)}>
-          {slides.map((slide) => (
-            <button type="button" role="tab" data-hero-dot aria-selected="false" aria-label={slide.model}>
+          {slides.map((slide, i) => (
+            <button type="button" role="tab" id={`hero-tab-${i}`} aria-controls={`hero-slide-${i}`} tabindex={i === 0 ? 0 : -1} data-hero-dot aria-selected={i === 0} aria-label={slide.model}>
               <span class="visually-hidden">{slide.model}</span>
             </button>
           ))}
@@ -91,15 +99,15 @@ const tr = locale === 'tr';
 
     <div class="hero__media" data-ground="panel" aria-hidden="false">
       {slides.map((slide, i) => (
-        <div class="hero__frame" data-hero-frame data-active={i === 0 ? 'true' : 'false'}>
-          <Picture
+        <div class="hero__frame" data-hero-frame data-active={i === 0 ? 'true' : 'false'} aria-hidden={i !== 0}>
+          {brochure ? <img src={slide.image} alt={slide.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /> : <Picture
             src={slide.image}
             alt={slide.alt}
             ratio="none"
             graded={false}
             priority={i === 0}
             sizes="(min-width: 1024px) 56vw, 100vw"
-          />
+          />}
         </div>
       ))}
 

@@ -1,0 +1,54 @@
+---
+import HeroSlider from '../src/components/media/HeroSlider.astro';
+import { printSamples } from './print-samples';
+import { catalog, imageUrl, route, specValue } from './catalog';
+import type { Locale } from '../src/config/site';
+import './home.css';
+
+const {locale} = Astro.props as {locale: Locale};
+const tr = locale === 'tr';
+const featuredIds = ['aj-3220', 'aj-606-max', 'aj-330e', 'aj-6800t-uv'];
+const featured = featuredIds.map(id => {
+  const product = catalog.products.find(p => p.id === id);
+  if (!product?.image || product.status !== 'verified') throw new Error('Missing illustrated, verified model: ' + id);
+  return product;
+});
+const families = new Map(catalog.families.map(f => [f.id, f]));
+const slides = featured.map(p => ({
+  image: imageUrl(p), alt: p.model, model: p.model,
+  eyebrow: families.get(p.family)![locale],
+  body: p.summary[locale], href: route(locale, 'product', p.id),
+  specs: p.specs.slice(0, 2).map(spec => ({ label: spec[locale], value: specValue(spec.value, locale) })),
+}));
+const list = route(locale, 'list');
+---
+<HeroSlider slides={slides} locale={locale} heading={tr ? 'Endüstriyel dijital baskı sistemleri' : 'Industrial digital printing systems'} intro="" />
+<section class="home-apps shell" aria-labelledby="apps-title">
+  <div class="section-intro">
+    <h2 id="apps-title">{tr ? 'Kullanım alanları' : 'Applications'}</h2>
+    <a href={route(locale,'applications')}>{tr ? 'Tüm uygulamalar' : 'All applications'} <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="application-links">
+    {printSamples.map(sample => <a href={route(locale, 'product', sample.productId) + (tr ? '#uygulama-ornegi' : '#application-sample')} data-accent={sample.accent}>
+      <div class="sample-thumbnail"><img src={sample.image} alt={sample.caption[locale]} loading="lazy" decoding="async" /></div>
+      <div class="sample-label">
+        <span>{sample.title[locale]}</span>
+        <small>{sample.brochure} · {tr ? 's.' : 'p.'} {sample.page}</small>
+      </div>
+      <span class="sample-arrow" aria-hidden="true">↗</span>
+    </a>)}
+  </div>
+</section>
+<section class="home-directory" data-ground="bone" aria-labelledby="family-title">
+  <div class="shell family-layout">
+    <div class="family-label">
+      <h2 id="family-title">{tr ? 'Ürün aileleri' : 'Product families'}</h2>
+      <a href={list}>{tr ? 'Makine kataloğu' : 'Machine catalogue'} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="family-index">
+      {catalog.families.map(f => <a href={list + '?family=' + f.id}><span>{f[locale]}</span>
+        <span class="mono">{catalog.products.filter(p => p.family === f.id).length} {tr ? 'ürün' : 'items'}</span>
+      </a>)}
+    </div>
+  </div>
+</section>

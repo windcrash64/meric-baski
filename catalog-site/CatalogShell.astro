@@ -1,0 +1,80 @@
+---
+import Header from '../src/components/nav/Header.astro';
+import Logo from '../src/components/ui/Logo.astro';
+import { SITE, type Locale } from '../src/config/site';
+import { route, type CatalogRoute } from './catalog';
+import '../src/styles/tokens.css';
+import '../src/styles/base.css';
+import '../src/styles/layout.css';
+import '../src/styles/motion.css';
+import './catalog-shell.css';
+
+interface Props {
+  locale: Locale;
+  kind: CatalogRoute;
+  id?: string;
+  title: string;
+  description: string;
+  missing?: boolean;
+}
+const { locale, kind, id, title, description, missing = false } = Astro.props;
+const tr = locale === 'tr';
+const other = tr ? 'en' : 'tr';
+const oldKeys = { home:'home', list:'machines', product:'machines', applications:'applications', company:'about', quote:'quote', contact:'contact' } as const;
+const url = (lang: Locale) => new URL(route(lang, kind, id), SITE.url).href;
+const links = [
+  { key: 'list', text: tr ? 'Makine kataloğu' : 'Machine catalogue' },
+  { key: 'applications', text: tr ? 'Uygulamalar' : 'Applications' },
+  { key: 'company', text: tr ? 'Kurumsal' : 'Company' },
+  { key: 'contact', text: tr ? 'İletişim' : 'Contact' },
+] as const;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title} | Maven</title>
+    <meta name="description" content={description} />
+    {missing ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={url(locale)} />
+      <link rel="alternate" hreflang={locale} href={url(locale)} />
+      <link rel="alternate" hreflang={other} href={url(other)} />
+      <link rel="alternate" hreflang="x-default" href={url('tr')} />
+      <meta property="og:url" content={url(locale)} />
+    </>}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | Maven'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/img/og/default.png', SITE.url).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/img/og/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <noscript><style is:inline>
+      .hero__controls, .hero__edge, .site-header__burger { display: none !important; }
+      .catalog-jump { display: block; padding: .7rem var(--page-margin); font-size: .95rem; }
+    </style></noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{tr ? 'İçeriğe geç' : 'Skip to content'}</a>
+    <Header locale={locale} routeKey={oldKeys[kind]} routeExtra={id ? { tr: [id], en: [id] } : {}} brochureCatalog />
+    <noscript><a class="catalog-jump" href={route(locale, 'list')}>{tr ? 'Makine kataloğu' : 'Machine catalogue'}</a></noscript>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="catalog-footer" data-ground="ink">
+      <div class="shell catalog-footer__inner">
+        <a href={route(locale, 'home')} aria-label="Maven"><Logo height={27} /></a>
+        <span>{tr ? 'Dijital baskı sistemleri' : 'Digital printing systems'}</span>
+        <nav aria-label={tr ? 'Alt menü' : 'Footer navigation'}>
+          {links.map(link => <a href={route(locale, link.key)}>{link.text}</a>)}
+        </nav>
+        <a class="footer-quote" href={route(locale, 'quote')}>{tr ? 'Teklif talebi' : 'Quote request'} <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+    <script>
+      import { boot } from '../src/scripts/enhance';
+      import '../maven-update/maven-client.mjs';
+      boot();
+    </script>
+  </body>
+</html>

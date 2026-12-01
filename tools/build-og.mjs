@@ -53,7 +53,7 @@ function card(logo) {
   ${logoBlock.markup}
   <text x="600" y="${214 + logoBlock.height + 78}" text-anchor="middle"
         font-family="Archivo, Helvetica, Arial, sans-serif" font-size="32" font-weight="400"
-        letter-spacing="0.01em" fill="#9AA0A6">Dijital baskı makineleri, mürekkepleri ve teknik servis</text>
+        letter-spacing="0.01em" fill="#9AA0A6">Dijital baskı sistemleri</text>
   <rect x="0" y="616" width="400" height="14" fill="#0081D2"/>
   <rect x="400" y="616" width="400" height="14" fill="#E30161"/>
   <rect x="800" y="616" width="400" height="14" fill="#FFE305"/>

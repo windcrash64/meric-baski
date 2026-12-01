@@ -1,11 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 
 import { SITE } from './src/config/site.js';
 
 export default defineConfig({
   site: SITE.url,
+  srcDir: './catalog-site',
   output: 'static',
 
   // One canonical URL shape. Must agree with vercel.json's trailingSlash.
@@ -35,10 +35,4 @@ export default defineConfig({
     },
   },
 
-  integrations: [
-    sitemap({
-      i18n: { defaultLocale: 'tr', locales: { tr: 'tr-TR', en: 'en-US' } },
-      filter: (page) => !page.includes('/tesekkurler/') && !page.includes('/thank-you/'),
-    }),
-  ],
 });

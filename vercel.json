@@ -70,5 +70,5 @@
       ]
     }
   ],
-  "buildCommand": "npm run build && node tools/build-maven-overlay.mjs"
+  "buildCommand": "npm run build"
 }

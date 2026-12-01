@@ -1,0 +1,345 @@
+---
+import type { Locale } from '../src/config/site';
+import ApplicationIcon from '../src/components/ui/ApplicationIcon.astro';
+import { catalog, imageUrl, route, specValue, type CatalogProduct, type CatalogRoute } from './catalog';
+import './interior.css';
+import { printSamples } from './print-samples';
+
+interface Props {
+  locale: Locale;
+  kind: Exclude<CatalogRoute, 'home'>;
+  product?: CatalogProduct | null;
+}
+
+const { locale, kind, product } = Astro.props;
+const tr = locale === 'tr';
+const t = (turkish: string, english: string) => tr ? turkish : english;
+const family = product ? catalog.families.find(({ id }) => id === product.family) : undefined;
+const productImage = product ? imageUrl(product) : '';
+const sample = printSamples.find(item => item.productId === product?.id);
+const familyUrl = (id: string) => `${route(locale, 'list')}?family=${encodeURIComponent(id)}`;
+const quoteUrl = product ? `${route(locale, 'quote')}?model=${encodeURIComponent(product.id)}` : route(locale, 'quote');
+
+const applications = [
+  {
+    family: 'uv-flatbed', accent: 'cyan', icon: 'signage',
+    title: t('Rijit yüzeylere baskı', 'Printing on rigid substrates'),
+    description: t(
+      'Tabela ve levha işleri için düz tabla UV modellerini baskı alanına göre inceleyin.',
+      'Compare UV flatbed print areas for signage and sheet work.',
+    ),
+  },
+  {
+    family: 'uv-roll', accent: 'cyan', icon: 'vehicle',
+    title: t('Rulo malzemeye baskı', 'Printing on roll media'),
+    description: t(
+      'Rulodan ruloya UV modellerini baskı genişliği ve kafa seçeneklerine göre karşılaştırın.',
+      'Compare roll-to-roll UV models by print width and printhead options.',
+    ),
+  },
+  {
+    family: 'dtf', accent: 'magenta', icon: 'textile',
+    title: t('Tekstile film transferi', 'Film transfer for textiles'),
+    description: t(
+      'Tekstil DTF modellerinin film genişliklerini ve baskı kafası seçeneklerini inceleyin.',
+      'Review film widths and printhead options for textile DTF models.',
+    ),
+  },
+  {
+    family: 'uv-dtf', accent: 'magenta', icon: 'industrial',
+    title: t('UV film transferi', 'UV film transfer'),
+    description: t(
+      'Ürün dekorasyonu ve etiket işleri için UV DTF modellerini inceleyin.',
+      'Explore UV DTF models for product decoration and label work.',
+    ),
+  },
+  {
+    family: 'sublimation', accent: 'yellow', icon: 'textile',
+    title: t('Süblimasyon transferi', 'Dye sublimation transfer'),
+    description: t(
+      'Süblimasyon modellerini baskı genişliği ve kafa seçeneklerine göre karşılaştırın.',
+      'Compare dye sublimation models by print width and printhead options.',
+    ),
+  },
+  {
+    family: 'label', accent: 'yellow', icon: 'packaging',
+    title: t('Dijital etiket baskısı', 'Digital label printing'),
+    description: t(
+      'Dijital etiket baskı makinelerini ve katalogdaki teknik özelliklerini inceleyin.',
+      'Explore digital label presses and their published specifications.',
+    ),
+  },
+] as const;
+
+const brochurePages = new Map<string, Set<number>>();
+if (product) {
+  for (const source of [product.source, ...product.sources]) {
+    if (!source?.file) continue;
+    const pages = brochurePages.get(source.file) ?? new Set<number>();
+    if (source.page) pages.add(source.page);
+    brochurePages.set(source.file, pages);
+  }
+}
+
+const sourceLabel = (filename: string, model: string) => {
+  if (/^AIN SERIES PRINTER\./i.test(filename)) return t('AIN Seri Makineler Kataloğu', 'AIN Series Printer Catalogue');
+  if (/^AIN DTF SUPER/i.test(filename)) return t('AIN DTF Super Kataloğu', 'AIN DTF Super Catalogue');
+  return t(`${model} teknik broşürü`, `${model} technical brochure`);
+};
+
+const arrow = '↗';
+---
+
+{kind === 'list' && (
+  <section class="mvn-interior mvn-catalog">
+    <div class="mvn-interior-shell">
+      <header class="mvn-interior-heading">
+        <h1>{t('Makine kataloğu', 'Machine catalogue')}</h1>
+        <p class="mvn-interior-meta">
+          {t(`${catalog.products.length} ürün · ${catalog.families.length} aile`, `${catalog.products.length} products · ${catalog.families.length} families`)}
+        </p>
+      </header>
+      <div class="mvn-catalog-filters">
+        <label>
+          <span>{t('Model ara', 'Find a model')}</span>
+          <input type="search" data-search placeholder={t('Örn. AJ-3220', 'E.g. AJ-3220')} aria-controls="mvn-catalog-results" />
+        </label>
+        <label>
+          <span>{t('Ürün ailesi', 'Product family')}</span>
+          <select data-filter aria-controls="mvn-catalog-results">
+            <option value="">{t('Tüm aileler', 'All families')}</option>
+            {catalog.families.map(({ id, ...labels }) => <option value={id}>{labels[locale]}</option>)}
+          </select>
+        </label>
+      </div>
+      <p class="mvn-catalog-empty" data-empty role="status" hidden>
+        {t('Eşleşen ürün bulunamadı. Farklı bir model adı veya ürün ailesi deneyin.', 'No matching products. Try another model name or product family.')}
+      </p>
+      <ul class="mvn-catalog-grid" id="mvn-catalog-results" role="list">
+        {catalog.products.map((item) => {
+          const familyName = catalog.families.find(({ id }) => id === item.family)?.[locale] ?? '';
+          const src = imageUrl(item);
+          const measure = item.status === 'verified'
+            ? item.specs.find(spec => spec.tr === 'Baskı alanı' || spec.tr === 'Baskı genişliği')
+            : undefined;
+          return (
+            <li class="mvn-catalog-card" data-family={item.family} data-term={[item.model, familyName, item.summary[locale], ...item.variants].join(' ')}>
+              <a href={route(locale, 'product', item.id)}>
+                <div class="mvn-catalog-photo">
+                  {src && <img src={src} alt="" loading="lazy" decoding="async" />}
+                </div>
+                <div class="mvn-catalog-card-copy">
+                  <span class="mvn-interior-meta">{familyName}</span>
+                  <h2>{item.model}</h2>
+                  {measure && <span class="mvn-card-measure">{measure[locale]} <b>{specValue(measure.value, locale)}</b></span>}
+                  <span class="mvn-card-arrow" aria-hidden="true">{arrow}</span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+
+{kind === 'product' && product && (
+  <article class="mvn-interior mvn-product">
+    <div class="mvn-interior-shell">
+      <nav class="mvn-product-breadcrumb" aria-label={t('Sayfa yolu', 'Breadcrumb')}>
+        <a href={route(locale, 'list')}>{t('Makine kataloğu', 'Machine catalogue')}</a>
+        {family && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={familyUrl(family.id)}>{family[locale]}</a>
+          </>
+        )}
+      </nav>
+      <div class="mvn-product-intro">
+        <header class="mvn-product-copy">
+          <h1>{product.model}</h1>
+          <p>{product.summary[locale]}</p>
+          <a class="mvn-interior-button" href={quoteUrl}>
+            {t('Teklif talebi hazırla', 'Prepare a quote request')} <span aria-hidden="true">{arrow}</span>
+          </a>
+        </header>
+        {productImage && (
+          <figure class="mvn-product-photo">
+            <img src={productImage} alt={product.model} fetchpriority="high" decoding="async" />
+          </figure>
+        )}
+      </div>
+      {sample && <section class="mvn-product-details mvn-sample" id={tr ? 'uygulama-ornegi' : 'application-sample'}>
+        <div>
+          <h2>{t('Uygulama örneği', 'Application example')}</h2>
+          <p>{sample.caption[locale]}</p>
+        </div>
+        <figure>
+          <img src={sample.image} alt={sample.caption[locale]} loading="lazy" decoding="async" />
+          <figcaption>{sample.brochure} {t('üretici broşürü', 'manufacturer brochure')} · {tr ? 's.' : 'p.'} {sample.page}</figcaption>
+        </figure>
+      </section>}
+      <section class="mvn-product-details" aria-labelledby="mvn-specs-heading">
+        <h2 id="mvn-specs-heading">{t('Teknik özellikler', 'Specifications')}</h2>
+        <div class="mvn-spec-content">
+          {product.notes?.[locale] && (
+            <aside class="mvn-product-note">
+              <strong>{product.status === 'review' ? t('Konfigürasyon notu', 'Configuration note') : t('Ürün notu', 'Product note')}</strong>
+              <p>{product.notes[locale]}</p>
+            </aside>
+          )}
+          {product.variants.length > 1 && (
+            <dl class="mvn-product-variants">
+              <dt>{t('Model seçenekleri', 'Model variants')}</dt>
+              <dd>{product.variants.join(' / ')}</dd>
+            </dl>
+          )}
+          {product.specs.length > 0 ? (
+            <table class="mvn-spec-table" aria-labelledby="mvn-specs-heading">
+              <tbody>
+                {product.specs.map((spec) => (
+                  <tr>
+                    <th scope="row">{spec[locale]}</th>
+                    <td>{specValue(spec.value, locale)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p class="mvn-product-source">{t('Kaynakta teknik özellik tablosu bulunmuyor.', 'The source does not include a specification table.')}</p>
+          )}
+          {brochurePages.size > 0 && (
+            <ul class="mvn-product-sources" aria-label={t('Katalog kaynakları', 'Catalogue sources')} role="list">
+              {[...brochurePages].map(([filename, pages]) => (
+                <li>
+                  {sourceLabel(filename, product.model)}
+                  {pages.size > 0 && ` · ${t('s.', 'p.')} ${[...pages].sort((a, b) => a - b).join(', ')}`}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </div>
+  </article>
+)}
+
+{kind === 'applications' && (
+  <section class="mvn-interior">
+    <div class="mvn-interior-shell">
+      <header class="mvn-interior-heading">
+        <div>
+          <h1>{t('Uygulamalar', 'Applications')}</h1>
+          <p>{t('Baskı işinize uygun teknolojiyi ve ilgili modelleri inceleyin.', 'Find the printing process and models for your work.')}</p>
+        </div>
+      </header>
+      <div class="mvn-application-grid">
+        {applications.filter(({ family }) => catalog.families.some(({ id }) => id === family)).map((application) => (
+          <article class="mvn-application-card" data-accent={application.accent}>
+            <a href={familyUrl(application.family)}>
+              <span class="mvn-application-card-top">
+                <ApplicationIcon name={application.icon} size={30} />
+                <span class="mvn-card-arrow" aria-hidden="true">{arrow}</span>
+              </span>
+              <h2>{application.title}</h2>
+              <p>{application.description}</p>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{kind === 'company' && (
+  <section class="mvn-interior">
+    <div class="mvn-interior-shell">
+      <header class="mvn-interior-heading">
+        <div>
+          <h1>{t('Kurumsal', 'Company')}</h1>
+          <p>{t('Maven, endüstriyel dijital baskı makinelerini, DTF ekipmanlarını ve sarf malzemelerini bir araya getirir. Ürün sayfalarında teknik özelliklere ve üretici broşürü referanslarına yer verilir.', 'Maven brings together industrial digital printing machines, DTF equipment and consumables. Product pages include specifications and manufacturer brochure references.')}</p>
+        </div>
+      </header>
+      <section class="mvn-product-details mvn-company-families">
+        <h2>{t('Ürün grupları', 'Product families')}</h2>
+        <ul class="mvn-family-links" role="list">
+          {catalog.families.map((item) => (
+            <li>
+              <a href={familyUrl(item.id)}>
+                {item[locale]} <span aria-hidden="true">{arrow}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </section>
+)}
+
+{kind === 'contact' && (
+  <section class="mvn-interior" data-accent="yellow">
+    <div class="mvn-interior-shell">
+      <header class="mvn-interior-heading">
+        <div>
+          <h1>{t('İletişim', 'Contact')}</h1>
+          <p>{t('Fiyat, teslim süresi ve kurulum bilgisi için model seçerek paylaşabileceğiniz bir teklif talebi hazırlayın.', 'Select a model to prepare a quote request for pricing, lead time and installation.')}</p>
+        </div>
+      </header>
+      <div class="mvn-contact-actions">
+        <a class="mvn-interior-button" href={route(locale, 'quote')}>
+          {t('Teklif talebi hazırla', 'Prepare a quote request')} <span aria-hidden="true">{arrow}</span>
+        </a>
+        <a class="mvn-interior-link" href={route(locale, 'list')}>
+          {t('Makine kataloğu', 'Machine catalogue')} <span aria-hidden="true">{arrow}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+{kind === 'quote' && (
+  <section class="mvn-interior" data-accent="yellow">
+    <div class="mvn-interior-shell">
+      <header class="mvn-interior-heading">
+        <div>
+          <h1>{t('Teklif talebi', 'Quote request')}</h1>
+          <p>{t('Modeli seçin, talep metnini düzenleyin ve paylaşmak için kopyalayın.', 'Choose a model, edit the request and copy it to share.')}</p>
+        </div>
+      </header>
+      <div class="mvn-request">
+        <label>
+          <span>{t('Ürün', 'Product')}</span>
+          <select data-model>
+            <option value="">{t('Ürün seçin', 'Select a product')}</option>
+            {catalog.families.map((group) => (
+              <optgroup label={group[locale]}>
+                {catalog.products.filter((item) => item.family === group.id).map((item) => <option value={item.id}>{item.model}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{t('Talep metni', 'Request text')}</span>
+          <textarea
+            rows="5"
+            data-request
+            data-template={t(
+              'Merhaba, {model} için fiyat, teslim süresi ve kurulum bilgisi rica ediyorum.',
+              'Hello, I would like pricing, lead time and installation details for {model}.',
+            )}
+          ></textarea>
+        </label>
+        <div class="mvn-request-actions">
+          <button class="mvn-interior-button" type="button" data-copy disabled>{t('Metni kopyala', 'Copy text')}</button>
+          <p
+            role="status"
+            data-copy-status
+            data-ok={t('Kopyalandı.', 'Copied.')}
+            data-error={t('Seçili metni elle kopyalayabilirsiniz.', 'Copy the selected text manually.')}
+          ></p>
+        </div>
+        <noscript><p>{t('Talep metnini bu alana yazıp elle kopyalayabilirsiniz.', 'You can write your request here and copy it manually.')}</p></noscript>
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,33 @@
+---
+import CatalogShell from '../CatalogShell.astro';
+import Home from '../Home.astro';
+import Interior from '../Interior.astro';
+import { publicPages } from '../public-pages';
+import { legacyPaths } from '../legacy';
+import { catalog, type CatalogRoute } from '../catalog';
+import type { Locale } from '../../src/config/site';
+
+export function getStaticPaths() {
+  return [
+    ...publicPages().map(p => ({ params: { slug: p.path.slice(1,-1) || undefined }, props: p })),
+    ...legacyPaths().map(p => ({ params: { slug: p.slug }, props: { redirect: p.href } })),
+  ];
+}
+const { locale = 'tr', kind = 'home', id, redirect } = Astro.props as { locale?: Locale; kind?: CatalogRoute; id?: string; redirect?: string };
+if (redirect) return Astro.redirect(redirect, 301);
+const tr = locale === 'tr';
+const product = id ? catalog.products.find(p => p.id === id) : undefined;
+const titles = {
+  home: tr ? 'Dijital baskı sistemleri' : 'Digital printing systems',
+  list: tr ? 'Makine kataloğu' : 'Machine catalogue',
+  applications: tr ? 'Kullanım alanları' : 'Applications',
+  company: tr ? 'Kurumsal' : 'Company',
+  contact: tr ? 'İletişim' : 'Contact',
+  quote: tr ? 'Teklif talebi' : 'Quote request',
+  product: product?.model || '',
+};
+const description = product?.summary?.[locale] || (tr ? 'Maven dijital baskı kataloğunda makineleri, uygulama alanlarını ve üretici broşürlerindeki teknik özellikleri inceleyin.' : 'Explore digital printing equipment, applications and manufacturer specifications in the Maven catalogue.');
+---
+<CatalogShell {locale} {kind} {id} title={titles[kind]} {description}>
+  {kind === 'home' ? <Home {locale} /> : <Interior {locale} {kind} {product} />}
+</CatalogShell>
