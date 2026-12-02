@@ -108,6 +108,7 @@ function mount(root: HTMLElement) {
   viewer.addEventListener('error', () => {
     // Leave the poster in place; a broken canvas is worse than a still image.
     progress?.setAttribute('hidden', '');
+    delete root.dataset.mvReady;
     viewer.remove();
     root.dataset.mvFailed = 'true';
   });

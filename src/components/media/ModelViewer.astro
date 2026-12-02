@@ -108,7 +108,7 @@ const mb = bytes ? (bytes / 1024 / 1024).toFixed(1).replace('.', locale === 'tr'
   // Kept in the component so a page without a 3D model ships none of this.
   import { mountModelViewers } from '../../scripts/model-viewer.ts';
 
-  document.addEventListener('astro:page-load', mountModelViewers);
+  mountModelViewers();
 </script>
 
 <style>
@@ -282,4 +282,9 @@ const mb = bytes ? (bytes / 1024 / 1024).toFixed(1).replace('.', locale === 'tr'
     opacity: 1;
     transform: none;
   }
+</style>
+
+<style>
+  .mv:not([data-mv-ready='true']) .mv__bar {display:none;}
+  .mv [hidden] {display:none;}
 </style>

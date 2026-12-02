@@ -9,9 +9,10 @@ export interface Props {
   routeKey: RouteKey;
   routeExtra?: Partial<Record<Locale, string[]>>;
   brochureCatalog?: boolean;
+  alternateHref?: string;
 }
 
-const { locale, routeKey, routeExtra = {}, brochureCatalog = false } = Astro.props;
+const { locale, routeKey, routeExtra = {}, alternateHref, brochureCatalog = false } = Astro.props;
 const other: Locale = locale === 'tr' ? 'en' : 'tr';
 
 const NAV = [
@@ -25,7 +26,7 @@ const NAV = [
 
 const current = Astro.url.pathname;
 const quoteLabel = brochureCatalog ? (locale === 'tr' ? 'Teklif talebi' : 'Quote request') : t('getQuote', locale);
-const navigation = brochureCatalog ? NAV.filter(item => item.key !== 'inks' && item.key !== 'service') : NAV;
+const navigation = NAV;
 const isActive = (href: string) => current === href || current.startsWith(href);
 
 const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
@@ -89,7 +90,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 
       <a
         class="site-header__lang mono"
-        href={switchLocale(routeKey, other, routeExtra)}
+        href={alternateHref ?? switchLocale(routeKey, other, routeExtra)}
         hreflang={other}
         lang={other}
         aria-label={t(other === 'en' ? 'switchToEnglish' : 'switchToTurkish', locale)}

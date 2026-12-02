@@ -1,54 +1,71 @@
 ---
 import HeroSlider from '../src/components/media/HeroSlider.astro';
+import RailHead from '../src/components/ui/RailHead.astro';
+import ApplicationIcon from '../src/components/ui/ApplicationIcon.astro';
+import ChannelStrip from '../src/components/product/ChannelStrip.astro';
 import { printSamples } from './print-samples';
-import { catalog, imageUrl, route, specValue } from './catalog';
+import { studios, studioImage } from './studio';
+import { sectors, serviceSteps } from './guide';
+import { catalog, route, imageUrl } from './catalog';
 import type { Locale } from '../src/config/site';
 import './home.css';
 
-const {locale} = Astro.props as {locale: Locale};
-const tr = locale === 'tr';
-const featuredIds = ['aj-3220', 'aj-606-max', 'aj-330e', 'aj-6800t-uv'];
-const featured = featuredIds.map(id => {
-  const product = catalog.products.find(p => p.id === id);
-  if (!product?.image || product.status !== 'verified') throw new Error('Missing illustrated, verified model: ' + id);
-  return product;
-});
-const families = new Map(catalog.families.map(f => [f.id, f]));
-const slides = featured.map(p => ({
-  image: imageUrl(p), alt: p.model, model: p.model,
-  eyebrow: families.get(p.family)![locale],
-  body: p.summary[locale], href: route(locale, 'product', p.id),
-  specs: p.specs.slice(0, 2).map(spec => ({ label: spec[locale], value: specValue(spec.value, locale) })),
+const {locale} = Astro.props as {locale:Locale};
+const t = (tr:string,en:string)=>locale==='tr'?tr:en;
+const slides = await Promise.all(studios.map(async s => {
+  const family = catalog.families.find(f=>f.id===s.family)!;
+  return {...await studioImage(s.art), alt:t('Temsili makine çizimi','Illustrative machine rendering'),
+    model:family[locale], eyebrow:t('Makine ailesi','Machine family'), body:s[locale], href:route(locale,'family',family.id)};
 }));
-const list = route(locale, 'list');
+const machineFamilies = catalog.families.filter(f=> !['accessory','consumable'].includes(f.id));
+const accents = ['cyan','magenta','yellow'];
 ---
-<HeroSlider slides={slides} locale={locale} heading={tr ? 'Endüstriyel dijital baskı sistemleri' : 'Industrial digital printing systems'} intro="" />
-<section class="home-apps shell" aria-labelledby="apps-title">
-  <div class="section-intro">
-    <h2 id="apps-title">{tr ? 'Kullanım alanları' : 'Applications'}</h2>
-    <a href={route(locale,'applications')}>{tr ? 'Tüm uygulamalar' : 'All applications'} <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="application-links">
-    {printSamples.map(sample => <a href={route(locale, 'product', sample.productId) + (tr ? '#uygulama-ornegi' : '#application-sample')} data-accent={sample.accent}>
-      <div class="sample-thumbnail"><img src={sample.image} alt={sample.caption[locale]} loading="lazy" decoding="async" /></div>
-      <div class="sample-label">
-        <span>{sample.title[locale]}</span>
-        <small>{sample.brochure} · {tr ? 's.' : 'p.'} {sample.page}</small>
-      </div>
-      <span class="sample-arrow" aria-hidden="true">↗</span>
-    </a>)}
+<HeroSlider {slides} {locale} heading={t('Dijital baskı makineleri, mürekkep ve sarf malzemeleri.','Digital printing machines, inks and consumables.')} intro={t('UV, eko solvent, DTF ve süblimasyon baskı sistemleri.','UV, eco-solvent, DTF and dye sublimation systems.')} familyStudio />
+<section class="section section--ruled" data-ground="paper">
+  <div class="shell grid">
+    <div class="section__label"><a class="eyebrow index-label" href={route(locale,'applications')}>{t('Uygulamalar','Applications')} ↗</a></div>
+    <div class="section__body" data-rail-group>
+      <h2>{t('Kullanım alanları','Applications')}</h2>
+      <p class="lead muted">{t('Basılacak malzemeye ve bitmiş ürüne göre makine seçimi.','Select a process by substrate and finished product.')}</p>
+      <RailHead {locale}/>
+      <ul class="tiles sector-tiles" role="list" data-rail>{sectors.map((s,i)=><li data-accent={accents[i%3]}><a href={route(locale,'sector',s.key)}><ApplicationIcon name={s.key}/><span>{s.title[locale]}</span><b aria-hidden="true">→</b></a></li>)}</ul>
+    </div>
   </div>
 </section>
-<section class="home-directory" data-ground="bone" aria-labelledby="family-title">
-  <div class="shell family-layout">
-    <div class="family-label">
-      <h2 id="family-title">{tr ? 'Ürün aileleri' : 'Product families'}</h2>
-      <a href={list}>{tr ? 'Makine kataloğu' : 'Machine catalogue'} <span aria-hidden="true">↗</span></a>
+<section class="section section--ruled" data-ground="paper">
+  <div class="shell grid">
+    <div class="section__label"><a class="eyebrow index-label" href={route(locale,'list')}>{t('Makine kataloğu','Machine catalogue')} ↗</a></div>
+    <div class="section__body" data-rail-group><h2>{t('Baskı makineleri','Printing machines')}</h2>
+      <RailHead {locale}/>
+      <ul class="cards family-cards" role="list" data-rail>{machineFamilies.map(f=>{
+        const group=catalog.products.filter(p=>p.family===f.id);
+        const lead=group.find(p=>p.status==='verified' && p.image) || group[0];
+        return <li><a href={route(locale,'family',f.id)}><img loading="lazy" src={imageUrl(lead)} alt="" width="320" height="160"/><div><h3>{f[locale]}</h3><small>{group.length} {t('kayıt','entries')}</small></div></a></li>;
+      })}</ul>
     </div>
-    <div class="family-index">
-      {catalog.families.map(f => <a href={list + '?family=' + f.id}><span>{f[locale]}</span>
-        <span class="mono">{catalog.products.filter(p => p.family === f.id).length} {tr ? 'ürün' : 'items'}</span>
-      </a>)}
+  </div>
+</section>
+<section class="section" data-ground="bone">
+  <div class="shell grid">
+    <div class="section__label"><a class="eyebrow index-label" href={route(locale,'inks')}>{t('Mürekkep ve sarf','Inks and supplies')} ↗</a></div>
+    <div class="section__body"><h2>{t('Mürekkep ve renk kanalları','Inks and colour channels')}</h2>
+      <p class="lead muted">{t('Dört proses rengine ek olarak bazı UV sistemlerinde beyaz ve vernik kanalları bulunur.','Selected UV systems add white and varnish channels to the four process colours.')}</p>
+      <ChannelStrip {locale} channels={['C','M','Y','K','W','Cl'].map(code=>({code,sku:''}))} showSku={false}/>
+      <div class="index-actions"><a href={route(locale,'compatibility')}>{t('Modele göre mürekkep uyumu','Ink compatibility by model')} →</a><a href={route(locale,'inks')}>{t('DTF sarf malzemeleri','DTF consumables')} →</a></div>
+    </div>
+  </div>
+</section>
+<section class="section section--ruled" data-ground="paper">
+  <div class="shell grid"><div class="section__label"><span class="eyebrow">{t('Baskı örnekleri','Print samples')}</span></div><div class="section__body">
+    <h2>{t('Baskıdan çıkan işler','Printed applications')}</h2>
+    <div class="sample-row">{printSamples.map(s=><a href={route(locale,'product',s.productId)+(locale==='tr'?'#uygulama-ornegi':'#application-sample')}><figure class="sample-thumbnail"><img src={s.image} alt={s.caption[locale]} loading="lazy"/></figure><strong>{s.caption[locale]}</strong><small>{s.brochure} · {t('broşür s.','brochure p.')} {s.page}</small></a>)}</div>
+  </div></div>
+</section>
+<section class="section support-band" data-ground="ink">
+  <div class="shell grid"><div class="section__label"><a class="eyebrow index-label" href={route(locale,'service')}>{t('Teknik servis','Technical service')} ↗</a></div>
+    <div class="section__body"><h2>{t('Kurulum ve teknik destek','Installation and technical support')}</h2>
+      <div class="support-list">{serviceSteps.map((s,i)=><a href={route(locale,'service')+'#'+['setup','print','care'][i]}>{s.title[locale]} <span>→</span></a>)}</div>
+      <a class="support-docs" href={route(locale,'documents')}>{t('Tüm teknik föyler','All technical sheets')} ↗</a>
     </div>
   </div>
 </section>

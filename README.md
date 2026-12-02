@@ -17,10 +17,12 @@ Vercel, `claude/dijital-baski-website-9563dx` dalında `npm run build` çalışt
 
 ## Katalog ve tasarım
 
-- Güncel sayfalar `catalog-site/`, üretici verileri ve WebP görselleri `maven-update/catalog/` içindedir. Her kart ve ürün sayfası aynı katalog kaydındaki modeli, görseli ve teknik kaynağı kullanır. Ana sayfa sürgüsü doğrulanmış modeller arasından seçilir.
+- Güncel sayfalar `catalog-site/`, üretici verileri ve WebP görselleri `maven-update/catalog/` içindedir. Her kart ve ürün sayfası aynı katalog kaydındaki modeli, görseli ve teknik kaynağı kullanır. Ana sayfa sürgüsü dört makine ailesinin özgün temsili stüdyo çizimlerini gösterir. Aile sayfasındaki 3B inceleme ile modele ait gerçek ürün fotoğrafı ayrı sunulur.
 - Önceki taslağın başlığı, logosu, ürün sürgüsü, ikonları ve temel stilleri `src/components/` ve `src/styles/` içinden kullanılır. Archivo başlık ve gövde metnini, IBM Plex Mono teknik değerleri taşır. CMYK renkleri uygulama bağlantılarını ve seçili durumu ayırır.
 - Masaüstünde ürün ve teknik bilgi yan yana durur. Telefonda önce kırpılmamış makine görünür. Sürgüde önceki, sonraki ve duraklat kontrolleri bulunur. Hareket azaltma tercihinde otomatik geçiş durur.
-- Ürün bağlantıları Türkçede `/makineler/<id>/`, İngilizcede `/en/machines/<id>/` biçimini korur. Eski taslaktaki ürün ve aile bağlantıları `catalog-site/legacy.ts` üzerinden güncel kataloğa yönlenir.
+- Ürün bağlantıları Türkçede `/makineler/<id>/`, İngilizcede `/en/machines/<id>/` biçimini korur. Önceki aile ve sektör adresleri doğrudan içerik sunar. Katalogda bulunmayan eski ürün kodları ilgili güncel bölüme yönlenir.
 - Teklif sayfası, ziyaretçinin düzenleyip kopyalayabildiği bir talep metni üretir. Şirketin doğrulayacağı iletişim kanalları, Ainkjet yetkisi ve alt marka adı yayımlanacak metni belirler.
 
 `src/content/`, önceki taslak sayfaları ve Blender varlıkları tarihsel tasarım çalışmasını içerir. Teknik görsel ve ürün özellikleri için güncel kataloğu kullanın.
+
+[Tasarım yöntemi ve yeni proje başlangıç metni](docs/tasarim/web-tasarim-ilkeleri.md) · [Sektör karşılaştırması](docs/research/09-urun-sunumu.md)

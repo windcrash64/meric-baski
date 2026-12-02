@@ -1,5 +1,6 @@
 import { LOCALES } from '../src/config/site';
 import { FAMILY_ROUTE, INK_FAMILY_ROUTE, path } from '../src/i18n/routes';
+import { inkGuides } from './guide';
 import brochure from '../maven-update/catalog/catalog.json';
 import { route } from './catalog';
 
@@ -26,42 +27,35 @@ const legacyInkIds = {
   auxiliary: ['md-film-600', 'md-pwd-170', 'mi-910-flush', 'mi-920-primer'],
 } satisfies Record<keyof typeof INK_FAMILY_ROUTE, string[]>;
 
-const legacyApplications = ['signage', 'packaging', 'interior', 'industrial', 'textile', 'vehicle'] as const;
 const activeFamilies = new Set(brochure.families.map(({ id }) => id));
 
 export function legacyPaths(): Array<{ slug: string; href: string }> {
   return LOCALES.flatMap((locale) => {
     const add = (source: string, href: string) => ({ slug: source.slice(1, -1), href });
     const list = route(locale, 'list');
-    const company = route(locale, 'company');
 
     const machinePaths = (Object.keys(FAMILY_ROUTE) as Array<keyof typeof FAMILY_ROUTE>).flatMap((family) => {
       const oldRoute = FAMILY_ROUTE[family];
-      const target = activeFamilies.has(family) ? `${list}?family=${encodeURIComponent(family)}` : list;
+      const target = activeFamilies.has(family) ? route(locale, 'family', family) : list;
       return [
-        add(path(oldRoute, locale), target),
+        ...(activeFamilies.has(family) ? [] : [add(path(oldRoute, locale),target)]),
         ...legacyMachineIds[family].map((model) => add(path(oldRoute, locale, [model]), target)),
       ];
     });
 
     const inkPaths = (Object.keys(INK_FAMILY_ROUTE) as Array<keyof typeof INK_FAMILY_ROUTE>).flatMap((family) => {
       const oldRoute = INK_FAMILY_ROUTE[family];
+      const target = inkGuides.some(g=>g.id === family) ? route(locale,'inkFamily',family) : route(locale,'inks');
       return [
-        add(path(oldRoute, locale), list),
-        ...legacyInkIds[family].map((model) => add(path(oldRoute, locale, [model]), list)),
+        ...(inkGuides.some(g=>g.id === family) ? [] : [add(path(oldRoute, locale),target)]),
+        ...legacyInkIds[family].map((model) => add(path(oldRoute, locale, [model]), target)),
       ];
     });
 
     return [
       ...machinePaths,
-      add(path('inks', locale), list),
       ...inkPaths,
-      ...legacyApplications.map((sector) => add(path(`applications.${sector}`, locale), route(locale, 'applications'))),
-      add(path('service', locale), route(locale, 'contact')),
       add(path('thanks', locale), route(locale, 'quote')),
-      add(path('privacy', locale), company),
-      add(path('cookies', locale), company),
-      add(path('terms', locale), company),
     ];
   });
 }

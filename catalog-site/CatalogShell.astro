@@ -20,13 +20,12 @@ interface Props {
 const { locale, kind, id, title, description, missing = false } = Astro.props;
 const tr = locale === 'tr';
 const other = tr ? 'en' : 'tr';
-const oldKeys = { home:'home', list:'machines', product:'machines', applications:'applications', company:'about', quote:'quote', contact:'contact' } as const;
+const oldKeys = { privacy:'privacy', cookies:'cookies', terms:'terms', inkFamily:'inks', family:'machines', sector:'applications', inks:'inks', service:'service', compatibility:'compatibility', documents:'documents', home:'home', list:'machines', product:'machines', applications:'applications', company:'about', quote:'quote', contact:'contact' } as const;
 const url = (lang: Locale) => new URL(route(lang, kind, id), SITE.url).href;
-const links = [
-  { key: 'list', text: tr ? 'Makine kataloğu' : 'Machine catalogue' },
-  { key: 'applications', text: tr ? 'Uygulamalar' : 'Applications' },
-  { key: 'company', text: tr ? 'Kurumsal' : 'Company' },
-  { key: 'contact', text: tr ? 'İletişim' : 'Contact' },
+const footerGroups = [
+  {title:tr ? 'Ürünler' : 'Products', items:[['list',tr?'Makine kataloğu':'Machine catalogue'],['inks',tr?'Mürekkep ve sarf':'Inks and supplies'],['applications',tr?'Kullanım alanları':'Applications']]},
+  {title:tr ? 'Teknik bilgi' : 'Technical information', items:[['compatibility',tr?'Mürekkep uyumu':'Ink compatibility'],['documents',tr?'Teknik föyler':'Technical sheets'],['service',tr?'Teknik servis':'Service']]},
+  {title:'Maven',items:[['company',tr?'Kurumsal':'Company'],['contact',tr?'İletişim':'Contact'],['quote',tr?'Teklif talebi':'Quote request']]},
 ] as const;
 ---
 <!doctype html>
@@ -58,18 +57,15 @@ const links = [
   </head>
   <body>
     <a class="skip-link" href="#main">{tr ? 'İçeriğe geç' : 'Skip to content'}</a>
-    <Header locale={locale} routeKey={oldKeys[kind]} routeExtra={id ? { tr: [id], en: [id] } : {}} brochureCatalog />
+    <Header locale={locale} routeKey={oldKeys[kind]} alternateHref={route(other, kind, id)} routeExtra={id ? { tr: [id], en: [id] } : {}} brochureCatalog />
     <noscript><a class="catalog-jump" href={route(locale, 'list')}>{tr ? 'Makine kataloğu' : 'Machine catalogue'}</a></noscript>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="catalog-footer" data-ground="ink">
       <div class="shell catalog-footer__inner">
-        <a href={route(locale, 'home')} aria-label="Maven"><Logo height={27} /></a>
-        <span>{tr ? 'Dijital baskı sistemleri' : 'Digital printing systems'}</span>
-        <nav aria-label={tr ? 'Alt menü' : 'Footer navigation'}>
-          {links.map(link => <a href={route(locale, link.key)}>{link.text}</a>)}
-        </nav>
-        <a class="footer-quote" href={route(locale, 'quote')}>{tr ? 'Teklif talebi' : 'Quote request'} <span aria-hidden="true">↗</span></a>
+        <div class="footer-identity"><a href={route(locale,'home')} aria-label="Maven"><Logo height={27}/></a><p>{tr?'Dijital baskı sistemleri':'Digital printing systems'}</p><a href="https://maven-baski-sistemleri.vercel.app/" hreflang="tr">{tr?'Ürün markamız · Baskı Sistemleri':'Our brand · Baskı Sistemleri'} ↗</a></div>
+        {footerGroups.map(g=><nav aria-label={g.title}><strong>{g.title}</strong>{g.items.map(([key,label])=><a href={route(locale,key)}>{label}</a>)}</nav>)}
       </div>
+      <nav class="shell footer-legal" aria-label={tr?'Site bilgileri':'Site information'}>{[['privacy',tr?'Veri kullanımı':'Data use'],['cookies',tr?'Çerezler':'Cookies'],['terms',tr?'Katalog kullanımı':'Catalogue use']].map(([key,label])=><a href={route(locale,key as CatalogRoute)}>{label}</a>)}</nav>
     </footer>
     <script>
       import { boot } from '../src/scripts/enhance';
