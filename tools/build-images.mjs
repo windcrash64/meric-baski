@@ -25,6 +25,8 @@ const LADDERS = {
   stage: [480, 768, 1200, 1800],
   card: [400, 640, 960],
   thumb: [200, 400],
+  // Vendor product photos from catalogue/images: 359 px to 1600 px wide.
+  catalogue: [400, 640, 960, 1400],
 };
 
 const QUALITY = { avif: 55, webp: 74, jpeg: 78 };
@@ -157,8 +159,12 @@ async function build(file, { role = 'machine', dest, crop }) {
   const results = [];
   const emitted = [];
 
-  for (const w of widths) {
-    if (meta.width && w > meta.width * 1.05) continue; // never upscale
+  // Never upscale; but a 359 px catalogue picture is smaller than the first
+  // rung, so it gets one rung at its own width rather than none.
+  const rungs = widths.filter((w) => !(meta.width && w > meta.width * 1.05));
+  if (!rungs.length && meta.width) rungs.push(meta.width);
+
+  for (const w of rungs) {
     emitted.push(w);
     const resized = src.clone().resize({ width: w, withoutEnlargement: true });
     for (const [fmt, opts] of [
@@ -206,8 +212,22 @@ async function main() {
     jobs.push({ file, role: rel.includes('hero') ? 'hero' : 'card', dest: path.posix.join('photo', stem) });
   }
 
+  // Vendor product pictures. One file per catalogue product; the id is the
+  // file name, and the page asks the manifest for "catalogue/<id>".
+  const catDir = path.join(ROOT, 'catalogue', 'images');
+  if (existsSync(catDir)) {
+    for (const entry of await readdir(catDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !/.(webp|png|jpe?g)$/i.test(entry.name)) continue;
+      jobs.push({
+        file: path.join(catDir, entry.name),
+        role: 'catalogue',
+        dest: path.posix.join('catalogue', entry.name.replace(/.[^.]+$/, '')),
+      });
+    }
+  }
+
   if (!jobs.length) {
-    console.log('no source images found under assets/renders or assets/photos');
+    console.log('no source images found under assets/renders, assets/photos or catalogue/images');
     return;
   }
 

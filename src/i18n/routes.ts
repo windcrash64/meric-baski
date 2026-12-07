@@ -14,13 +14,11 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from '../config/site';
 
 export type RouteKey =
   | 'home'
-  | 'machines' | 'machines.uvFlatbed' | 'machines.uvHybrid' | 'machines.ecoSolvent'
-  | 'machines.dtf' | 'machines.sublimation' | 'machines.uvdtf' | 'machines.cutting'
-  | 'machines.specs' | 'machines.compare'
-  | 'inks' | 'inks.uv' | 'inks.uvled' | 'inks.uvdtf' | 'inks.ecoSolvent' | 'inks.solvent'
-  | 'inks.sublimation' | 'inks.dtf' | 'inks.textile'
-  | 'inks.printheads' | 'inks.spares' | 'inks.auxiliaries'
-  | 'compatibility'
+  | 'machines' | 'machines.uvFlatbed' | 'machines.uvHybrid' | 'machines.uvRoll' | 'machines.uvdtf'
+  | 'machines.dtf' | 'machines.textile' | 'machines.ecoSolvent' | 'machines.label'
+  | 'machines.specialty' | 'machines.dtfAccessory' | 'machines.cuttingTable'
+  | 'machines.compare'
+  | 'inks'
   | 'applications' | 'applications.signage' | 'applications.packaging'
   | 'applications.interior' | 'applications.industrial' | 'applications.textile'
   | 'applications.vehicle'
@@ -37,28 +35,18 @@ export const ROUTES = {
   machines: { tr: 'makineler', en: 'machines' },
   'machines.uvFlatbed': { tr: 'uv-flatbed-baski-makineleri', en: 'uv-flatbed-printers' },
   'machines.uvHybrid': { tr: 'uv-hibrit-baski-makineleri', en: 'uv-hybrid-printers' },
-  'machines.ecoSolvent': { tr: 'eko-solvent-baski-makineleri', en: 'eco-solvent-printers' },
-  'machines.dtf': { tr: 'dtf-baski-sistemleri', en: 'dtf-printing-systems' },
-  'machines.sublimation': { tr: 'sublimasyon-baski-sistemleri', en: 'dye-sublimation-systems' },
+  'machines.uvRoll': { tr: 'uv-rulodan-ruloya-baski-makineleri', en: 'uv-roll-to-roll-printers' },
   'machines.uvdtf': { tr: 'uv-dtf-kristal-etiket-makineleri', en: 'uv-dtf-crystal-label-printers' },
-  'machines.cutting': { tr: 'kesim-makineleri', en: 'cutting-systems' },
-  'machines.specs': { tr: 'teknik-ozellikler', en: 'specifications' },
+  'machines.dtf': { tr: 'dtf-baski-sistemleri', en: 'dtf-printing-systems' },
+  'machines.textile': { tr: 'sublimasyon-tekstil-baski-makineleri', en: 'sublimation-textile-printers' },
+  'machines.ecoSolvent': { tr: 'eko-solvent-baski-makineleri', en: 'eco-solvent-printers' },
+  'machines.label': { tr: 'etiket-baski-makineleri', en: 'label-printers' },
+  'machines.specialty': { tr: 'ozel-baski-makineleri', en: 'specialty-printers' },
+  'machines.dtfAccessory': { tr: 'dtf-yan-ekipman', en: 'dtf-accessories' },
+  'machines.cuttingTable': { tr: 'kesim-masasi', en: 'cutting-table' },
   'machines.compare': { tr: 'karsilastir', en: 'compare' },
 
   inks: { tr: 'murekkep-sarf', en: 'inks-supplies' },
-  'inks.uv': { tr: 'uv-murekkep', en: 'uv-inks' },
-  'inks.uvled': { tr: 'uv-led-murekkep', en: 'uv-led-inks' },
-  'inks.uvdtf': { tr: 'uv-dtf-murekkep', en: 'uv-dtf-inks' },
-  'inks.ecoSolvent': { tr: 'eko-solvent-murekkep', en: 'eco-solvent-inks' },
-  'inks.solvent': { tr: 'solvent-murekkep', en: 'solvent-inks' },
-  'inks.sublimation': { tr: 'sublimasyon-murekkebi', en: 'dye-sublimation-inks' },
-  'inks.dtf': { tr: 'dtf-pigment-murekkep', en: 'dtf-pigment-inks' },
-  'inks.textile': { tr: 'tekstil-pigment-murekkebi', en: 'textile-pigment-inks' },
-  'inks.printheads': { tr: 'baski-kafalari', en: 'printheads' },
-  'inks.spares': { tr: 'yedek-parca', en: 'spare-parts' },
-  'inks.auxiliaries': { tr: 'yardimci-malzemeler', en: 'auxiliaries' },
-
-  compatibility: { tr: 'uyumluluk', en: 'compatibility' },
 
   applications: { tr: 'uygulamalar', en: 'applications' },
   'applications.signage': { tr: 'reklam-tabela', en: 'signage-advertising' },
@@ -93,28 +81,19 @@ export const ROUTES = {
   terms: { tr: 'kullanim-kosullari', en: 'terms-of-use' },
 } satisfies Record<RouteKey, Record<Locale, string>>;
 
-/** Machine family key -> the route key of its category page. */
+/** Catalogue family id -> the route key of its category page. */
 export const FAMILY_ROUTE = {
   'uv-flatbed': 'machines.uvFlatbed',
   'uv-hybrid': 'machines.uvHybrid',
-  'eco-solvent': 'machines.ecoSolvent',
-  dtf: 'machines.dtf',
-  sublimation: 'machines.sublimation',
+  'uv-roll': 'machines.uvRoll',
   'uv-dtf': 'machines.uvdtf',
-  cutting: 'machines.cutting',
-} as const satisfies Record<string, RouteKey>;
-
-/** Ink family key -> the route key of its category page. */
-export const INK_FAMILY_ROUTE = {
-  uv: 'inks.uv',
-  'uv-led': 'inks.uvled',
-  'uv-dtf': 'inks.uvdtf',
-  'eco-solvent': 'inks.ecoSolvent',
-  solvent: 'inks.solvent',
-  sublimation: 'inks.sublimation',
-  dtf: 'inks.dtf',
-  'textile-pigment': 'inks.textile',
-  auxiliary: 'inks.auxiliaries',
+  dtf: 'machines.dtf',
+  'textile-tx': 'machines.textile',
+  'eco-solvent': 'machines.ecoSolvent',
+  label: 'machines.label',
+  specialty: 'machines.specialty',
+  'dtf-accessory': 'machines.dtfAccessory',
+  'cutting-table': 'machines.cuttingTable',
 } as const satisfies Record<string, RouteKey>;
 
 /** The locale prefix for a path: '' for Turkish, '/en' for English. */
