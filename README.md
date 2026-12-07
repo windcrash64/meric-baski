@@ -65,7 +65,9 @@ import eder.
 ## Dizinler
 
 ```
-src/content/      makine ve mürekkep verisi (YAML, Zod ile doğrulanır)
+catalogue/        gerçek ürün kataloğu (JSON, PDF sayfa atıflı); siteler buradan okur
+src/content/      sektör sayfaları (YAML, Zod ile doğrulanır)
+src/lib/catalogue.ts  katalog okuyucu; üretici adı anahtarı (config.json) burada uygulanır
 src/layouts/      sayfa şablonları — bir şablon, bir sayfa türü
 src/components/   Astro bileşenleri
 src/i18n/         rota slug haritası, arayüz metinleri, teknik terimler
@@ -108,13 +110,8 @@ Modül adları aile arketipidir (`flatbed_uv`, `roll_uv`, `ecosolvent`, `dtf`);
 
 ## Bilinen açıklar
 
-- 12 makinenin 8'inde 3B model yok. Bu makineler etiketli bir yer tutucu gösterir —
-  aile arkadaşının render'ı **bilerek** gösterilmez (`src/lib/media.ts` yorumuna bakın).
-- Fotoğraf yok; uygulama kutuları ikonla çalışır.
-- 43 belge (TDS ve GBF) içerik dosyalarında bildirilmiş ama PDF'ler üretilmemiş.
-  Satırlar "talep üzerine" olarak görünür; dosya `public/docs/` altına konduğu anda
-  kendiliğinden indirme bağlantısına dönüşür. **GBF'ler yasal belgedir, uydurulamaz.**
+- Ürün verisi `catalogue/` altında; açık sorular `catalogue/README.md` sonunda.
+- Üretici adı: `catalogue/config.json` içinde `showManufacturerBrand`. Kapalıyken hiçbir sayfa üretici adı yazmaz; model kodları ve fotoğraflardaki logolar kalır.
+- Mürekkep ürünü verisi yok; Mürekkep sayfası her makinenin föyündeki mürekkep türünü gösterir.
+- 3B model: gerçek makineler için model yok. `ModelViewer` bileşeni ve betiği duruyor; `public/models/` altına GLB konup ürün sayfasına bağlanınca çalışır.
 - Hukuki metinler (KVKK, çerez, kullanım koşulları) avukat incelemesi bekliyor.
-- Açık karar: render ölçek politikası. Her makine kendi kadrajını doldurur, yani
-  5.95 m'lik MH-3200 ile 1.16 m'lik MD-600 kartta aynı boyda görünür. Ortak dünya
-  ölçeği daha dürüst olurdu ama masaüstü modelleri kartta çok küçültür.

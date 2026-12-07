@@ -1,6 +1,6 @@
 ---
 import { SITE, type Locale } from '../../config/site';
-import { path, type RouteKey } from '../../i18n/routes';
+import { path, PLANNED, type RouteKey } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Logo from '../ui/Logo.astro';
 
@@ -15,17 +15,15 @@ const COLUMNS: Array<{ heading: string; links: RouteKey[] }> = [
   {
     heading: t('navMachines', locale),
     links: [
-      'machines.uvFlatbed', 'machines.uvHybrid', 'machines.ecoSolvent',
-      'machines.dtf', 'machines.sublimation', 'machines.uvdtf', 'machines.cutting',
+      'machines.uvFlatbed', 'machines.uvHybrid', 'machines.uvRoll', 'machines.uvdtf',
+      'machines.dtf', 'machines.textile', 'machines.ecoSolvent', 'machines.label',
+      'machines.specialty', 'machines.dtfAccessory', 'machines.cuttingTable',
+      'machines.compare',
     ],
   },
   {
     heading: t('navInks', locale),
-    links: [
-      'inks.uv', 'inks.uvled', 'inks.uvdtf', 'inks.ecoSolvent', 'inks.solvent',
-      'inks.sublimation', 'inks.dtf', 'inks.textile',
-      'inks.printheads', 'inks.spares', 'inks.auxiliaries',
-    ],
+    links: ['inks'],
   },
   {
     heading: t('navAbout', locale),
@@ -35,30 +33,25 @@ const COLUMNS: Array<{ heading: string; links: RouteKey[] }> = [
     heading: t('support', locale),
     links: [
       'service', 'service.request', 'service.warranty',
-      'documents', 'compatibility', 'finance',
+      'documents', 'finance',
     ],
   },
 ];
 
 const LABELS: Partial<Record<RouteKey, { tr: string; en: string }>> = {
-  'machines.uvFlatbed': { tr: 'UV Flatbed', en: 'UV Flatbed' },
+  'machines.uvFlatbed': { tr: 'UV Düz Tabla', en: 'UV Flatbed' },
   'machines.uvHybrid': { tr: 'UV Hibrit', en: 'UV Hybrid' },
-  'machines.ecoSolvent': { tr: 'Eko Solvent', en: 'Eco-Solvent' },
-  'machines.dtf': { tr: 'DTF Sistemleri', en: 'DTF Systems' },
-  'machines.sublimation': { tr: 'Süblimasyon', en: 'Dye-Sublimation' },
+  'machines.uvRoll': { tr: 'UV Rulodan Ruloya', en: 'UV Roll-to-Roll' },
   'machines.uvdtf': { tr: 'UV DTF / Kristal Etiket', en: 'UV DTF / Crystal Label' },
-  'machines.cutting': { tr: 'Kesim Makineleri', en: 'Cutting Systems' },
-  'inks.uv': { tr: 'UV Mürekkep', en: 'UV Inks' },
-  'inks.uvled': { tr: 'UV LED Mürekkep', en: 'UV-LED Inks' },
-  'inks.uvdtf': { tr: 'UV DTF Mürekkep', en: 'UV DTF Inks' },
-  'inks.ecoSolvent': { tr: 'Eko Solvent Mürekkep', en: 'Eco-Solvent Inks' },
-  'inks.solvent': { tr: 'Solvent Mürekkep', en: 'Solvent Inks' },
-  'inks.sublimation': { tr: 'Süblimasyon Mürekkebi', en: 'Dye-Sublimation Inks' },
-  'inks.dtf': { tr: 'DTF Pigment Mürekkep', en: 'DTF Pigment Inks' },
-  'inks.textile': { tr: 'Tekstil Pigment Mürekkebi', en: 'Textile Pigment Inks' },
-  'inks.printheads': { tr: 'Baskı Kafaları', en: 'Printheads' },
-  'inks.spares': { tr: 'Yedek Parça', en: 'Spare Parts' },
-  'inks.auxiliaries': { tr: 'Yardımcı Malzemeler', en: 'Auxiliaries' },
+  'machines.dtf': { tr: 'DTF Sistemleri', en: 'DTF Systems' },
+  'machines.textile': { tr: 'Süblimasyon ve Tekstil', en: 'Sublimation and Textile' },
+  'machines.ecoSolvent': { tr: 'Eko Solvent', en: 'Eco-Solvent' },
+  'machines.label': { tr: 'Etiket Baskı', en: 'Label Printing' },
+  'machines.specialty': { tr: 'Özel Baskı', en: 'Specialty' },
+  'machines.dtfAccessory': { tr: 'DTF Yan Ekipman', en: 'DTF Accessories' },
+  'machines.cuttingTable': { tr: 'Kesim Masası', en: 'Cutting Table' },
+  'machines.compare': { tr: 'Karşılaştırma Tablosu', en: 'Comparison Table' },
+  inks: { tr: 'Makineye Göre Mürekkep Türü', en: 'Ink Type by Machine' },
   about: { tr: 'Hakkımızda', en: 'About us' },
   'about.references': { tr: 'Referanslar', en: 'References' },
   'about.events': { tr: 'Fuarlar ve Showroom', en: 'Trade Fairs & Showroom' },
@@ -68,7 +61,6 @@ const LABELS: Partial<Record<RouteKey, { tr: string; en: string }>> = {
   'service.request': { tr: 'Servis Talebi', en: 'Service Request' },
   'service.warranty': { tr: 'Garanti Koşulları', en: 'Warranty Terms' },
   documents: { tr: 'Belgeler ve GBF', en: 'Documents & SDS' },
-  compatibility: { tr: 'Uyumluluk Tablosu', en: 'Compatibility Matrix' },
   finance: { tr: 'Ödeme ve Finansman', en: 'Payment & Financing' },
   privacy: { tr: 'KVKK Aydınlatma Metni', en: 'Privacy Notice' },
   cookies: { tr: 'Çerez Politikası', en: 'Cookie Policy' },
@@ -111,7 +103,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
         <nav class="site-footer__col" aria-label={col.heading}>
           <h2 class="eyebrow">{col.heading}</h2>
           <ul role="list">
-            {col.links.map((key) => (
+            {col.links.filter((key) => !PLANNED.has(key as RouteKey)).map((key) => (
               <li><a class="link" href={path(key, locale)}>{label(key)}</a></li>
             ))}
           </ul>
@@ -247,6 +239,6 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
   }
 
   .site-footer__credits {
-    color: color-mix(in srgb, var(--muted-dark) 70%, transparent);
+    color: color-mix(in srgb, var(--muted-dark) 82%, transparent); /* 70% measured 4.18:1, under AA */
   }
 </style>

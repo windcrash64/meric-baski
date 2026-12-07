@@ -25,6 +25,8 @@ const LADDERS = {
   stage: [480, 768, 1200, 1800],
   card: [400, 640, 960],
   thumb: [200, 400],
+  // Vendor product photos from catalogue/images: 359 px to 1600 px wide.
+  catalogue: [400, 640, 960, 1400],
 };
 
 const QUALITY = { avif: 55, webp: 74, jpeg: 78 };
@@ -77,8 +79,96 @@ async function normalise(file, role, crop) {
   } else if (role === 'stage') {
     if (crop) img = sharp(await img.extract(crop).toBuffer());
     img = sharp(await fadeFloor(await img.toBuffer()));
+  } else if (role === 'catalogue') {
+    img = sharp(await cleanVendorPicture(file));
   }
   return img;
+}
+
+/**
+ * Vendor pictures were cut out of brochure pages, and two kinds of brochure
+ * survive the cut: margins of page background around the machine, and stray
+ * islands of brochure text beside it ("…ments." next to the A-6090 UV).
+ *
+ * Transparent cutouts: every opaque island smaller than 0.4% of the largest one
+ * is erased (a letter is ~0.05%, a detached machine part like a second cabinet
+ * is tens of percent), then the picture is trimmed to what is left plus a 2%
+ * margin. Pictures with their printed background keep it and only lose a
+ * uniform border. catalogue/images itself is never modified.
+ */
+async function cleanVendorPicture(file) {
+  const meta = await sharp(file).metadata();
+  if (!meta.hasAlpha) {
+    try {
+      return await sharp(file).trim({ threshold: 10 }).png().toBuffer();
+    } catch {
+      return sharp(file).png().toBuffer();
+    }
+  }
+
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H, channels: C } = info;
+  const N = W * H;
+  // Islands are found on solid pixels only; a faint halo can bridge a caption
+  // to the machine body and keep it alive.
+  const SOLID = 96;
+  const label = new Int32Array(N).fill(-1);
+  const sizes = [];
+  const stack = new Int32Array(N);
+  for (let i = 0; i < N; i++) {
+    if (label[i] !== -1 || data[i * C + 3] <= SOLID) continue;
+    const id = sizes.length;
+    let n = 0, sp = 0;
+    stack[sp++] = i;
+    label[i] = id;
+    while (sp) {
+      const p = stack[--sp];
+      n++;
+      const x = p % W, y = (p - x) / W;
+      for (const q of [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, y > 0 ? p - W : -1, y < H - 1 ? p + W : -1]) {
+        if (q >= 0 && label[q] === -1 && data[q * C + 3] > SOLID) { label[q] = id; stack[sp++] = q; }
+      }
+    }
+    sizes.push(n);
+  }
+  if (!sizes.length) return sharp(file).png().toBuffer();
+
+  const keep = Math.max(...sizes) * 0.004;
+  const kept = new Uint8Array(N);
+  for (let i = 0; i < N; i++) if (label[i] !== -1 && sizes[label[i]] >= keep) kept[i] = 1;
+  // Grow the kept shape by a few pixels so the machine keeps its anti-aliased
+  // edge, then clear everything outside it: erased islands, their halos, dust.
+  const R = 3;
+  const near = new Uint8Array(N);
+  const rows = new Uint8Array(N);
+  for (let y = 0; y < H; y++) {
+    let last = -1e9;
+    for (let x = 0; x < W; x++) { if (kept[y * W + x]) last = x; if (x - last <= R) rows[y * W + x] = 1; }
+    last = 1e9;
+    for (let x = W - 1; x >= 0; x--) { if (kept[y * W + x]) last = x; if (last - x <= R) rows[y * W + x] = 1; }
+  }
+  for (let x = 0; x < W; x++) {
+    let last = -1e9;
+    for (let y = 0; y < H; y++) { if (rows[y * W + x]) last = y; if (y - last <= R) near[y * W + x] = 1; }
+    last = 1e9;
+    for (let y = H - 1; y >= 0; y--) { if (rows[y * W + x]) last = y; if (last - y <= R) near[y * W + x] = 1; }
+  }
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let i = 0; i < N; i++) {
+    if (!near[i]) { data[i * C + 3] = 0; continue; }
+    if (!kept[i]) continue;
+    const x = i % W, y = (i - x) / W;
+    if (x < x0) x0 = x; if (x > x1) x1 = x;
+    if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+
+  const pad = Math.round(Math.max(W, H) * 0.02);
+  const left = Math.max(0, x0 - pad), top = Math.max(0, y0 - pad);
+  const right = Math.min(W - 1, x1 + pad), bottom = Math.min(H - 1, y1 + pad);
+  return sharp(data, { raw: { width: W, height: H, channels: C } })
+    .extract({ left, top, width: right - left + 1, height: bottom - top + 1 })
+    .png()
+    .toBuffer();
 }
 
 /** First opaque row of an RGBA image. */
@@ -157,8 +247,12 @@ async function build(file, { role = 'machine', dest, crop }) {
   const results = [];
   const emitted = [];
 
-  for (const w of widths) {
-    if (meta.width && w > meta.width * 1.05) continue; // never upscale
+  // Never upscale; but a 359 px catalogue picture is smaller than the first
+  // rung, so it gets one rung at its own width rather than none.
+  const rungs = widths.filter((w) => !(meta.width && w > meta.width * 1.05));
+  if (!rungs.length && meta.width) rungs.push(meta.width);
+
+  for (const w of rungs) {
     emitted.push(w);
     const resized = src.clone().resize({ width: w, withoutEnlargement: true });
     for (const [fmt, opts] of [
@@ -206,8 +300,22 @@ async function main() {
     jobs.push({ file, role: rel.includes('hero') ? 'hero' : 'card', dest: path.posix.join('photo', stem) });
   }
 
+  // Vendor product pictures. One file per catalogue product; the id is the
+  // file name, and the page asks the manifest for "catalogue/<id>".
+  const catDir = path.join(ROOT, 'catalogue', 'images');
+  if (existsSync(catDir)) {
+    for (const entry of await readdir(catDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !/.(webp|png|jpe?g)$/i.test(entry.name)) continue;
+      jobs.push({
+        file: path.join(catDir, entry.name),
+        role: 'catalogue',
+        dest: path.posix.join('catalogue', entry.name.replace(/.[^.]+$/, '')),
+      });
+    }
+  }
+
   if (!jobs.length) {
-    console.log('no source images found under assets/renders or assets/photos');
+    console.log('no source images found under assets/renders, assets/photos or catalogue/images');
     return;
   }
 

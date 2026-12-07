@@ -117,10 +117,17 @@
    attribute selector and would outrank a global media query. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gutter);
   padding: 0;
   list-style: none;
+}
+
+/* Six sectors: 2 x 3 on a phone, 3 x 2 from a tablet up. */
+@media (min-width: 768px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .cards--2 {
@@ -143,57 +150,159 @@
 }
 
 /* --------------------------------------------------------------------------
-   Card grids on small screens become horizontal rails.
+   Collections: a grid or a rail, decided by how many cards there are and how
+   wide the screen is. A rail is only fair for a short set (NN/g: the last item
+   within three or four swipes); a long set is a list or a grid. So:
 
-   Stacked vertically, six product cards are six screenfuls of scrolling before
-   the next section — the reader never learns the section had six items. As a
-   snapped rail the set is one gesture wide, the peeking next card says so, and
-   the page below stays reachable. The rail bleeds to the page edges so the
-   first and last card can sit flush while the content keeps its margin.
+   - a family of up to four machines is a grid at every width;
+   - a longer set is one row on a phone and a tablet — about 1.3 cards in
+     view so the next one visibly peeks, eight cards at most, then a card that
+     links to the full list — and a plain static grid from 1024 px;
+   - nothing here autoplays and there are no dots; position is a text counter.
+
+   `.pgrid` carries the product cards; `.rail-set` is the scroller around it.
+   Both are global rather than component-scoped: an Astro-scoped rule carries
+   an extra attribute selector and would outrank these media queries.
    -------------------------------------------------------------------------- */
 
-@media (max-width: 767px) {
-  .cards,
-  .tiles {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    /* A DEFINITE track size, not minmax(0, …): with a zero minimum the track
-       sizing algorithm is free to shrink every column to make the set fit the
-       container, so six tiles compress to 44 px each and nothing ever scrolls. */
-    grid-auto-columns: var(--rail-item, 80%);
+.pgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gutter);
+  padding: 0;
+  list-style: none;
+}
+
+/* A small set on a phone: two across. A lone card keeps the full width, and an
+   odd last card spans both columns, so no row is ever half empty. */
+.pgrid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pgrid--2 > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .pgrid--family {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* From a tablet up a lone card is just a card, not a full-width band. */
+  .pgrid--2 > li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pgrid,
+  .pgrid--2,
+  .pgrid--family {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pgrid--2 > li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* Related machines are four across, not eight. */
+  .pgrid > [data-grid-more] {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pgrid,
+  .pgrid--2,
+  .pgrid--family {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The scroller. Equal, narrow cards, so mandatory snapping is safe: no card is
+   wider than the screen and nothing sits between two snap points. */
+.rail-set {
+  --rail-item: 72vw;
+}
+
+@media (min-width: 768px) {
+  .rail-set {
+    /* Two cards and a visible sliver of the third at 768. */
+    --rail-item: 42vw;
+  }
+}
+
+@media (max-width: 1023px) {
+  .rail-set {
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline-start: var(--page-margin);
+    /* The gutter, so a snapped or focused card is never clipped by the edge. */
+    scroll-padding-inline: var(--page-margin);
     scrollbar-width: none;
+    /* Bleeds to the screen edge; the padding puts the first card back on the
+       page margin. */
     margin-inline: calc(var(--page-margin) * -1);
     padding-inline: var(--page-margin);
     padding-block-end: var(--sp-3);
   }
 
-  .cards > *,
-  .tiles > * {
-    scroll-snap-align: start;
-  }
-
-  .cards::-webkit-scrollbar,
-  .tiles::-webkit-scrollbar {
+  .rail-set::-webkit-scrollbar {
     display: none;
   }
 
-  /* Icon tiles are small — two and a bit fit, which reads as a set. */
-  .tiles {
-    --rail-item: 47%;
+  /* A DEFINITE track size, not minmax(0, …): with a zero minimum the track
+     sizing algorithm may shrink every column to fit the container, and
+     nothing would scroll. */
+  .rail-set > .pgrid {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: var(--rail-item);
   }
 
-  /* A product card carries a picture and a spec list; one at a time. */
-  .cards {
-    --rail-item: 82%;
+  .rail-set > .pgrid > li {
+    scroll-snap-align: start;
   }
 
-  .cards--2 {
-    --rail-item: 88%;
+  .rail-set > .pgrid > [data-rail-more] {
+    display: none;
   }
+
+  /* While the finder is filtering, the rail would hide matches behind its
+     scroll and its cap, so it becomes a plain two-column grid. */
+  [data-finding] .rail-set {
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  [data-finding] .rail-set > .pgrid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: auto;
+  }
+
+  [data-finding] .rail-set > .pgrid > [data-rail-more] {
+    display: flex;
+  }
+
+  [data-finding] .rail-set > .pgrid > [data-rail-end],
+  [data-finding] .rail-head {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Static grid: the closing "see all" card is only for the rail. */
+  .rail-set > .pgrid > [data-rail-end] {
+    display: none;
+  }
+}
+
+/* The "see all" card that closes a rail. */
+.seeall {
+  min-height: 100%;
 }
 
 /* --------------------------------------------------------------------------
@@ -207,15 +316,19 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-4);
-  margin-block: var(--sp-6) var(--sp-3);
-  min-height: 40px;
+  margin-block: var(--sp-4) var(--sp-3);
+  min-height: 44px;
 }
 
-.rail-hint {
+/* Takes its space from the first paint but stays invisible until the script
+   that keeps it true has run: a control line that appeared late pushed the
+   whole page down (CLS 0.15 on the machines index). */
+.rail-count {
+  visibility: hidden;
   font-size: var(--step--2);
   letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--on-ground-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .rail-nav {
@@ -228,9 +341,17 @@
   display: none;
 }
 
+/* On a phone the swipe and the peeking next card do the job; the buttons are
+   for tablets, where a trackpad or a keyboard needs them. */
+@media (max-width: 767px) {
+  .rail-nav {
+    display: none;
+  }
+}
+
 .rail-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border: var(--border) solid var(--hairline);
@@ -243,7 +364,14 @@
     opacity var(--d-base) var(--e-out);
 }
 
-.rail-btn:hover:not(:disabled),
+@media (hover: hover) {
+  .rail-btn:hover:not(:disabled) {
+    background: var(--on-ground);
+    color: var(--ground);
+    border-color: var(--on-ground);
+  }
+}
+
 .rail-btn:focus-visible:not(:disabled) {
   background: var(--on-ground);
   color: var(--ground);
@@ -255,22 +383,16 @@
   cursor: default;
 }
 
-/* Where the row is a grid rather than a rail there is nothing to navigate, so
-   the whole control line collapses instead of leaving a band of air between
-   the heading and the cards. */
-.rail-head:has(.rail-nav[hidden]) {
-  min-height: 0;
-  margin-block: var(--sp-6) 0;
+.rail-head[data-ready] .rail-count {
+  visibility: visible;
 }
 
-.rail-head:has(.rail-nav[hidden]) .rail-hint {
-  display: none;
-}
-
-/* The rail carries its own top spacing from .rail-head. */
-.rail-head + .tiles,
-.rail-head + .cards {
-  margin-block-start: 0;
+/* From 1024 px the row is a grid rather than a rail, so there is nothing to
+   count or navigate and the control line goes away entirely. */
+@media (min-width: 1024px) {
+  .rail-head {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -429,6 +551,11 @@
    -------------------------------------------------------------------------- */
 
 .table-wrap {
+  /* The containing block for absolutely positioned descendants (the
+     visually-hidden cell labels). Without it they escape the scroll clip and
+     widen the page: 265 px at 768 on /uygulamalar/ with reduced motion, where
+     no reveal transform happens to supply one. */
+  position: relative;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }

@@ -43,8 +43,7 @@ gallery:
     alt: { tr: Marinada bir teknenin bordasına uygulanmış isim ve şerit grafiği, en: Name and stripe graphics applied to a boat hull in a marina }
     caption: { tr: Tekne Bordası Folyo Baskı, en: Printed film on a boat hull }
 
-machines: [MS-1600-PC, MS-1802-E4, MK-1612]
-inks: [mi-410-eco, mi-420-eco-tr, mi-510-sol]
+families: [eco-solvent, cutting-table]
 substrates: [vinyl, mesh, banner]
 
 i18n:
@@ -83,14 +82,14 @@ i18n:
           şekillendirilen uygulamalarda UV mürekkep filmi folyo kadar uzayamaz;
           çıtalarda ve girintilerde çatlar. Kalıcı araç kaplamasının doğru yolu
           döküm folyo, eko solvent baskı ve laminasyondur.
-      - q: Araç kaplaması ne kadar dayanır?
+      - q: "Araç kaplaması ne kadar dayanır?"
         a: >-
-          Mürekkep tarafında yayınladığımız referans, laminasyonsuz dikey
-          maruziyette ve Orta Avrupa iklimi koşullarında 24 aydır. Folyo
-          üreticisinin döküm folyo için verdiği ömür daha uzundur, ama o rakam da
-          laminasyonlu ve dikey yüzey içindir. Kaput ve tavan gibi yatay
-          yüzeylerde ömür belirgin biçimde kısalır; Türkiye'nin güney sahilinde
-          yıllık UV dozu Orta Avrupa referansının üzerindedir.
+          Süreyi baskı makinesi değil folyo, mürekkep ve laminasyon üçlüsü
+          belirler; makine föylerinde bir dayanım süresi yazmıyor, o yüzden
+          süre vaat etmiyoruz. Folyo üreticisinin döküm folyo için verdiği
+          ömür laminasyonlu ve dikey yüzey içindir. Kaput ve tavan gibi yatay
+          yüzeylerde belirgin biçimde kısalır; Türkiye'nin güney sahilinde
+          yıllık UV dozu daha yüksektir.
       - q: Baskıdan hemen sonra laminasyon yapabilir miyim?
         a: >-
           Hayır. Eko solvent ve solvent baskı, laminasyondan önce en az bir gün
@@ -98,14 +97,15 @@ i18n:
           laminasyon çözücüyü film altında hapseder ve sorun atölyede değil,
           haftalar sonra araç üzerinde kabarcık ve kenar kalkması olarak ortaya
           çıkar. Şartlandırma için sıcak ve havalandırılmış bir alan ayırın.
-      - q: Kontur kesimi baskı makinesi mi yapmalı, ayrı kesici mi?
+      - q: "Kontur kesimi baskı makinesi mi yapmalı, ayrı kesici mi?"
         a: >-
-          Hacme bağlı. Baskı-kesim (bas-kes) modeli kısa işlerde tek dosyada
-          bitirir, ama kesim sürerken makine baskı yapamaz — günlük 30–40 m²'nin
-          üzerinde bu darboğaz olur. Ayrı kesim tablası baskı ile kesimi
-          paralelleştirir ve manyetik levha, reflektif folyo gibi kalın
-          malzemelerde daha rahattır; karşılığında register işaretlerinin baskıya
-          doğru yerleştirilmesi gerekir.
+          Hacme bağlı. Baskı-kesim modeli kısa işlerde tek dosyada bitirir,
+          ama kesim sürerken makine baskı yapamaz; hacim arttıkça bu darboğaz
+          olur. Ayrı kesim masası baskı ile kesimi paralelleştirir ve manyetik
+          levha, reflektif folyo gibi kalın malzemelerde daha rahattır.
+          Katalogdaki GK-3225 kameralı, iki kafalı bir kesim masasıdır (3200 ×
+          2500 mm); karşılığında register işaretlerinin baskıda doğru
+          yerleştirilmesi gerekir.
   en:
     name: Vehicle Graphics
     kicker: Put the fleet to work on the road
@@ -143,14 +143,14 @@ i18n:
           applications the UV ink film cannot stretch as far as the vinyl, and it
           cracks over mouldings and in recesses. The right route for a permanent
           wrap is cast film, eco-solvent printing and lamination.
-      - q: How long does a wrap last?
+      - q: "How long does a vehicle wrap last?"
         a: >-
-          The reference we publish on the ink side is 24 months of unlaminated
-          vertical exposure in a central European climate. The film maker's rating
-          for cast vinyl is longer, but that figure is also for laminated, vertical
-          surfaces. Life shortens markedly on horizontal panels such as bonnets and
-          roofs, and annual UV dose on the southern Turkish coast runs above the
-          central European reference.
+          Film, ink and laminate set the life, not the printer, and the
+          machine sheets give no service life, so we do not promise one. The
+          life a film maker quotes for cast film is for laminated, vertical
+          surfaces. On horizontal surfaces such as the bonnet and roof it is
+          markedly shorter, and the annual UV dose on the southern Turkish
+          coast is higher.
       - q: Can I laminate straight after printing?
         a: >-
           No. Eco-solvent and solvent prints need at least a day to outgas before
@@ -158,11 +158,13 @@ i18n:
           solvent under the film, and the problem shows up not in the shop but
           weeks later on the vehicle as blisters and lifting edges. Set aside a
           warm, ventilated area for conditioning.
-      - q: Should contour cutting be done on the printer or on a separate cutter?
+      - q: "Should the printer do contour cutting, or a separate cutter?"
         a: >-
-          It depends on volume. A print-and-cut machine finishes short jobs in one
-          file, but it cannot print while it cuts — above roughly 30–40 m² a day
-          that becomes the bottleneck. A separate cutting table runs printing and
-          cutting in parallel and copes better with thicker material such as
-          magnetic sheet and reflective film; in exchange, registration marks have
-          to be placed correctly in the print.
+          It depends on volume. A print-and-cut model finishes short jobs from
+          one file, but the machine cannot print while it cuts, and that
+          becomes the bottleneck as volume rises. A separate cutting table
+          runs print and cut in parallel and copes better with thick material
+          such as magnetic sheet and reflective film. The GK-3225 in the
+          catalogue is a cutting table with a camera and two heads (3200 ×
+          2500 mm); the price is that the registration marks have to be placed
+          correctly in the print.

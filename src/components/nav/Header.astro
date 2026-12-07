@@ -89,7 +89,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
         href={switchLocale(routeKey, other, routeExtra)}
         hreflang={other}
         lang={other}
-        aria-label={t(other === 'en' ? 'switchToEnglish' : 'switchToTurkish', locale)}
+        aria-label={`${locale.toUpperCase()} / ${other.toUpperCase()}: ${t(other === 'en' ? 'switchToEnglish' : 'switchToTurkish', locale)}`}
       >
         <span aria-hidden="true">{locale.toUpperCase()}</span>
         <span class="site-header__lang-sep" aria-hidden="true">/</span>
@@ -308,6 +308,15 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 
     .site-header__nav ul {
       gap: var(--sp-4);
+    }
+  }
+
+  /* At exactly 1280 the English row (longer labels, phone and WhatsApp now
+     shown) ran 5 px past the viewport and gave the whole page a sideways
+     scroll. A tighter link gap buys that back until 1360. */
+  @media (min-width: 1280px) and (max-width: 1359px) {
+    .site-header__nav ul {
+      gap: var(--sp-5);
     }
   }
 

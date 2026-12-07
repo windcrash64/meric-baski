@@ -2,10 +2,13 @@
 /**
  * Applications hub and sector page — one template, one optional prop.
  *
- * The sector page is the entry point of the three-hop journey the whole site is
- * built around: sector → machine → compatible ink. A buyer arrives searching for
- * the work he sells ("cephe brandası", "kutu harf"), not for a printhead brand,
- * so this page has to name the jobs first and the machines second.
+ * The sector page is the entry point of the journey the whole site is built
+ * around: sector → machine → its ink type. A buyer arrives searching for the
+ * work he sells ("cephe brandası", "kutu harf"), not for a printhead brand, so
+ * this page has to name the jobs first and the machines second.
+ *
+ * Which families serve a sector is the `families:` list in the sector's yaml;
+ * the machines on the page are whatever catalogue/ holds for those families.
  *
  * The hub's matrix is the payload: an application × machine-family grid, linked
  * on both axes. It is the one place on the site where a visitor can see, in a
@@ -14,10 +17,15 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 import { SITE, type Locale } from '../config/site';
-import { path, type RouteKey } from '../i18n/routes';
-import { range, t } from '../i18n/ui';
+import { live, path, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
 import { SUBSTRATES, type SubstrateKey } from '../i18n/specs';
-import { inkFamilyName, inkHref, machineFamilyName, machineHref } from '../lib/product';
+import { FAMILY_SHORT } from '../i18n/families';
+import {
+  families as catalogueFamilies, getFamily, compact, bestSpeed, speedUnit, summary, variant,
+  inkProcess, INK_PROCESS_LABEL, INK_PROCESS_ORDER, type Product,
+} from '../lib/catalogue';
+import { machineFamilyName, machineFamilyRoute, machineHref } from '../lib/product';
 import Base from './Base.astro';
 import Chevron from '../components/ui/Chevron.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
@@ -39,71 +47,36 @@ const tr = locale === 'tr';
 const appRoute = (key: ApplicationKey): RouteKey => `applications.${key}`;
 
 const apps = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
-const machines = (await getCollection('machines'))
-  .filter((m) => m.data.status !== 'discontinued')
-  .sort((a, b) => a.data.order - b.data.order);
-const inks = await getCollection('inks');
 
 /* Two different questions, two different sets.
 
-   `curated` is the editorial shortlist the sector page renders and the hub
-   counts — the machines we would actually put in front of that buyer.
-   `covering` also picks up machines that claim the sector themselves, which is
-   the honest answer to the matrix's question: does this FAMILY do this work at
-   all. Using one set for both would either shrink the matrix or inflate a count
-   the sector page then contradicts. */
-const curated = (entry: Application) =>
-  entry.data.machines
-    .map((sku) => machines.find((m) => m.data.sku === sku))
-    .filter((m): m is CollectionEntry<'machines'> => Boolean(m));
-
-const covering = (entry: Application) =>
-  machines.filter(
-    (m) => m.data.applications.includes(entry.data.key) || entry.data.machines.includes(m.data.sku),
-  );
-
-/* --- machine families, short form — the matrix header has to fit ---------- */
-const FAMILIES = [
-  'uv-flatbed', 'uv-hybrid', 'eco-solvent', 'dtf', 'sublimation', 'uv-dtf', 'cutting',
-] as const;
-
-const FAMILY_SHORT: Record<(typeof FAMILIES)[number], Record<Locale, string>> = {
-  'uv-flatbed': { tr: 'UV Flatbed', en: 'UV Flatbed' },
-  'uv-hybrid': { tr: 'UV Hibrit', en: 'UV Hybrid' },
-  'eco-solvent': { tr: 'Eko Solvent', en: 'Eco-Solvent' },
-  dtf: { tr: 'DTF', en: 'DTF' },
-  sublimation: { tr: 'Süblimasyon', en: 'Sublimation' },
-  'uv-dtf': { tr: 'UV DTF', en: 'UV DTF' },
-  cutting: { tr: 'Kesim', en: 'Cutting' },
-};
-
-const FAMILY_ROUTE_KEY: Record<(typeof FAMILIES)[number], RouteKey> = {
-  'uv-flatbed': 'machines.uvFlatbed',
-  'uv-hybrid': 'machines.uvHybrid',
-  'eco-solvent': 'machines.ecoSolvent',
-  dtf: 'machines.dtf',
-  sublimation: 'machines.sublimation',
-  'uv-dtf': 'machines.uvdtf',
-  cutting: 'machines.cutting',
-};
-
-/* --- one mono fact per machine, so the list stays a list ------------------ */
-type Measure = { value: number | [number, number]; unit?: string };
-
-function sizeOf(machine: CollectionEntry<'machines'>): string {
-  const raw = (machine.data.specs.printArea ?? machine.data.specs.printWidth ?? machine.data.specs.cuttingArea) as
-    | Measure | string | number | boolean | undefined;
-  if (raw === undefined) return '';
-  if (typeof raw === 'object' && raw !== null && 'value' in raw) {
-    const unit = raw.unit ?? 'mm';
-    return `${range(raw.value, locale, unit)} ${unit}`.trim();
+   `curated` is what the sector page lists: every machine in the families the
+   sector's yaml names, those with their own spec sheet first. `covering` is
+   what the matrix marks. With families as the unit they are the same set, so a
+   count on the hub can never disagree with the page it links to. */
+for (const entry of apps) {
+  for (const id of entry.data.families) {
+    if (!getFamily(id)) throw new Error(`applications/${entry.data.key}.yaml: unknown family "${id}"`);
   }
-  return String(raw);
 }
 
-function speedOf(machine: CollectionEntry<'machines'>): string {
-  const fastest = machine.data.speedModes[0];
-  return `${range(fastest.value, locale)} ${tr ? 'm²/sa' : 'm²/h'} @${fastest.pass}`;
+const curated = (entry: Application): Product[] =>
+  entry.data.families.flatMap((id) => getFamily(id)!.products);
+
+const covers = (entry: Application, family: string) => entry.data.families.includes(family);
+
+/* --- machine families, short form — the matrix header has to fit ---------- */
+const FAMILIES = catalogueFamilies.map((f) => f.id);
+const FAMILY_ROUTE_KEY = (id: string): RouteKey => machineFamilyRoute(id);
+
+/* --- one mono fact per machine, so the list stays a list ------------------ */
+function sizeOf(machine: Product): string {
+  return compact(machine, 'printArea', locale) ?? compact(machine, 'printWidth', locale) ?? '';
+}
+
+function speedOf(machine: Product): string {
+  const s = bestSpeed(machine);
+  return s ? `${new Intl.NumberFormat(tr ? 'tr-TR' : 'en-GB').format(s.value as number)} ${speedUnit(locale)}` : '';
 }
 
 /* --- hub copy ------------------------------------------------------------- */
@@ -122,8 +95,9 @@ const HUB = {
       'bulunduğunu gösterir; boş kutu ailenin o işe uygun olmadığını söyler. Her iki eksen de tıklanır: ' +
       'satırdan sektöre, sütundan makine ailesine geçersiniz.',
     hop:
-      'Sektör sayfasından makineye, makine sayfasından o makinede çalışan mürekkebe kadar üç adımda ' +
-      'gidebilirsiniz — üç adımın sonunda aylık sarf maliyetinizi de görmüş olursunuz.',
+      'Sektör sayfasından makineye, makine sayfasından o makinenin föyünde yazan mürekkep türüne ' +
+      'gidebilirsiniz. Eşleşme aile düzeyindedir: işaretli bir aileden bir model seçmeden önce ' +
+      'o modelin malzeme kalınlığına, genişliğine ve kafa sayısına bakın.',
     ctaH: 'Teklif ve Bilgi',
     ctaP:
       'Ne bastığınızı, aylık kaç metrekare çıktığınızı ve malzemenizi yazın. Size hangi ailenin ' +
@@ -144,8 +118,9 @@ const HUB = {
       'family genuinely does that work; an empty cell means the family is not the right tool for it. ' +
       'Both axes are links: rows go to the sector, columns to the machine family.',
     hop:
-      'From a sector page you reach the machine, and from the machine the ink that runs in it — three ' +
-      'steps, at the end of which you also know your monthly consumable cost.',
+      'From a sector page you reach the machine, and from the machine the ink type its sheet names. ' +
+      'The match is at family level: before you pick a model from a marked family, check that ' +
+      'model\'s material thickness, width and head count.',
     ctaH: 'Tell us the work; we will narrow the machine.',
     ctaP:
       'Send us what you print, how many square metres a month and on what material. We will tell you ' +
@@ -161,12 +136,12 @@ const SECTOR = {
   tr: {
     machinesLabel: '01 — MAKİNELER',
     machinesP: (n: number) =>
-      `Bu sektörde çalışan ${n} makine. Aşağıdaki her satır, o işin hangi tabla veya rulo genişliğinde ` +
-      've hangi üretim hızında döndüğünü gösterir; ayrıntı ve fiyat için makinenin sayfasına geçin.',
+      `Bu sektörde çalışan ${n} makine. Her satırda föyde yazan baskı boyutu ve en yüksek hız var; ` +
+      'ayrıntı için makinenin sayfasına geçin.',
     inksLabel: '02 — MÜREKKEP',
     inksP:
-      'Makineyi bir kez alırsınız, mürekkebi her ay. Bu sektörde kullanılan seriler ve hangi kafada ' +
-      'çalıştıkları aşağıda. Sattığımız her kimyasal ürün Türkçe Güvenlik Bilgi Formu ile gelir.',
+      'Makineyi bir kez alırsınız, mürekkebi her ay. Bu sektördeki makinelerin föylerinde yazan ' +
+      'mürekkep türleri aşağıda; her biri makine başına mürekkep tablosuna gider.',
     substratesLabel: '03 — MALZEME',
     substratesP:
       'Bu listedeki bir malzemeye ilk kez basılacaksa numune isteyin: yapışma ve dış mekân dayanımı ' +
@@ -181,12 +156,12 @@ const SECTOR = {
   en: {
     machinesLabel: '01 — MACHINES',
     machinesP: (n: number) =>
-      `${n} machines work in this sector. Each row below gives the bed or roll width it runs and the ` +
-      'output it holds; go to the machine page for the detail and the quote.',
+      `${n} machines work in this sector. Each row gives the print size and top speed on its sheet; ` +
+      'go to the machine page for the detail.',
     inksLabel: '02 — INK',
     inksP:
-      'You buy the machine once and the ink every month. These are the series used in this sector and ' +
-      'the heads they run in. Every chemical product we sell ships with a Turkish safety data sheet.',
+      'You buy the machine once and the ink every month. These are the ink types named on the sheets ' +
+      'of the machines in this sector; each goes to the ink-by-machine table.',
     substratesLabel: '03 — MATERIAL',
     substratesP:
       'If a material on this list is new to you, ask for a sample print: adhesion and outdoor life ' +
@@ -208,11 +183,11 @@ const intro = copy ? copy.intro.split(/\n+/).map((p) => p.trim()).filter(Boolean
 
 const appMachines = app ? curated(app) : [];
 
-const appInks = app
-  ? app.data.inks
-      .map((id) => inks.find((i) => i.id === id))
-      .filter((i): i is CollectionEntry<'inks'> => Boolean(i))
-  : [];
+/* The catalogue has no ink products. What a sector can say about ink is which
+   ink processes its machines run on, and how many machines use each. */
+const appInks = INK_PROCESS_ORDER
+  .map((key) => ({ key, n: appMachines.filter((m) => inkProcess(m) === key).length }))
+  .filter((g) => g.n > 0);
 
 const appSubstrates = app
   ? app.data.substrates.filter((s): s is SubstrateKey => s in SUBSTRATES)
@@ -240,8 +215,8 @@ const title = app
 
 const description = app
   ? (tr
-      ? `${heading} işleri: ${appMachines.length} makine, ${appInks.length} mürekkep serisi, ${appSubstrates.length} malzeme. Hangi işin hangi makineyle basıldığı ve fiyat teklifi.`
-      : `${heading}: ${appMachines.length} machines, ${appInks.length} ink series, ${appSubstrates.length} materials. Which job runs on which machine, and pricing.`)
+      ? `${heading} işleri: ${appMachines.length} makine, ${appInks.length} mürekkep türü, ${appSubstrates.length} malzeme. Hangi işin hangi makineyle basıldığı.`
+      : `${heading}: ${appMachines.length} machines, ${appInks.length} ink types, ${appSubstrates.length} materials. Which job runs on which machine.`)
   : (tr
       ? 'Reklam ve tabela, ambalaj ve etiket, mobilya, cam ve metal, tekstil, araç giydirme. Altı sektör; her biri için makine, mürekkep ve malzeme eşleşmesi.'
       : 'Signage, packaging and labels, furniture, glass and metal, textile, vehicle graphics. Six sectors, each matched to machines, inks and materials.');
@@ -322,10 +297,10 @@ const schema = app
                 <li class="mlist__item">
                   <a href={machineHref(m, locale)}>
                     <span class="mlist__name">
-                      <span class="mlist__model code" lang="en">{m.data.model}</span>
-                      <span class="mlist__family">{machineFamilyName(m.data.family, locale)}</span>
+                      <span class="mlist__model code" lang="en">{m.model}</span>
+                      <span class="mlist__family">{machineFamilyName(m.family, locale)}</span>
                     </span>
-                    <span class="mlist__note muted">{m.data.i18n[locale].tagline}</span>
+                    <span class="mlist__note muted">{variant(m, locale) ?? summary(m, locale)}</span>
                     <span class="mlist__facts mono">
                       <span>{sizeOf(m)}</span>
                       <span>{speedOf(m)}</span>
@@ -352,12 +327,13 @@ const schema = app
             <p class="lead muted reveal">{sector.inksP}</p>
 
             <ul class="ilist reveal" role="list" data-stagger>
-              {appInks.map((ink) => (
+              {appInks.map((g) => (
                 <li class="ilist__item">
-                  <a href={inkHref(ink, locale)}>
-                    <span class="ilist__series code" lang="en">{ink.data.series}</span>
-                    <span class="ilist__role muted">{ink.data.i18n[locale].role}</span>
-                    <span class="ilist__family mono">{inkFamilyName(ink.data.family, locale)}</span>
+                  <a href={`${path('inks', locale)}#ink-${g.key}`}>
+                    <span class="ilist__series code">{INK_PROCESS_LABEL[g.key][locale]}</span>
+                    <span class="ilist__role muted">
+                      {tr ? `${g.n} makine` : `${g.n} ${g.n === 1 ? 'machine' : 'machines'}`}
+                    </span>
                     <span class="arrow" aria-hidden="true">›</span>
                   </a>
                 </li>
@@ -365,11 +341,8 @@ const schema = app
             </ul>
 
             <div class="cluster reveal app__inkcta">
-              <a class="link link--accent" href={path('compatibility', locale)}>
-                {t('openTable', locale)} <span class="arrow" aria-hidden="true">›</span>
-              </a>
-              <a class="link link--accent" href={path('documents', locale)}>
-                {t('documents', locale)} <span class="arrow" aria-hidden="true">›</span>
+              <a class="link link--accent" href={path('inks', locale)}>
+                {t('navInks', locale)} <span class="arrow" aria-hidden="true">›</span>
               </a>
             </div>
           </div>
@@ -388,7 +361,7 @@ const schema = app
             <p class="muted reveal app__note">
               {sector.substratesP}
               {' '}
-              <a class="link link--inline" href={path('samples', locale)}>{t('requestSample', locale)}</a>
+              <a class="link link--inline" href={path(live('samples') ?? 'quote', locale)}>{t('requestSample', locale)}</a>
             </p>
           </div>
         </div>
@@ -489,14 +462,13 @@ const schema = app
                     <td class="matrix__corner"></td>
                     {FAMILIES.map((f) => (
                       <th scope="col">
-                        <a class="link" href={path(FAMILY_ROUTE_KEY[f], locale)}>{FAMILY_SHORT[f][locale]}</a>
+                        <a class="link" href={path(FAMILY_ROUTE_KEY(f), locale)}>{FAMILY_SHORT[f]?.[locale] ?? f}</a>
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {apps.map((a) => {
-                    const covered = covering(a);
                     return (
                       <tr>
                         <th scope="row">
@@ -505,7 +477,7 @@ const schema = app
                           </a>
                         </th>
                         {FAMILIES.map((f) => (
-                          covered.some((m) => m.data.family === f)
+                          covers(a, f)
                             ? (
                               <td class="matrix__cell is-on">
                                 <span aria-hidden="true">✓</span>

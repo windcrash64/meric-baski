@@ -15,7 +15,7 @@
  *    still lands on the thank-you page. The script below only removes the full
  *    page reload; it is never load-bearing.
  */
-import { getCollection } from 'astro:content';
+import { products } from '../../lib/catalogue';
 
 import { SITE, type Locale } from '../../config/site';
 import { path } from '../../i18n/routes';
@@ -82,9 +82,9 @@ const cityOptions = [
    be offered here after it has been dropped from the site. */
 const machineOptions = variant === 'service'
   ? [
-      ...(await getCollection('machines'))
-        .sort((a, b) => a.data.order - b.data.order)
-        .map((m) => ({ value: m.data.model, label: m.data.model })),
+      ...products
+        .filter((p) => p.scope !== 'accessory')
+        .map((p) => ({ value: p.model, label: p.variant ? `${p.model} (${p.variant[locale]})` : p.model })),
       { value: tr ? 'Listede yok' : 'Not listed', label: tr ? 'Listede yok' : 'Not listed' },
     ]
   : [];

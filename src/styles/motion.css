@@ -49,6 +49,15 @@
   background: var(--accent);
 }
 
+/* Standalone accent links ("UV Flatbed: all models ›") are 20 px of text on
+   their own line. An invisible ::before grows the tap target to 44 px without
+   moving the text or the underline, which is anchored to the box itself. */
+.link--accent::before {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+
 /* Permanently underlined variant (body copy links) — the sweep reverses:
    the rule is there at rest and the accent travels through it on hover. */
 .link--inline {
@@ -436,7 +445,10 @@ summary::-webkit-details-marker {
     transform: none !important;
     clip-path: none !important;
     opacity: 1 !important;
-    transition: opacity 200ms linear !important;
+    /* No fade at all. A 200 ms opacity transition here meant that when the
+       preference was applied after load, or a full-page capture was taken in
+       the first moments, whole sections sat at 20% opacity mid-fade. */
+    transition: none !important;
   }
 
   .marquee__track {

@@ -9,7 +9,7 @@
  * letting the two copies drift.
  */
 import { SITE, type Locale } from '../config/site';
-import { FAMILY_ROUTE, path, type RouteKey } from '../i18n/routes';
+import { FAMILY_ROUTE, path, PLANNED, type RouteKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { machineFamilyName } from '../lib/product';
 import Base from './Base.astro';
@@ -200,7 +200,7 @@ const FAMILY_KEYS = Object.keys(FAMILY_ROUTE) as Array<keyof typeof FAMILY_ROUTE
 
 const ELSEWHERE: Array<{ key: RouteKey; label: string }> = tr
   ? [
-      { key: 'compatibility', label: 'Makine – mürekkep uyumluluk tablosu' },
+      { key: 'machines.compare', label: 'Makine karşılaştırma tablosu' },
       { key: 'inks', label: 'Mürekkep ve sarf malzemeleri' },
       { key: 'service', label: 'Teknik servis taahhütleri' },
       { key: 'documents', label: 'Belgeler ve Türkçe GBF' },
@@ -208,7 +208,7 @@ const ELSEWHERE: Array<{ key: RouteKey; label: string }> = tr
       { key: 'used', label: 'İkinci el makineler' },
     ]
   : [
-      { key: 'compatibility', label: 'Machine – ink compatibility matrix' },
+      { key: 'machines.compare', label: 'Machine comparison table' },
       { key: 'inks', label: 'Inks and consumables' },
       { key: 'service', label: 'Service commitments' },
       { key: 'documents', label: 'Documents and safety data sheets' },
@@ -647,7 +647,7 @@ const schema = variant === 'contact'
             </ul>
 
             <ul class="elsewhere" role="list">
-              {ELSEWHERE.map((item) => (
+              {ELSEWHERE.filter((item) => !PLANNED.has(item.key)).map((item) => (
                 <li><a class="link" href={path(item.key, locale)}>{item.label}</a></li>
               ))}
             </ul>

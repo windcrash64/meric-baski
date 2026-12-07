@@ -24,12 +24,19 @@ function reveals(): Cleanup {
   const targets = document.querySelectorAll<HTMLElement>('.reveal, .reveal-media, .stagger-line');
   if (!targets.length || !('IntersectionObserver' in window)) return () => {};
 
-  document.documentElement.setAttribute('data-reveal-armed', '');
-
-  if (reduced()) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return () => document.documentElement.removeAttribute('data-reveal-armed');
+  // With reduced motion there is nothing to wait for: never arm the hidden
+  // state, so the content is in its final state from the first paint. The
+  // preference can also change while the page is open, so keep listening.
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const showAll = () => targets.forEach((el) => el.classList.add('is-visible'));
+  if (motion.matches) {
+    showAll();
+    return () => {};
   }
+
+  document.documentElement.setAttribute('data-reveal-armed', '');
+  const onMotion = (e: MediaQueryListEvent) => { if (e.matches) showAll(); };
+  motion.addEventListener('change', onMotion);
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -68,6 +75,7 @@ function reveals(): Cleanup {
   return () => {
     clearTimeout(failsafe);
     io.disconnect();
+    motion.removeEventListener('change', onMotion);
     document.documentElement.removeAttribute('data-reveal-armed');
   };
 }
@@ -137,9 +145,20 @@ function mobileNav(): Cleanup {
 
   const onClick = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+    if (e.key === 'Escape') {
       setOpen(false);
       toggle.focus();
+      return;
+    }
+    // Focus stays in the open menu: the toggle and the panel's links form one
+    // loop, so Tab cannot wander into the page hidden behind the panel.
+    if (e.key === 'Tab') {
+      const stops = [toggle, ...panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+      const i = stops.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (i <= 0 ? stops.length - 1 : i - 1) : (i === -1 || i === stops.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      stops[next].focus();
     }
   };
 
@@ -278,13 +297,13 @@ function galleries(): Cleanup {
 }
 
 /* -------------------------------------------------------------------------
-   Rail navigation.
+   Rails.
 
-   A snapped rail is swipeable, but a swipe is invisible: nothing on the page
-   says the row continues. The buttons make it explicit, and they are the only
-   way to move it with a keyboard or a trackpad that does not scroll sideways.
-   They are hidden whenever the rail is not actually scrollable, so the same
-   markup can serve a phone rail and a desktop grid.
+   A rail is a CSS scroll-snap row that works with no JS at all. This adds what
+   a swipe cannot say: the position ("3 / 8"), previous / next buttons for the
+   widths that show them, and focus handling. The same markup serves the phone
+   rail and the desktop grid, so everything here keys off whether the row is
+   actually scrollable right now.
    ------------------------------------------------------------------------- */
 function rails(): Cleanup {
   const disposers: Cleanup[] = [];
@@ -294,21 +313,47 @@ function rails(): Cleanup {
     const nav = group.querySelector<HTMLElement>('[data-rail-nav]');
     const prev = group.querySelector<HTMLButtonElement>('[data-rail-prev]');
     const next = group.querySelector<HTMLButtonElement>('[data-rail-next]');
-    if (!rail || !nav || !prev || !next) return;
+    const count = group.querySelector<HTMLElement>('[data-rail-count]');
+    const list = rail?.firstElementChild as HTMLElement | null | undefined;
+    if (!rail || !list || !nav || !prev || !next) return;
+
+    /** Cards currently laid out (a card hidden by the cap or the finder has no box). */
+    const cards = () => [...list.children].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el.offsetParent !== null,
+    );
+    const counted = () => cards().filter((el) => !el.hasAttribute('data-rail-end'));
+
+    /** How far the scroller is padded on its inline edges: the page gutter. */
+    const gutter = () => parseFloat(getComputedStyle(rail).paddingInlineStart) || 0;
 
     const step = () => {
-      const first = rail.firstElementChild as HTMLElement | null;
+      const first = cards()[0];
       if (!first) return rail.clientWidth * 0.8;
-      const gap = parseFloat(getComputedStyle(rail).columnGap || '0') || 0;
+      const gap = parseFloat(getComputedStyle(list).columnGap || '0') || 0;
       return first.getBoundingClientRect().width + gap;
     };
 
+    const head = nav.closest<HTMLElement>('.rail-head');
+
     const sync = () => {
+      head?.toggleAttribute('data-ready', rail.scrollWidth > rail.clientWidth + 4);
       const scrollable = rail.scrollWidth > rail.clientWidth + 4;
       nav.hidden = !scrollable;
       if (!scrollable) return;
       prev.disabled = rail.scrollLeft <= 2;
       next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+
+      if (count) {
+        // Position = the last card that is fully in view, so "1 / 8" is what a
+        // reader has seen and the peeking card is not yet counted.
+        const items = counted();
+        const edge = rail.getBoundingClientRect().right + 2;
+        let seen = 0;
+        items.forEach((el, i) => {
+          if (el.getBoundingClientRect().right <= edge) seen = i + 1;
+        });
+        count.textContent = `${Math.max(1, seen)} / ${items.length}`;
+      }
     };
 
     const go = (dir: number) => rail.scrollBy({
@@ -316,21 +361,42 @@ function rails(): Cleanup {
       behavior: reduced() ? 'auto' : 'smooth',
     });
 
+    // Tabbing to a card that is cut off by the edge must bring all of it in.
+    // The browser scrolls it to the nearest edge, which with scroll-snap and
+    // the gutter does not always clear it, so the correction is explicit.
+    const onFocusIn = (e: FocusEvent) => {
+      const target = e.target as HTMLElement;
+      const card = cards().find((el) => el.contains(target));
+      if (!card || rail.scrollWidth <= rail.clientWidth + 4) return;
+      const r = rail.getBoundingClientRect();
+      const c = card.getBoundingClientRect();
+      const pad = gutter();
+      let delta = 0;
+      if (c.left < r.left + pad) delta = c.left - (r.left + pad);
+      else if (c.right > r.right - pad) delta = c.right - (r.right - pad);
+      if (Math.abs(delta) > 1) rail.scrollBy({ left: delta, behavior: reduced() ? 'auto' : 'smooth' });
+    };
+
     const onPrev = () => go(-1);
     const onNext = () => go(1);
 
     prev.addEventListener('click', onPrev);
     next.addEventListener('click', onNext);
     rail.addEventListener('scroll', sync, { passive: true });
+    rail.addEventListener('focusin', onFocusIn);
 
+    // Observe the list as well: filtering or a breakpoint change alters what
+    // can scroll without ever resizing the scroller itself.
     const ro = 'ResizeObserver' in window ? new ResizeObserver(sync) : null;
     ro?.observe(rail);
+    ro?.observe(list);
     sync();
 
     disposers.push(() => {
       prev.removeEventListener('click', onPrev);
       next.removeEventListener('click', onNext);
       rail.removeEventListener('scroll', sync);
+      rail.removeEventListener('focusin', onFocusIn);
       ro?.disconnect();
     });
   });
