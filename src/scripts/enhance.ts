@@ -87,7 +87,7 @@ function header(): Cleanup {
   if (sentinel && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       ([entry]) => el.setAttribute('data-condensed', String(!entry.isIntersecting)),
-      { rootMargin: '120px 0px 0px 0px' },
+      { rootMargin: '-120px 0px 0px 0px' },
     );
     io.observe(sentinel);
     disposers.push(() => io.disconnect());
@@ -118,20 +118,14 @@ function mobileNav(): Cleanup {
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const panel = document.getElementById('mobile-nav');
   if (!toggle || !panel) return () => {};
-  const pageContent = document.querySelectorAll<HTMLElement>('main, body > footer');
-  const desktop = matchMedia('(min-width: 1024px)');
 
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
     document.documentElement.dataset.navOpen = String(open);
     document.body.style.overflow = open ? 'hidden' : '';
-    panel.inert = !open;
-    pageContent.forEach(el => { el.inert = open; });
     if (open) {
       panel.hidden = false;
-      requestAnimationFrame(() => {
-        if (!panel.inert) panel.setAttribute('data-open', 'true');
-      });
+      requestAnimationFrame(() => panel.setAttribute('data-open', 'true'));
     } else {
       panel.setAttribute('data-open', 'false');
       // Wait out the clip-path transition before removing it from the a11y tree.
@@ -150,15 +144,11 @@ function mobileNav(): Cleanup {
   };
 
   toggle.addEventListener('click', onClick);
-  const onDesktop = () => { if (desktop.matches) setOpen(false); };
-  desktop.addEventListener('change', onDesktop);
   addEventListener('keydown', onKey);
   panel.hidden = true;
 
   return () => {
     toggle.removeEventListener('click', onClick);
-    desktop.removeEventListener('change', onDesktop);
-    pageContent.forEach(el => { el.inert = false; });
     removeEventListener('keydown', onKey);
     document.body.style.overflow = '';
     delete document.documentElement.dataset.navOpen;
@@ -385,14 +375,8 @@ function heroSlider(): Cleanup {
       if (on) el.removeAttribute('aria-hidden');
       else el.setAttribute('aria-hidden', 'true');
     });
-    frames.forEach((el, i) => {
-      el.dataset.active = String(i === index);
-      el.setAttribute('aria-hidden', String(i !== index));
-    });
-    dots.forEach((d, i) => {
-      d.setAttribute('aria-selected', String(i === index));
-      d.tabIndex = i === index ? 0 : -1;
-    });
+    frames.forEach((el, i) => { el.dataset.active = String(i === index); });
+    dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === index)));
     if (count) {
       count.textContent =
         `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
@@ -438,24 +422,7 @@ function heroSlider(): Cleanup {
   pause?.addEventListener('click', onPause);
   hero.querySelector('[data-hero-prev]')?.addEventListener('click', onPrev);
   hero.querySelector('[data-hero-next]')?.addEventListener('click', onNext);
-  const tabList = root.querySelector('[role="tablist"]');
-  const onTabClick = (event: Event) => {
-    const target = (event.target as Element).closest<HTMLButtonElement>('[data-hero-dot]');
-    if (!target || !dots.includes(target)) return;
-    setPaused(true);
-    show(dots.indexOf(target));
-  };
-  const onTabKey = (event: Event) => {
-    const keyEvent = event as KeyboardEvent;
-    const positions: Record<string, number> = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: dots.length - 1 };
-    if (!(keyEvent.key in positions)) return;
-    keyEvent.preventDefault();
-    setPaused(true);
-    show(positions[keyEvent.key]);
-    dots[index].focus();
-  };
-  tabList?.addEventListener('click', onTabClick);
-  tabList?.addEventListener('keydown', onTabKey);
+  dots.forEach((d, i) => d.addEventListener('click', () => { setPaused(true); show(i); }));
   hero.addEventListener('mouseenter', onEnter);
   hero.addEventListener('mouseleave', onLeave);
   hero.addEventListener('focusin', onEnter);
@@ -506,8 +473,6 @@ function heroSlider(): Cleanup {
   return () => {
     stop();
     pause?.removeEventListener('click', onPause);
-    tabList?.removeEventListener('click', onTabClick);
-    tabList?.removeEventListener('keydown', onTabKey);
     hero.removeEventListener('mouseenter', onEnter);
     hero.removeEventListener('mouseleave', onLeave);
     hero.removeEventListener('focusin', onEnter);
@@ -541,7 +506,7 @@ function marquees(): Cleanup {
 }
 
 /* ------------------------------------------------------------------------- */
-export function boot() {
+function boot() {
   cleanups.forEach((c) => c());
   cleanups = [
     reveals(), header(), mobileNav(), counters(),

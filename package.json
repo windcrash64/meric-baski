@@ -12,10 +12,9 @@
     "images": "node tools/build-images.mjs",
     "fonts": "bash tools/fonts.sh",
     "brand": "tools/.venv/Scripts/python.exe tools/build_brand.py",
-    "build": "node tools/build-og.mjs && astro build",
+    "build": "node tools/build-images.mjs && node tools/build-og.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:design": "node tools/check-design.mjs",
     "og": "node tools/build-og.mjs"
   },
   "dependencies": {

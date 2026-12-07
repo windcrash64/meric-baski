@@ -30,8 +30,6 @@ export interface HeroSlide {
   body: string;
   href: string;
   alt: string;
-  srcset?: string;
-  specs?: { label: string; value: string }[];
 }
 
 export interface Props {
@@ -39,27 +37,22 @@ export interface Props {
   locale: Locale;
   heading: string;
   intro: string;
-  familyStudio?: boolean;
 }
 
-const { slides, locale, heading, intro, familyStudio = false } = Astro.props;
+const { slides, locale, heading, intro } = Astro.props;
 const tr = locale === 'tr';
-const brochure = slides[0]?.specs !== undefined;
 ---
 
-<section class:list={['hero', { 'brochure-hero': brochure, 'studio-hero': familyStudio }]} data-ground="paper" data-accent="cyan" data-hero aria-labelledby="hero-title">
+<section class="hero" data-ground="paper" data-accent="cyan" data-hero aria-labelledby="hero-title">
   <div class="shell hero__grid">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__h1">{heading}</h1>
-      {intro && <p class="hero__intro muted">{intro}</p>}
+      <p class="hero__intro muted">{intro}</p>
 
       <div class="hero__slides">
         {slides.map((slide, i) => (
           <article
             class="hero__slide"
-            id={`hero-slide-${i}`}
-            role="tabpanel"
-            aria-labelledby={`hero-tab-${i}`}
             data-hero-slide
             data-active={i === 0 ? 'true' : 'false'}
             aria-hidden={i === 0 ? undefined : 'true'}
@@ -70,11 +63,8 @@ const brochure = slides[0]?.specs !== undefined;
               {slide.model.split(' ').map((w, n) => <>{n > 0 ? ' ' : ''}<span>{w}</span></>)}
             </h2>
             <p class="hero__body">{slide.body}</p>
-            {slide.specs?.length && <dl class="model-specs">
-              {slide.specs.map(spec => <div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}
-            </dl>}
             <a class="btn" href={slide.href}>
-              {familyStudio ? (tr ? 'Aileyi incele' : 'Explore family') : (tr ? 'Ürünü incele' : 'View product')}
+              {tr ? 'Ürünü İncele' : 'View product'}
               <span class="btn__arrow" aria-hidden="true">→</span>
             </a>
           </article>
@@ -83,8 +73,8 @@ const brochure = slides[0]?.specs !== undefined;
 
       <div class="hero__controls">
         <div class="hero__dots" role="tablist" aria-label={t('carousel', locale)}>
-          {slides.map((slide, i) => (
-            <button type="button" role="tab" id={`hero-tab-${i}`} aria-controls={`hero-slide-${i}`} tabindex={i === 0 ? 0 : -1} data-hero-dot aria-selected={i === 0} aria-label={slide.model}>
+          {slides.map((slide) => (
+            <button type="button" role="tab" data-hero-dot aria-selected="false" aria-label={slide.model}>
               <span class="visually-hidden">{slide.model}</span>
             </button>
           ))}
@@ -101,19 +91,18 @@ const brochure = slides[0]?.specs !== undefined;
 
     <div class="hero__media" data-ground="panel" aria-hidden="false">
       {slides.map((slide, i) => (
-        <div class="hero__frame" data-hero-frame data-active={i === 0 ? 'true' : 'false'} aria-hidden={i !== 0}>
-          {brochure || familyStudio ? <img src={slide.image} srcset={slide.srcset} sizes="(min-width: 1024px) 56vw, 100vw" alt={slide.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /> : <Picture
+        <div class="hero__frame" data-hero-frame data-active={i === 0 ? 'true' : 'false'}>
+          <Picture
             src={slide.image}
             alt={slide.alt}
             ratio="none"
             graded={false}
             priority={i === 0}
             sizes="(min-width: 1024px) 56vw, 100vw"
-          />}
+          />
         </div>
       ))}
 
-      {familyStudio && <small class="studio-caption">{tr ? 'Makine ailesi · Temsili çizim' : 'Machine family · Illustrative rendering'}</small>}
       <!-- Legibility scrim. The one gradient on the site, and it is functional:
            on a phone the copy sits over the render, and the render's lower area
            is not reliably dark enough on every slide to carry white type. It is
@@ -136,9 +125,6 @@ const brochure = slides[0]?.specs !== undefined;
 </section>
 
 <style>
-  @media(max-width:767px) and (min-height:700px){.hero.studio-hero{height:min(80svh,710px);}}
-  .studio-caption {position:absolute; inset:auto 1rem .85rem auto; z-index:2; font:400 .68rem/1.4 var(--font-mono); color:#404853;}
-  @media(max-width:1023px){.studio-caption{inset:.5rem 1rem auto auto;}}
   /* Mobile-first. The stacked band-over-copy layout is the BASE; the two-column
      layout is opted into when the viewport is genuinely wide — either a real
      desktop, or a landscape phone, which is wide but only ~300 px tall and

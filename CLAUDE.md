@@ -72,7 +72,11 @@ GLB'ye veya bir script'e dokunan commit CSS'i değiştirmez; hash eşleşir ve
 
 ## Yayınlama
 
-Vercel, `claude/dijital-baski-website-9563dx` dalından `npm run build` çalıştırır.
-Canlı sayfalar `catalog-site/` içindedir. Ürün görselleri üretici kataloğundaki
-model kaydından alınır. Yayın sonrasında iki dildeki model adreslerini,
-mobil sürgüyü ve teklif talebini canlı adreste kontrol edin.
+Production dalı `claude/dijital-baski-website-9563dx`, `main` değil. İkisi de aynı
+commit'te tutulur:
+
+```bash
+git push origin main && git push origin main:claude/dijital-baski-website-9563dx
+```
+
+Vercel `npm run build` çalıştırır, yani görsel merdiveni orada üretilir.

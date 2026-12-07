@@ -5,4 +5,4 @@ Allow: /
 Disallow: /tesekkurler/
 Disallow: /en/thank-you/
 
-Sitemap: https://meric-baski.vercel.app/sitemap.xml
+Sitemap: https://meric-baski.vercel.app/sitemap-index.xml
