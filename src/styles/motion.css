@@ -49,6 +49,15 @@
   background: var(--accent);
 }
 
+/* Standalone accent links ("UV Flatbed: all models ›") are 20 px of text on
+   their own line. An invisible ::before grows the tap target to 44 px without
+   moving the text or the underline, which is anchored to the box itself. */
+.link--accent::before {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+
 /* Permanently underlined variant (body copy links) — the sweep reverses:
    the rule is there at rest and the accent travels through it on hover. */
 .link--inline {

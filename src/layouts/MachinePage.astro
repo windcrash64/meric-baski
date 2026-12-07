@@ -183,7 +183,7 @@ const productSchema = {
           {printsOn && <p class="lead reveal">{printsOn}</p>}
           {apps.length > 0 && (
             <div class="reveal chips-block">
-              <h3 class="eyebrow">{t('applications', locale)}</h3>
+              <h2 class="eyebrow">{t('applications', locale)}</h2>
               <ul class="chips" role="list">
                 {apps.map((a) => <li class="chip mono">{clean(a)}</li>)}
               </ul>

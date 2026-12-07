@@ -137,9 +137,20 @@ function mobileNav(): Cleanup {
 
   const onClick = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+    if (e.key === 'Escape') {
       setOpen(false);
       toggle.focus();
+      return;
+    }
+    // Focus stays in the open menu: the toggle and the panel's links form one
+    // loop, so Tab cannot wander into the page hidden behind the panel.
+    if (e.key === 'Tab') {
+      const stops = [toggle, ...panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+      const i = stops.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (i <= 0 ? stops.length - 1 : i - 1) : (i === -1 || i === stops.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      stops[next].focus();
     }
   };
 

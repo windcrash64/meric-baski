@@ -94,7 +94,7 @@ const description = tr
           <h2 id={`cmp-${b.family.id}-h`}>
             <a class="link" href={path(machineFamilyRoute(b.family.id), locale)}>{b.family.label[locale]}</a>
           </h2>
-          <div class="table-wrap" tabindex="0" role="region" aria-label={b.family.label[locale]}>
+          <div class="table-wrap" tabindex="0" role="region" aria-label={`${b.family.label[locale]}: ${tr ? 'karşılaştırma tablosu' : 'comparison table'}`}>
             <table class="spec-table cmp__table">
               <thead>
                 <tr>

@@ -89,7 +89,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
         href={switchLocale(routeKey, other, routeExtra)}
         hreflang={other}
         lang={other}
-        aria-label={t(other === 'en' ? 'switchToEnglish' : 'switchToTurkish', locale)}
+        aria-label={`${locale.toUpperCase()} / ${other.toUpperCase()}: ${t(other === 'en' ? 'switchToEnglish' : 'switchToTurkish', locale)}`}
       >
         <span aria-hidden="true">{locale.toUpperCase()}</span>
         <span class="site-header__lang-sep" aria-hidden="true">/</span>
