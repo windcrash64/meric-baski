@@ -90,7 +90,7 @@
   "catalogue/6090ct": {
     "intrinsic": {
       "w": 607,
-      "h": 392
+      "h": 379
     },
     "widths": [
       400
@@ -98,11 +98,11 @@
   },
   "catalogue/808-dtf-max": {
     "intrinsic": {
-      "w": 280,
-      "h": 181
+      "w": 271,
+      "h": 171
     },
     "widths": [
-      280
+      271
     ]
   },
   "catalogue/a-3202s": {
@@ -168,7 +168,7 @@
   "catalogue/a-600-pro": {
     "intrinsic": {
       "w": 712,
-      "h": 646
+      "h": 582
     },
     "widths": [
       400,
@@ -177,7 +177,7 @@
   },
   "catalogue/a-6090-uv": {
     "intrinsic": {
-      "w": 829,
+      "w": 826,
       "h": 590
     },
     "widths": [
@@ -196,11 +196,11 @@
   },
   "catalogue/a3-dtf-max": {
     "intrinsic": {
-      "w": 301,
-      "h": 233
+      "w": 280,
+      "h": 208
     },
     "widths": [
-      301
+      280
     ]
   },
   "catalogue/a3-uv-dtf": {
@@ -214,11 +214,11 @@
   },
   "catalogue/a301dtf": {
     "intrinsic": {
-      "w": 394,
-      "h": 192
+      "w": 354,
+      "h": 159
     },
     "widths": [
-      400
+      354
     ]
   },
   "catalogue/aj-1301tx": {
@@ -257,7 +257,7 @@
   },
   "catalogue/aj-1800h": {
     "intrinsic": {
-      "w": 1600,
+      "w": 1582,
       "h": 827
     },
     "widths": [
@@ -269,7 +269,7 @@
   },
   "catalogue/aj-1800ht": {
     "intrinsic": {
-      "w": 1600,
+      "w": 1582,
       "h": 827
     },
     "widths": [
@@ -348,11 +348,11 @@
   },
   "catalogue/aj-1904s": {
     "intrinsic": {
-      "w": 405,
-      "h": 228
+      "w": 376,
+      "h": 208
     },
     "widths": [
-      400
+      376
     ]
   },
   "catalogue/aj-1904tx-pro": {
@@ -379,8 +379,8 @@
   },
   "catalogue/aj-1904txq": {
     "intrinsic": {
-      "w": 435,
-      "h": 232
+      "w": 432,
+      "h": 230
     },
     "widths": [
       400
@@ -399,26 +399,26 @@
   },
   "catalogue/aj-1906s-pro": {
     "intrinsic": {
-      "w": 321,
-      "h": 166
+      "w": 309,
+      "h": 158
     },
     "widths": [
-      321
+      309
     ]
   },
   "catalogue/aj-1908s-pro": {
     "intrinsic": {
-      "w": 321,
-      "h": 166
+      "w": 309,
+      "h": 158
     },
     "widths": [
-      321
+      309
     ]
   },
   "catalogue/aj-1908tx": {
     "intrinsic": {
       "w": 1600,
-      "h": 784
+      "h": 767
     },
     "widths": [
       400,
@@ -429,7 +429,7 @@
   },
   "catalogue/aj-1912tx-plus": {
     "intrinsic": {
-      "w": 791,
+      "w": 761,
       "h": 410
     },
     "widths": [
@@ -439,8 +439,8 @@
   },
   "catalogue/aj-2008tx-plus": {
     "intrinsic": {
-      "w": 1600,
-      "h": 874
+      "w": 1585,
+      "h": 866
     },
     "widths": [
       400,
@@ -451,29 +451,29 @@
   },
   "catalogue/aj-2008tx-pro": {
     "intrinsic": {
-      "w": 302,
-      "h": 163
+      "w": 283,
+      "h": 153
     },
     "widths": [
-      302
+      283
     ]
   },
   "catalogue/aj-2016tx-pro": {
     "intrinsic": {
-      "w": 302,
-      "h": 163
+      "w": 283,
+      "h": 153
     },
     "widths": [
-      302
+      283
     ]
   },
   "catalogue/aj-2216tx-plus": {
     "intrinsic": {
-      "w": 320,
-      "h": 166
+      "w": 307,
+      "h": 158
     },
     "widths": [
-      320
+      307
     ]
   },
   "catalogue/aj-2513-uv": {
@@ -503,7 +503,7 @@
   "catalogue/aj-3200hs": {
     "intrinsic": {
       "w": 1600,
-      "h": 551
+      "h": 448
     },
     "widths": [
       400,
@@ -568,11 +568,11 @@
   },
   "catalogue/aj-3208tx-pro": {
     "intrinsic": {
-      "w": 374,
-      "h": 159
+      "w": 371,
+      "h": 152
     },
     "widths": [
-      374
+      371
     ]
   },
   "catalogue/aj-3216tx-plus": {
@@ -598,8 +598,8 @@
   },
   "catalogue/aj-330e": {
     "intrinsic": {
-      "w": 1312,
-      "h": 1052
+      "w": 1271,
+      "h": 1004
     },
     "widths": [
       400,
@@ -648,7 +648,7 @@
   },
   "catalogue/aj-9060x3-uv": {
     "intrinsic": {
-      "w": 1095,
+      "w": 1086,
       "h": 640
     },
     "widths": [
@@ -659,7 +659,7 @@
   },
   "catalogue/aj-9060x4-uv-pr": {
     "intrinsic": {
-      "w": 1095,
+      "w": 1086,
       "h": 640
     },
     "widths": [
@@ -670,7 +670,7 @@
   },
   "catalogue/aj-9060x4-uv": {
     "intrinsic": {
-      "w": 1095,
+      "w": 1086,
       "h": 640
     },
     "widths": [
@@ -691,13 +691,12 @@
   },
   "catalogue/aj-s580": {
     "intrinsic": {
-      "w": 930,
+      "w": 882,
       "h": 432
     },
     "widths": [
       400,
-      640,
-      960
+      640
     ]
   },
   "catalogue/as100": {
@@ -750,7 +749,7 @@
   "catalogue/em1800": {
     "intrinsic": {
       "w": 1600,
-      "h": 646
+      "h": 645
     },
     "widths": [
       400,
