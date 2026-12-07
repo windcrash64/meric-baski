@@ -175,7 +175,10 @@ function searchText(p: Product): string {
     .filter(Boolean)
     .map((s) => clean(String(s)))
     .join(' ')
-    .toLocaleLowerCase(tr ? 'tr-TR' : 'en-GB');
+    .toLocaleLowerCase(tr ? 'tr-TR' : 'en-GB')
+    // Fold dotless ı: Turkish lower-cases the model code I3200 to ı3200, so a
+    // buyer typing i3200 on the TR page found 2 of 13 flatbeds (EN: 6).
+    .replace(/ı/g, 'i');
 }
 
 const title = family
@@ -269,9 +272,12 @@ const compareHref = path('machines.compare', locale);
             </div>
           )}
 
-          <RailHead locale={locale} />
+          {!family && <RailHead locale={locale} />}
 
-          <ul class="cards cards--2" role="list" data-stagger data-rail>
+          {/* A family page IS the list, so on a phone it stacks as compact rows
+              rather than a one-card-at-a-time rail (13 UV flatbeds = 13 swipes).
+              The all-machines page keeps one rail per family. */}
+          <ul class:list={['cards cards--2', family && 'cards--list']} role="list" data-stagger data-rail={family ? undefined : ''}>
             {group.products.map((m) => {
               const image = productImage(m.id);
               const maker = brandName(m);
@@ -560,6 +566,63 @@ const compareHref = path('machines.compare', locale);
     font-variant-numeric: tabular-nums;
   }
 
+  /* --- family page on a phone: compact rows instead of a rail --- */
+  @media (max-width: 767px) {
+    .cards--list {
+      grid-auto-flow: row;
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-columns: auto;
+      gap: var(--sp-3);
+      overflow: visible;
+      scroll-snap-type: none;
+      margin-inline: 0;
+      padding-inline: 0;
+      padding-block-end: 0;
+    }
+
+    .cards--list .pcard {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .cards--list .pcard__media {
+      flex: 0 0 38%;
+      display: grid;
+      align-items: center;
+    }
+
+    .cards--list .pcard__body {
+      gap: var(--sp-2);
+      padding: var(--sp-4);
+      min-width: 0;
+    }
+
+    .cards--list .pcard__model {
+      font-size: var(--step-1);
+    }
+
+    .cards--list .pcard__tagline,
+    .cards--list .pcard__cta,
+    .cards--list .pcard__spec:nth-child(n + 3) {
+      display: none;
+    }
+
+    .cards--list .pcard__specs {
+      margin-block-start: 0;
+    }
+
+    .cards--list .pcard__spec {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding-block: var(--sp-1);
+    }
+
+    .cards--list .pcard__spec-v {
+      text-align: left;
+    }
+  }
+
   .pcard__cta {
     font-size: var(--step--1);
     font-weight: 500;
@@ -587,7 +650,7 @@ const compareHref = path('machines.compare', locale);
     root.hidden = false;
 
     const apply = () => {
-      const words = input.value.toLocaleLowerCase(locale).split(/\s+/).filter(Boolean);
+      const words = input.value.toLocaleLowerCase(locale).replace(/ı/g, 'i').split(/\s+/).filter(Boolean);
       let shown = 0;
       for (const card of cards) {
         const hay = card.dataset.search ?? '';
