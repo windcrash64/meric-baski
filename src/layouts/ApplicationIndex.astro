@@ -17,7 +17,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 import { SITE, type Locale } from '../config/site';
-import { path, type RouteKey } from '../i18n/routes';
+import { live, path, type RouteKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { SUBSTRATES, type SubstrateKey } from '../i18n/specs';
 import { FAMILY_SHORT } from '../i18n/families';
@@ -361,7 +361,7 @@ const schema = app
             <p class="muted reveal app__note">
               {sector.substratesP}
               {' '}
-              <a class="link link--inline" href={path('samples', locale)}>{t('requestSample', locale)}</a>
+              <a class="link link--inline" href={path(live('samples') ?? 'quote', locale)}>{t('requestSample', locale)}</a>
             </p>
           </div>
         </div>

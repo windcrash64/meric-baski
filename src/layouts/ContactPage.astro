@@ -9,7 +9,7 @@
  * letting the two copies drift.
  */
 import { SITE, type Locale } from '../config/site';
-import { FAMILY_ROUTE, path, type RouteKey } from '../i18n/routes';
+import { FAMILY_ROUTE, path, PLANNED, type RouteKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { machineFamilyName } from '../lib/product';
 import Base from './Base.astro';
@@ -647,7 +647,7 @@ const schema = variant === 'contact'
             </ul>
 
             <ul class="elsewhere" role="list">
-              {ELSEWHERE.map((item) => (
+              {ELSEWHERE.filter((item) => !PLANNED.has(item.key)).map((item) => (
                 <li><a class="link" href={path(item.key, locale)}>{item.label}</a></li>
               ))}
             </ul>

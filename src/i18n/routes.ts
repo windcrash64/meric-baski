@@ -81,6 +81,28 @@ export const ROUTES = {
   terms: { tr: 'kullanim-kosullari', en: 'terms-of-use' },
 } satisfies Record<RouteKey, Record<Locale, string>>;
 
+/**
+ * Route keys that have a slug but no page yet (documents, financing, used
+ * machines…). A link to them is a 404, which is worse than no link, so every
+ * template asks `live()` first. Two have an honest stand-in: a service request
+ * goes through the contact form, a sample request through the quote form.
+ * When one of these pages is built, delete it from PLANNED.
+ */
+export const PLANNED: ReadonlySet<RouteKey> = new Set<RouteKey>([
+  'service.request', 'service.training', 'service.warranty', 'documents',
+  'about.references', 'about.events', 'finance', 'used', 'insights', 'samples',
+]);
+const STAND_IN: Partial<Record<RouteKey, RouteKey>> = {
+  'service.request': 'contact',
+  samples: 'quote',
+};
+
+/** The key to link to: itself, its stand-in, or null when nothing exists yet. */
+export function live(key: RouteKey): RouteKey | null {
+  if (!PLANNED.has(key)) return key;
+  return STAND_IN[key] ?? null;
+}
+
 /** Catalogue family id -> the route key of its category page. */
 export const FAMILY_ROUTE = {
   'uv-flatbed': 'machines.uvFlatbed',

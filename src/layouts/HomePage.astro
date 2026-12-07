@@ -1,6 +1,6 @@
 ---
 import { SITE, type Locale } from '../config/site';
-import { FAMILY_ROUTE, path } from '../i18n/routes';
+import { FAMILY_ROUTE, live, path } from '../i18n/routes';
 import { FAMILY_ROLE, FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import { CHANNELS, type ChannelCode } from '../i18n/specs';
@@ -321,7 +321,7 @@ const description = tr
             </li>
           ))}
         </ol>
-        <a class="btn btn--outline" href={path('service.request', locale)}>
+        <a class="btn btn--outline" href={path(live('service.request') ?? 'contact', locale)}>
           {t('serviceRequest', locale)}
           <span class="btn__arrow" aria-hidden="true">→</span>
         </a>

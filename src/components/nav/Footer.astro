@@ -1,6 +1,6 @@
 ---
 import { SITE, type Locale } from '../../config/site';
-import { path, type RouteKey } from '../../i18n/routes';
+import { path, PLANNED, type RouteKey } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Logo from '../ui/Logo.astro';
 
@@ -103,7 +103,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
         <nav class="site-footer__col" aria-label={col.heading}>
           <h2 class="eyebrow">{col.heading}</h2>
           <ul role="list">
-            {col.links.map((key) => (
+            {col.links.filter((key) => !PLANNED.has(key as RouteKey)).map((key) => (
               <li><a class="link" href={path(key, locale)}>{label(key)}</a></li>
             ))}
           </ul>
@@ -239,6 +239,6 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
   }
 
   .site-footer__credits {
-    color: color-mix(in srgb, var(--muted-dark) 70%, transparent);
+    color: color-mix(in srgb, var(--muted-dark) 82%, transparent); /* 70% measured 4.18:1, under AA */
   }
 </style>
