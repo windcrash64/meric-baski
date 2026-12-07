@@ -238,7 +238,7 @@ const COMPACT_MAX = 44;
 export function compact(p: Product, key: string, locale: Locale): string | null {
   const s = p.specs[key];
   if (!s) return null;
-  const tx = text(s.text[locale]);
+  const tx = cleanSpecText(key, text(s.text[locale]), locale);
 
   if (key === 'printWidth' && /class|sınıf/i.test(s.text.en) && typeof s.value === 'number') {
     return `${fmt(s.value / 1000, locale)} m ${locale === 'tr' ? 'sınıfı' : 'class'}`;
@@ -300,6 +300,93 @@ export function headlineMetrics(p: Product, locale: Locale, n = 4): Metric[] {
   return out.slice(0, n);
 }
 
+/* --- spec display text ------------------------------------------------------------ */
+
+/**
+ * The sheet's text for a spec, written for a table row that already has a label.
+ *
+ * The catalogue records what each brochure line said, so a value often repeats
+ * its own label ("Baskı alanı" | "Baskı boyutu (G x D) 2500 x 1300 mm") or
+ * carries a note about the PDF rather than the machine ("(tabloda … satırı)").
+ * Both are right in the data and wrong on a page. This only removes words; it
+ * never changes a figure, and catalogue/*.json is not touched.
+ */
+const LEAD: Record<string, { tr: string[]; en: string[] }> = {
+  printArea: { tr: ['Azami baskı boyutu', 'Baskı alanı', 'Baskı boyutu'], en: ['Max print size', 'Print area', 'Printing size'] },
+  printWidth: { tr: ['Baskı genişliği'], en: ['Printing width', 'Print width'] },
+  mediaWidth: { tr: ['Malzeme genişliği'], en: ['Media width'] },
+  mediaThickness: { tr: ['Malzeme kalınlığı'], en: ['Media thickness'] },
+  colors: { tr: ['Renkler'], en: ['Colors', 'Colours'] },
+  resolution: { tr: ['Baskı çözünürlüğü'], en: ['Printing resolution'] },
+  power: { tr: ['Güç kaynağı'], en: ['Power supply'] },
+  environment: { tr: ['Çalışma ortamı'], en: [] },
+  dimensions: { tr: ['Makine ölçüleri', 'Ölçüler'], en: ['Machine dimensions', 'Printer dimensions', 'Machine size', 'Dimensions'] },
+  weight: { tr: ['Ağırlık'], en: ['Weight'] },
+  packing: { tr: ['Ambalaj ölçüleri', 'Ambalaj'], en: ['Packing dimensions', 'Packing size', 'Package', 'Packing'] },
+  fileFormats: { tr: ['Dosya biçimleri'], en: ['File formats'] },
+  mediaWeight: { tr: ['Malzeme ağırlığı'], en: ['Media weight'] },
+};
+
+/** The label repeated after the number: "3.220 mm medya genişliği". */
+const TRAIL: Record<string, { tr: string[]; en: string[] }> = {
+  printArea: { tr: ['baskı alanı'], en: ['print size'] },
+  printWidth: { tr: ['baskı genişliği'], en: ['print width'] },
+  mediaWidth: { tr: ['medya genişliği'], en: ['media width'] },
+  mediaThickness: { tr: ['baskı kalınlığı'], en: ['printing thickness'] },
+  mediaWeight: { tr: ['medya ağırlığı'], en: ['media weight'] },
+};
+
+/** A bracketed remark about the brochure, not the machine. */
+const PROVENANCE = /\s*\((?=[^()]*(?:tablo|kağıtta|katalog|kapakta|sayfada|basıl|table|printed|catalogue|cover|labelled|labels))[^()]*(?:\([^()]*\)[^()]*)*\)/gi;
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function cleanSpecText(key: string, raw: string, locale: Locale): string {
+  let s = raw;
+
+  // "The "Printing Width" row reads 3200*2000mm, i.e. a print area of 3200 x 2000 mm"
+  s = s.replace(/^.*?(?:yani baskı alanı|i\.e\. a print area of)\s+/i, '');
+  // 'Tabloda "Color, W, color, V" olarak yazılı'
+  s = s.replace(/^Tabloda\s+"([^"]+)"\s+olarak yazılı$/i, '$1');
+  // Series widths keep their "class, not a maximum" note; every other
+  // bracketed remark about the brochure goes.
+  if (!(key === 'printWidth' && /sınıfı \(katalogdaki|class \(size label/i.test(s))) s = s.replace(PROVENANCE, '');
+  // Ink type: "(UV rulodan ruloya yazıcı)" names the machine, not the ink.
+  if (key === 'inkType') s = s.replace(/\s*\([^()]*(?:yazıcı|printer)\)/gi, '');
+
+  const lead = LEAD[key]?.[locale] ?? [];
+  for (let pass = 0; pass < 2; pass++) {
+    for (const l of lead) {
+      const m = s.match(new RegExp(`^${esc(l)}(?=[\\s:(]|$)\\s*:?\\s*`, 'i'));
+      if (!m || m[0].length === s.length) continue;
+      s = s.slice(m[0].length);
+      // A qualifier that followed the label moves behind the figure:
+      // "(G x D) 2500 x 1300 mm" → "2500 x 1300 mm (G x D)".
+      const q = s.match(/^(\([^()]+\))\s+(.+)$/);
+      if (q) s = q[2].endsWith(')') ? `${q[2]}, ${q[1].slice(1, -1)}` : `${q[2]} ${q[1]}`;
+      break;
+    }
+  }
+  // English leftovers inside a Turkish value ("Makine ölçüleri Machine dimensions L5700…").
+  if (key === 'dimensions') {
+    s = s.replace(/^(Machine dimensions|Machine size)\s+/i, '');
+    if (locale === 'tr') s = s.replace(/with lifting beam installed/i, 'kaldırma kirişi takılıyken');
+  }
+
+  for (const t of TRAIL[key]?.[locale] ?? []) {
+    s = s.replace(new RegExp(`((?:mm|cm|kg|m|in\\.?)\\)?)\\s+${esc(t)}(?=\\s|$|\\))`, 'i'), '$1');
+  }
+
+  s = s.replace(/\s{2,}/g, ' ').trim();
+  return s ? s.charAt(0).toLocaleUpperCase(locale === 'tr' ? 'tr-TR' : 'en-GB') + s.slice(1) : raw;
+}
+
+/** A spec's display text for the locale, or null when the sheet left it empty. */
+export function specText(p: Product, key: string, locale: Locale): string | null {
+  const s = p.specs[key];
+  return s ? cleanSpecText(key, text(s.text[locale]), locale) : null;
+}
+
 /* --- spec rows for the table ------------------------------------------------------ */
 
 export interface SpecRow {
@@ -313,7 +400,7 @@ export function specRows(p: Product, locale: Locale): SpecRow[] {
   return SPEC_ORDER.flatMap((key) => {
     const s = p.specs[key];
     if (!s) return [];
-    return [{ key, label: specLabel(key, locale), value: text(s.text[locale]) }];
+    return [{ key, label: specLabel(key, locale), value: cleanSpecText(key, text(s.text[locale]), locale) }];
   });
 }
 

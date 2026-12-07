@@ -14,7 +14,7 @@ import { SITE, type Locale } from '../config/site';
 import { path } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import {
-  products, inkProcess, INK_PROCESS_ORDER, INK_PROCESS_LABEL, text as clean, specLabel,
+  products, inkProcess, INK_PROCESS_ORDER, INK_PROCESS_LABEL, specText, specLabel, variant,
   type Product,
 } from '../lib/catalogue';
 import { machineHref } from '../lib/product';
@@ -39,10 +39,7 @@ const groups = INK_PROCESS_ORDER
 
 const total = groups.reduce((n, g) => n + g.rows.length, 0);
 
-const cell = (p: Product, key: string) => {
-  const s = p.specs[key];
-  return s ? clean(s.text[locale]) : null;
-};
+const cell = (p: Product, key: string) => specText(p, key, locale);
 
 const INTRO: Record<Locale, string[]> = {
   tr: [
@@ -110,6 +107,8 @@ const description = tr
                   <tr>
                     <th scope="row">
                       <a class="link code" lang="en" href={machineHref(p, locale)}>{p.model}</a>
+                      {/* Two sheets share the name AJ-9060X4 UV; the variant tells them apart. */}
+                      {variant(p, locale) && <span class="ink__variant mono">{variant(p, locale)}</span>}
                     </th>
                     <td>{cell(p, 'inkType') ?? '—'}</td>
                     <td>{cell(p, 'colors') ?? '—'}</td>
@@ -188,5 +187,6 @@ const description = tr
 
   .ink-table th[scope='row'] { width: 16%; white-space: nowrap; color: var(--ink); }
   .ink-table thead th { width: auto; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.1em; text-transform: uppercase; }
+  .ink__variant { display: block; font-size: var(--step--2); color: var(--muted); margin-block-start: 2px; font-weight: 400; }
   .ink-table td { font-family: var(--font-sans); font-variant-numeric: normal; }
 </style>
