@@ -175,8 +175,8 @@ export const UI = {
   email: { tr: 'E-posta', en: 'E-mail' },
   allRightsReserved: { tr: 'Tüm hakları saklıdır.', en: 'All rights reserved.' },
   imageCredits: {
-    tr: 'Görseller: Pexels ve Unsplash katkıda bulunanları. Makine görselleri Maven tarafından üretilmiştir.',
-    en: 'Photography: Pexels and Unsplash contributors. Machine imagery produced by Maven.',
+    tr: 'Görseller: Pexels ve Unsplash katkıda bulunanları. Makine fotoğrafları üreticilerin ürün föylerinden alınmıştır.',
+    en: 'Photography: Pexels and Unsplash contributors. Machine photos are taken from the makers’ product sheets.',
   },
   quickLinks: { tr: 'Hızlı Erişim', en: 'Quick links' },
   support: { tr: 'Destek', en: 'Support' },

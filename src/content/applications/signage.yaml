@@ -43,8 +43,7 @@ gallery:
     alt: { tr: Kaldırım kenarındaki aydınlatmalı raket vitrinine yerleştirilen afiş, en: Poster being loaded into an illuminated citylight unit at the kerbside }
     caption: { tr: Raket Afiş Eko Solvent Baskı, en: Eco-solvent printed citylight poster }
 
-machines: [MF-2513-R8, MF-1216-R4, MH-3200-R12, MS-1802-E4, MK-1612]
-inks: [mi-210-uv-led-r, mi-110-uv, mi-410-eco, mi-510-sol]
+families: [uv-flatbed, uv-hybrid, uv-roll, eco-solvent]
 substrates: [acrylic, alucomp, foamboard, photoblock, pvc, glass, metal, banner, mesh, vinyl]
 
 i18n:
@@ -82,20 +81,21 @@ i18n:
           ağırlıklıysa sıra UV flatbed'dedir. İki makineyi aynı anda almak zorunda
           değilsiniz — ikinci yarıyı hacim gerekçelendirene kadar fason yaptırmak,
           düşük doluluklu bir makineyi finanse etmekten ucuzdur.
-      - q: Pleksi ve alüminyum kompozit üzerine UV baskı ne kadar dayanır?
+      - q: "Pleksi ve alüminyum kompozit için hangi makine?"
         a: >-
-          Mürekkep tarafında yayınladığımız referans, laminasyonsuz dikey
-          maruziyette ve Orta Avrupa iklimi koşullarında 24 aydır. Türkiye'nin
-          güney sahilinde yıllık UV dozu bu referansın üzerindedir; yatay veya
-          yukarı bakan montajlarda ömür belirgin biçimde kısalır. Uzun ömür
-          bekleniyorsa laminasyon veya vernik katmanı işin parçasıdır, opsiyon değil.
-      - q: Kesim ve şekillendirmeyi nasıl çözüyorsunuz?
+          UV düz tabla. Katalogdaki düz tablaların baskı alanı yaklaşık 900 ×
+          600 mm ile 3200 × 2000 mm arasında; malzeme kalınlığı föylerde 1–100
+          mm ya da 180 mm'ye kadar veriliyor. Önce işin en büyük parçasını ve
+          en kalın malzemesini yazın: tabla ölçüsü ve kalınlık makineyi eler,
+          kafa sayısı hızı belirler.
+      - q: "Kesim ve şekillendirmeyi nasıl çözüyorsunuz?"
         a: >-
-          Küçük hacimde giyotin ve maket bıçağı yeter; ama fotoblok, dekota ve
-          alüminyum kompozitte kenar kalitesi ve tekrarlanabilirlik istiyorsanız
-          işin sonunda bir dijital kesim tablası vardır. MK-1612 basılı levhadaki
-          register işaretlerini okuyup kontur keser, oluk açar ve ince kompozitte
-          freze yapar; kesimi baskıdan ayırmak baskı makinesini de serbest bırakır.
+          Küçük hacimde giyotin ve maket bıçağı yeter. Fotoblok, dekota ve
+          alüminyum kompozitte kenar kalitesi ve tekrar edilebilirlik
+          isteyince iş dijital kesim masasına gelir. Katalogdaki GK-3225'in
+          çalışma alanı 3200 × 2500 mm; iki kafalı ve CCD kameralı, V kesim,
+          sürükleme, kırım ve freze takımları opsiyonel. Kesimi baskıdan
+          ayırmak baskı makinesini de serbest bırakır.
   en:
     name: Signage & Advertising
     kicker: Be seen in the city
@@ -130,18 +130,18 @@ i18n:
           rigid sheet dominates, the UV flatbed does. You do not have to buy both
           at once — subcontracting the other half until volume justifies it is
           cheaper than financing a machine that runs half empty.
-      - q: How long does UV printing on acrylic and aluminium composite last?
+      - q: "Which machine for acrylic and aluminium composite?"
         a: >-
-          The reference we publish on the ink side is 24 months of unlaminated
-          vertical exposure in a central European climate. Annual UV dose on the
-          southern Turkish coast is higher than that reference, and life shortens
-          markedly on horizontal or upward-facing installations. Where long life is
-          expected, a laminate or varnish layer is part of the job, not an option.
-      - q: How do you handle cutting and shaping?
+          A UV flatbed. The beds in the catalogue run from roughly 900 × 600
+          mm to 3200 × 2000 mm, and the sheets give media thickness as 1–100
+          mm or up to 180 mm. Start from your largest piece and your thickest
+          material: bed size and thickness rule machines out, head count sets
+          the speed.
+      - q: "How do you handle cutting and shaping?"
         a: >-
           At low volume a guillotine and a knife will do. Once you need edge
           quality and repeatability on foam board, foam PVC and aluminium
-          composite, there is a digital cutting table at the end of the process.
-          The MK-1612 reads the registration marks in the printed sheet, contour
-          cuts, creases and routes thin composite — and taking cutting off the
-          printer frees the printer as well.
+          composite, the job goes to a digital cutting table. The GK-3225 in
+          the catalogue has a 3200 × 2500 mm working size, two heads and a CCD
+          camera; V-cut, drag, creasing and routing tools are optional. Taking
+          cutting off the printer frees the printer as well.

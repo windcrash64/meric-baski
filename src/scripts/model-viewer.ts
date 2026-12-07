@@ -95,7 +95,7 @@ function mount(root: HTMLElement) {
 
   progress?.removeAttribute('hidden');
   viewer.addEventListener('progress', (event) => {
-    const detail = (event as CustomEvent<{ totalProgress: number }>).detail;
+    const detail = (event as unknown as CustomEvent<{ totalProgress: number }>).detail;
     const value = Math.round(detail.totalProgress * 100);
     if (bar) bar.style.width = `${value}%`;
     if (pct) pct.textContent = `%${value}`;

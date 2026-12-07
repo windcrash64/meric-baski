@@ -1,10 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
-
 import { SITE, type Locale } from '../config/site';
-import { FAMILY_ROUTE, INK_FAMILY_ROUTE, path, ROUTES } from '../i18n/routes';
+import { FAMILY_ROUTE, path } from '../i18n/routes';
+import { FAMILY_ROLE, FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import { CHANNELS, type ChannelCode } from '../i18n/specs';
+import {
+  families, products, getProduct, compact, bestSpeed, speedUnit, headlineMetrics,
+  INK_PROCESS_ORDER, INK_PROCESS_LABEL, inkProcess, text as clean,
+} from '../lib/catalogue';
+import { machineHref } from '../lib/product';
 import Base from './Base.astro';
 import HeroSlider from '../components/media/HeroSlider.astro';
 import ApplicationIcon from '../components/ui/ApplicationIcon.astro';
@@ -17,65 +21,23 @@ export interface Props {
 const { locale } = Astro.props;
 const tr = locale === 'tr';
 
-const machines = (await getCollection('machines'))
-  .filter((m) => m.data.status !== 'discontinued')
-  .sort((a, b) => a.data.order - b.data.order);
+/**
+ * Family cards. The count, head makes, ink process and top speed are computed
+ * from catalogue/, so a card can never claim something its family does not hold.
+ */
+const HEAD_MAKES = ['Epson', 'Ricoh', 'Konica', 'Kyocera', 'Toshiba'];
 
-const FAMILIES = [
-  {
-    key: 'uv-flatbed',
-    tr: { name: 'UV Flatbed', role: 'Rijit malzemeye doğrudan baskı' },
-    en: { name: 'UV Flatbed', role: 'Direct printing onto rigid material' },
-    chips: ['600×900 – 3200×2000 mm', 'Ricoh · Konica · Epson', '2–18 kafa'],
-  },
-  {
-    key: 'uv-hybrid',
-    tr: { name: 'UV Hibrit', role: 'Rulo ve levha, tek şasi' },
-    en: { name: 'UV Hybrid', role: 'Roll and rigid, one chassis' },
-    chips: ['1,8 – 3,2 m', 'LED-UV', '92–111 m²/sa'],
-  },
-  {
-    key: 'eco-solvent',
-    tr: { name: 'Eko Solvent', role: 'Folyo, branda, araç giydirme' },
-    en: { name: 'Eco-Solvent', role: 'Vinyl, banner, vehicle wraps' },
-    chips: ['1,6 – 1,8 m', 'Epson i3200-E1', 'Baskı + kesim'],
-  },
-  {
-    key: 'dtf',
-    tr: { name: 'DTF Sistemleri', role: 'Film transferi ile tekstil' },
-    en: { name: 'DTF Systems', role: 'Textile via film transfer' },
-    chips: ['30 – 60 cm', 'Toz serpme ünitesi', 'Duman filtresi'],
-  },
-  {
-    key: 'sublimation',
-    tr: { name: 'Süblimasyon', role: 'Bayrak, sportif tekstil, promosyon' },
-    en: { name: 'Dye-Sublimation', role: 'Flags, sportswear, promotional' },
-    chips: ['1,9 m', '180 m²/sa @2-pass', 'Kalender ile sistem'],
-  },
-  {
-    key: 'uv-dtf',
-    tr: { name: 'UV DTF / Kristal Etiket', role: 'Her yüzeye yapışan etiket' },
-    en: { name: 'UV DTF / Crystal Label', role: 'Labels that stick to anything' },
-    chips: ['30 cm', 'A/B film laminasyon', 'CMYK + W + Lak'],
-  },
-  {
-    key: 'cutting',
-    tr: { name: 'Kesim Makineleri', role: 'Dijital flatbed kesim ve plotter' },
-    en: { name: 'Cutting Systems', role: 'Digital flatbed cutting and plotters' },
-    chips: ['1600×1200 mm', '1000 mm/s', '±0,05 mm'],
-  },
-] as const;
-
-const INK_FAMILIES = [
-  { key: 'uv', tr: 'UV Mürekkep', en: 'UV Inks' },
-  { key: 'uv-led', tr: 'UV LED Mürekkep', en: 'UV-LED Inks' },
-  { key: 'uv-dtf', tr: 'UV DTF Mürekkep', en: 'UV DTF Inks' },
-  { key: 'eco-solvent', tr: 'Eko Solvent Mürekkep', en: 'Eco-Solvent Inks' },
-  { key: 'solvent', tr: 'Solvent Mürekkep', en: 'Solvent Inks' },
-  { key: 'sublimation', tr: 'Süblimasyon Mürekkebi', en: 'Dye-Sublimation Inks' },
-  { key: 'dtf', tr: 'DTF Pigment Mürekkep', en: 'DTF Pigment Inks' },
-  { key: 'textile-pigment', tr: 'Tekstil Pigment Mürekkebi', en: 'Textile Pigment Inks' },
-] as const;
+const FAMILIES = families.map((f) => {
+  const makes = HEAD_MAKES.filter((m) => f.products.some((p) => (p.specs.printHeads?.model ?? '').toLowerCase().includes(m.toLowerCase())));
+  const speeds = f.products.map(bestSpeed).filter((s) => s !== null).map((s) => s!.value as number);
+  const process = f.products.map(inkProcess).find(Boolean);
+  const chips = [
+    makes.length ? makes.join(' · ') : null,
+    process && process !== 'other' ? INK_PROCESS_LABEL[process][locale] : null,
+    speeds.length ? `${tr ? 'en çok' : 'up to'} ${Math.max(...speeds)} ${speedUnit(locale)}` : null,
+  ].filter(Boolean) as string[];
+  return { key: f.id, name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale], role: FAMILY_ROLE[f.id]?.[locale] ?? '', count: f.products.length, chips };
+});
 
 /**
  * Hero slides — one per machine that has its own render.
@@ -84,66 +46,25 @@ const INK_FAMILIES = [
  * the materials it takes, and what it does with them. No adjectives about the
  * company, no promises, nothing that could not be checked on the product page.
  */
-const HERO_SLIDES = [
-  {
-    image: 'machines/flatbed-uv/cutout/light/flatbed-uv-hero',
-    eyebrow: tr ? 'UV Flatbed Baskı Makineleri' : 'UV Flatbed Printers',
-    model: 'Maven MF-2513 R8',
-    href: path('machines', locale, [
-      ROUTES['machines.uvFlatbed'][locale], 'mf-2513-r8',
-    ]),
-    body: tr
-      ? '2500 × 1300 mm tabla · 2–12 Ricoh Gen6 kafa · 4 geçişte 50–60 m²/sa'
-      : '2500 × 1300 mm bed · 2–12 Ricoh Gen6 heads · 50–60 m²/h at 4 passes',
-    alt: tr
-      ? 'Maven MF-2513 R8 UV flatbed baskı makinesi'
-      : 'Maven MF-2513 R8 UV flatbed printer',
-  },
-  {
-    image: 'machines/roll-uv/cutout/light/roll-uv-hero',
-    eyebrow: tr ? 'UV Hibrit Baskı Makineleri' : 'UV Hybrid Printers',
-    model: 'Maven MH-3200 R12',
-    href: path('machines', locale, [
-      ROUTES['machines.uvHybrid'][locale], 'mh-3200-r12',
-    ]),
-    body: tr
-      ? '3200 mm baskı genişliği · rulo ve levha · 4 geçişte 92–111 m²/sa'
-      : '3200 mm print width · roll and rigid · 92–111 m²/h at 4 passes',
-    alt: tr
-      ? 'Maven MH-3200 R12 UV hibrit rulodan ruloya baskı makinesi'
-      : 'Maven MH-3200 R12 UV hybrid roll-to-roll printer',
-  },
-  {
-    image: 'machines/eco-solvent/cutout/light/eco-solvent-hero',
-    eyebrow: tr ? 'Eko Solvent Baskı Makineleri' : 'Eco-Solvent Printers',
-    model: 'Maven MS-1802 E4',
-    href: path('machines', locale, [
-      ROUTES['machines.ecoSolvent'][locale], 'ms-1802-e4',
-    ]),
-    body: tr
-      ? '1800 mm rulo · 4 × Epson i3200-E1 · üretim modunda 79 m²/sa'
-      : '1800 mm roll width · 4 × Epson i3200-E1 · 79 m²/h in production',
-    alt: tr
-      ? 'Maven MS-1802 E4 eko solvent rulo baskı makinesi'
-      : 'Maven MS-1802 E4 eco-solvent roll printer',
-  },
-  {
-    image: 'machines/dtf/cutout/light/dtf-hero',
-    eyebrow: tr ? 'DTF Baskı Sistemleri' : 'DTF Printing Systems',
-    model: 'Maven MD-600 A4',
-    href: path('machines', locale, [
-      ROUTES['machines.dtf'][locale], 'md-600-a4',
-    ]),
-    body: tr
-      ? '600 mm film · 4 × Epson i3200-A1 · toz serpme ve fırın ünitesi dahil'
-      : '600 mm film · 4 × Epson i3200-A1 · powder shaker and oven included',
-    alt: tr
-      ? 'Maven MD-600 A4 DTF baskı sistemi ve toz serpme ünitesi'
-      : 'Maven MD-600 A4 DTF printing system with powder shaker',
-  },
-];
+const HERO_IDS = ['aj-1602-uv', 'a-6090-uv', 'aj-1602s', 'a-600-pro'];
+
+const HERO_SLIDES = HERO_IDS.map((id) => {
+  const p = getProduct(id)!;
+  const metrics = headlineMetrics(p, locale, 3);
+  return {
+    image: `catalogue/${p.id}`,
+    eyebrow: p.family ? families.find((f) => f.id === p.family)!.label[locale] : '',
+    model: p.model,
+    href: machineHref(p, locale),
+    body: metrics.map((m) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`).join(' · '),
+    alt: clean(p.image.alt[locale]),
+  };
+});
 
 const CHANNEL_SET: ChannelCode[] = ['C', 'M', 'Y', 'K', 'Lc', 'Lm', 'Or', 'Gr', 'W', 'Cl'];
+
+/** Compare teaser: three models from three families, every cell read from the catalogue. */
+const TEASER = ['aj-2513-uv', 'aj-1800h', 'aj-1902s'].map((id) => getProduct(id)!);
 
 /* One process colour per sector, cycled through the three the brand already
    owns. Inventing a sixth hue for a sixth tile would be the moment this stops
@@ -175,8 +96,6 @@ const COMMITMENTS = tr
       { n: '06', h: 'Pre-installation survey', b: 'Electrical supply, floor loading, door and lift dimensions and ventilation are checked on site before despatch.' },
     ];
 
-const familyCount = (key: string) => machines.filter((m) => m.data.family === key).length;
-
 const title = tr
   ? 'Dijital Baskı Makineleri ve Mürekkep | Maven'
   : 'Digital Printing Machines and Inks | Maven';
@@ -206,8 +125,8 @@ const description = tr
       ? 'Dijital baskı makineleri, mürekkepleri ve teknik servis.'
       : 'Digital printing machines, inks and technical service.'}
     intro={tr
-      ? 'Yedi makine ailesi, sekiz mürekkep serisi, on iki şehirde yerinde servis.'
-      : 'Seven machine families, eight ink series, on-site service in twelve cities.'}
+      ? `${families.length} makine ailesi, ${products.length} model, ${SITE.commitments.onSiteCities.length} şehirde yerinde servis.`
+      : `${families.length} machine families, ${products.length} models, on-site service in ${SITE.commitments.onSiteCities.length} cities.`}
     slides={HERO_SLIDES}
   />
 
@@ -222,8 +141,8 @@ const description = tr
         <h2 class="reveal">{tr ? 'Kullanım Alanları' : 'Applications'}</h2>
         <p class="lead muted reveal">
           {tr
-            ? 'Altı sektör. Her sayfada o işi yapan makineler ve mürekkepler listelenir.'
-            : 'Six sectors. Each page lists the machines and inks that do that work.'}
+            ? 'Altı sektör. Her sayfada o işi yapan makineler ve kullandıkları mürekkep türleri listelenir.'
+            : 'Six sectors. Each page lists the machines that do that work and the ink types they use.'}
         </p>
         <RailHead locale={locale} />
         <ul class="tiles reveal" role="list" data-stagger data-rail>
@@ -253,24 +172,29 @@ const description = tr
         <h2 class="reveal">
           {tr ? 'Makineler' : 'Machines'}
         </h2>
+        <p class="reveal">
+          <a class="link link--accent" href={path('machines.compare', locale)}>
+            {tr ? 'Karşılaştırma tablosu' : 'Comparison table'} <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </p>
         <p class="lead muted reveal">
           {tr
-            ? 'Yedi aile, yedi baskı yöntemi. Mürekkep ve malzeme aileye göre değişir.'
-            : 'Seven families, seven processes. Ink and material follow from the process.'}
+            ? `${families.length} aile, ${products.length} model. Mürekkep ve malzeme aileye göre değişir.`
+            : `${families.length} families, ${products.length} models. Ink and material follow from the family.`}
         </p>
 
         <RailHead locale={locale} />
         <ul class="cards reveal" role="list" data-stagger data-rail>
           {FAMILIES.map((f) => (
             <li class="card" data-accent="cyan">
-              <a class="card__link" href={path(FAMILY_ROUTE[f.key], locale)}>
+              <a class="card__link" href={path(FAMILY_ROUTE[f.key as keyof typeof FAMILY_ROUTE], locale)}>
                 <span class="card__head">
-                  <span class="card__title">{f[locale].name}</span>
+                  <span class="card__title">{f.name}</span>
                   <span class="card__count mono">
-                    {familyCount(f.key)} {t('models', locale)}
+                    {f.count} {t('models', locale)}
                   </span>
                 </span>
-                <span class="card__role muted">{f[locale].role}</span>
+                <span class="card__role muted">{f.role}</span>
                 <span class="card__chips">
                   {f.chips.map((c) => <span class="chip mono">{c}</span>)}
                 </span>
@@ -317,18 +241,18 @@ const description = tr
 
         <p class="lead reveal">
           {tr
-            ? 'Güvenlik Bilgi Formları'
-            : 'Safety Data Sheets'}
+            ? 'Her makinenin föyünde yazan mürekkep türü ve renk kanalları, mürekkep süreci başına bir tabloda.'
+            : 'The ink type and colour channels each machine\'s sheet gives, in one table per ink process.'}
           {' '}
-          <a class="link link--inline" href={path('documents', locale)}>
-            {tr ? 'Belgeler' : 'Documents'} <span class="arrow" aria-hidden="true">›</span>
+          <a class="link link--inline" href={path('inks', locale)}>
+            {t('navInks', locale)} <span class="arrow" aria-hidden="true">›</span>
           </a>
         </p>
 
         <ul class="ink-families reveal" role="list">
-          {INK_FAMILIES.map((f) => (
+          {INK_PROCESS_ORDER.filter((k) => products.some((p) => inkProcess(p) === k)).map((k) => (
             <li>
-              <a class="link" href={path(INK_FAMILY_ROUTE[f.key], locale)}>{f[locale]}</a>
+              <a class="link" href={`${path('inks', locale)}#ink-${k}`}>{INK_PROCESS_LABEL[k][locale]}</a>
             </li>
           ))}
         </ul>
@@ -340,42 +264,38 @@ const description = tr
   <section class="section section--tight" data-ground="bone" data-accent="magenta">
     <div class="shell grid">
       <div class="section__label">
-        <p class="eyebrow">04 — {tr ? 'UYUMLULUK' : 'COMPATIBILITY'}</p>
+        <p class="eyebrow">04 — {tr ? 'KARŞILAŞTIRMA' : 'COMPARE'}</p>
       </div>
       <div class="section__body" data-rail-group>
         <h3 class="reveal">
-          {tr ? 'Makine – Mürekkep Uyumluluğu' : 'Machine – Ink Compatibility'}
+          {tr ? 'Üç makine, yan yana' : 'Three machines, side by side'}
         </h3>
         <div class="table-wrap reveal">
           <table class="spec-table compat">
             <caption class="visually-hidden">
-              {tr ? 'Makine – mürekkep uyumluluk tablosu özeti' : 'Machine–ink compatibility excerpt'}
+              {tr ? 'Makine karşılaştırma tablosu özeti' : 'Machine comparison excerpt'}
             </caption>
             <thead>
               <tr>
                 <th scope="col">{tr ? 'Makine' : 'Machine'}</th>
+                <th scope="col">{tr ? 'Baskı boyutu' : 'Print size'}</th>
                 <th scope="col">{tr ? 'Baskı Kafası' : 'Printhead'}</th>
-                <th scope="col">{tr ? 'Uyumlu Mürekkep' : 'Compatible Ink'}</th>
-                <th scope="col">{tr ? 'Geçiş' : 'Changeover'}</th>
+                <th scope="col">{tr ? 'Mürekkep' : 'Ink'}</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Maven MF-2513 R8</td><td>Ricoh Gen6</td><td>MI-210 UV-LED R</td>
-                <td>{t('switchAndMatch', locale)}</td>
-              </tr>
-              <tr>
-                <td>Maven MS-1802 E4</td><td>Epson i3200-E1</td><td>MI-410 ECO</td>
-                <td>{t('switchAndSwap', locale)}</td>
-              </tr>
-              <tr>
-                <td>Maven MD-600 A4</td><td>Epson i3200-A1</td><td>MI-710 DTF</td>
-                <td>{t('switchAndPrint', locale)}</td>
-              </tr>
+              {TEASER.map((p) => (
+                <tr>
+                  <td><a class="link" href={machineHref(p, locale)}>{p.model}</a></td>
+                  <td>{compact(p, 'printArea', locale) ?? compact(p, 'printWidth', locale) ?? '—'}</td>
+                  <td>{compact(p, 'printHeads', locale) ?? '—'}</td>
+                  <td>{compact(p, 'inkType', locale) ?? '—'}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-        <a class="link link--accent" href={path('compatibility', locale)}>
+        <a class="link link--accent" href={path('machines.compare', locale)}>
           {t('openTable', locale)} <span class="arrow" aria-hidden="true">›</span>
         </a>
       </div>

@@ -1,127 +1,82 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
-
+/**
+ * One product page, for every row of catalogue/.
+ *
+ * What is on the page is what the maker's sheet printed: nothing is estimated
+ * and nothing is shown for a field the sheet left empty. A model that only
+ * appears in the short series catalogue gets a short page, and says so.
+ */
 import { SITE, type Locale } from '../config/site';
 import { FAMILY_ROUTE, path } from '../i18n/routes';
-import { num, range, t } from '../i18n/ui';
-import { HEAD_BRANDS, SPECS, SUBSTRATES, type SpecKey, type SubstrateKey } from '../i18n/specs';
-import { galleryFor, model3dFile, renderFor } from '../lib/media';
-import { machineHref } from '../lib/product';
+import { t } from '../i18n/ui';
+import {
+  getFamily, headlineMetrics, specRows, visibleExtras, brandName, summary, variant,
+  fullName, text as clean, speedLabel, type Product,
+} from '../lib/catalogue';
+import { machineHref, machineRouteExtra } from '../lib/product';
+import { productImage } from '../lib/media';
 import Base from './Base.astro';
-import Chevron from '../components/ui/Chevron.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
-import Gallery from '../components/media/Gallery.astro';
-import ModelViewer from '../components/media/ModelViewer.astro';
+import Picture from '../components/media/Picture.astro';
 import SpecTable from '../components/product/SpecTable.astro';
 
 export interface Props {
-  machine: CollectionEntry<'machines'>;
+  machine: Product;
   locale: Locale;
 }
 
-const { machine, locale } = Astro.props;
-const d = machine.data;
-const copy = d.i18n[locale];
+const { machine: p, locale } = Astro.props;
 const tr = locale === 'tr';
 
-const FAMILY_NAMES: Record<string, { tr: string; en: string }> = {
-  'uv-flatbed': { tr: 'UV Flatbed Baskı Makineleri', en: 'UV Flatbed Printers' },
-  'uv-hybrid': { tr: 'UV Hibrit Baskı Makineleri', en: 'UV Hybrid Printers' },
-  'eco-solvent': { tr: 'Eko Solvent Baskı Makineleri', en: 'Eco-Solvent Printers' },
-  dtf: { tr: 'DTF Baskı Sistemleri', en: 'DTF Printing Systems' },
-  sublimation: { tr: 'Süblimasyon Baskı Sistemleri', en: 'Dye-Sublimation Systems' },
-  'uv-dtf': { tr: 'UV DTF / Kristal Etiket Makineleri', en: 'UV DTF / Crystal Label Printers' },
-  cutting: { tr: 'Kesim Makineleri ve Plotterlar', en: 'Cutting Systems & Plotters' },
-};
+const family = getFamily(p.family)!;
+const familyName = family.label[locale];
+const familyRoute = FAMILY_ROUTE[p.family as keyof typeof FAMILY_ROUTE];
+const routeExtra = machineRouteExtra(p);
+const maker = brandName(p);
+const sub = variant(p, locale);
+const name = fullName(p, locale);
 
-const familyName = FAMILY_NAMES[d.family][locale];
-const familyRoute = FAMILY_ROUTE[d.family as keyof typeof FAMILY_ROUTE];
-const familySlug = (loc: Locale) => path(familyRoute, loc).split('/').filter(Boolean).pop()!;
-const skuSlug = machine.id;
+const metrics = headlineMetrics(p, locale, 4);
+const rows = specRows(p, locale);
+const extras = visibleExtras(p, locale);
+const image = productImage(p.id);
 
-const routeExtra = {
-  tr: [familySlug('tr'), skuSlug],
-  en: [familySlug('en'), skuSlug],
-};
+const apps = p.applications?.[locale] ?? [];
+const printsOn = p.printsOn ? clean(p.printsOn[locale]) : null;
 
-/* --- hero metrics: the four oversized numbers -------------------------- */
-type Measure = { value: number | [number, number]; unit?: string };
-const metric = (key: string) => {
-  const raw = d.specs[key] as Measure | string | number | boolean | undefined;
-  const def = SPECS[key as SpecKey];
-  if (raw === undefined || !def) return null;
-  if (typeof raw === 'object' && raw !== null && 'value' in raw) {
-    const unit = raw.unit ?? def.unit?.[locale] ?? '';
-    return { label: def[locale], value: range(raw.value, locale, unit), unit };
-  }
-  if (typeof raw === 'boolean') {
-    return { label: def[locale], value: raw ? (tr ? 'var' : 'yes') : (tr ? 'yok' : 'no'), unit: '' };
-  }
-  return { label: def[locale], value: String(raw), unit: '' };
-};
+/* Speed table. Pass and resolution columns appear only if some mode has them. */
+const hasPass = p.speeds.some((s) => s.passes);
+const hasRes = p.speeds.some((s) => s.resolution);
 
-const heroMetrics = d.headline
-  .map((key) => (key === 'speedModes'
-    ? {
-        label: SPECS.speedModes[locale],
-        value: range(d.speedModes[0].value, locale),
-        unit: `${tr ? 'm²/sa' : 'm²/h'} @${d.speedModes[0].pass}`,
-      }
-    : metric(key)))
-  .filter(Boolean) as Array<{ label: string; value: string; unit: string }>;
+/* Same family, own sheet first; never the product itself. */
+const siblings = family.products.filter((m) => m.id !== p.id).slice(0, 3);
 
-/* --- media -------------------------------------------------------------- */
-const slides = galleryFor(d.sku, d.gallery.map((g) => ({
-  src: g.src,
-  alt: g.alt[locale],
-  caption: g.caption?.[locale],
-})));
-const cutout = renderFor(d.sku, true);
-// Declared is not the same as built — see model3dFile.
-const model3d = model3dFile(d.model3d?.glb);
-const has3d = Boolean(d.model3d && model3d);
-
-/* --- relations ---------------------------------------------------------- */
-const allMachines = await getCollection('machines');
-const siblings = allMachines.filter((m) => d.siblings.includes(m.data.sku));
-
-const headCount = Array.isArray(d.printhead.count)
-  ? `${d.printhead.count[0]}–${d.printhead.count[1]}`
-  : String(d.printhead.count);
-const headLabel = `${HEAD_BRANDS[d.printhead.brand]} ${d.printhead.model}`;
-
+const href = path('machines', locale, routeExtra[locale]);
 const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponent(
   tr
-    ? `Merhaba, ${d.model} hakkında teklif almak istiyorum. ${new URL(path('machines', 'tr', [familySlug('tr'), skuSlug]), SITE.url).href}`
-    : `Hello, I would like a quote for the ${d.model}. ${new URL(path('machines', 'en', [familySlug('en'), skuSlug]), SITE.url).href}`,
+    ? `Merhaba, ${p.model} hakkında teklif almak istiyorum. ${new URL(href, SITE.url).href}`
+    : `Hello, I would like a quote for the ${p.model}. ${new URL(href, SITE.url).href}`,
 )}`;
 
-const title = `${d.model} — ${familyName} | Maven`;
-const description = tr
-  ? `${d.model}: ${heroMetrics.slice(0, 3).map((m) => `${m.value} ${m.unit}`.trim()).join(', ')}. Teknik özellikler, uyumlu mürekkepler, kurulum gereksinimleri ve fiyat teklifi.`
-  : `${d.model}: ${heroMetrics.slice(0, 3).map((m) => `${m.value} ${m.unit}`.trim()).join(', ')}. Specifications, compatible inks, installation requirements and pricing.`;
+const title = `${name} — ${familyName} | Maven`;
+const description = (() => {
+  const facts = metrics.slice(0, 3).map((m) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`).join(', ');
+  return tr
+    ? `${p.model}${facts ? `: ${facts}` : ''}. Teknik özellikler, neye bastığı ve teklif için iletişim.`
+    : `${p.model}${facts ? `: ${facts}` : ''}. Specifications, what it prints on, and how to ask for a quote.`;
+})();
 
 const productSchema = {
   '@type': 'Product',
-  '@id': `${SITE.url}${path('machines', locale, [familySlug(locale), skuSlug])}#product`,
-  name: d.model,
-  sku: d.sku,
-  model: d.sku,
+  '@id': `${SITE.url}${href}#product`,
+  name,
+  sku: p.id,
+  model: p.model,
   category: familyName,
-  brand: { '@type': 'Brand', name: 'Maven' },
-  description: copy.summary,
-  ...(copy.alternateName?.length ? { alternateName: copy.alternateName } : {}),
-  additionalProperty: Object.entries(d.specs)
-    .filter(([key]) => SPECS[key as SpecKey])
-    .map(([key, value]) => ({
-      '@type': 'PropertyValue',
-      name: SPECS[key as SpecKey][locale],
-      value: typeof value === 'object' && value !== null && 'value' in value
-        ? range((value as Measure).value, locale, (value as Measure).unit
-            ?? SPECS[key as SpecKey].unit?.[locale])
-        : String(value),
-    })),
+  ...(maker ? { brand: { '@type': 'Brand', name: maker } } : {}),
+  description: summary(p, locale),
+  ...(image ? { image: `${SITE.url}/img/${image}-960.jpg` } : {}),
+  additionalProperty: rows.map((r) => ({ '@type': 'PropertyValue', name: r.label, value: r.value })),
 };
 ---
 
@@ -139,17 +94,9 @@ const productSchema = {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t('navMachines', locale), item: `${SITE.url}${path('machines', locale)}` },
         { '@type': 'ListItem', position: 2, name: familyName, item: `${SITE.url}${path(familyRoute, locale)}` },
-        { '@type': 'ListItem', position: 3, name: d.model },
+        { '@type': 'ListItem', position: 3, name: p.model },
       ],
     },
-    ...(copy.faq.length ? [{
-      '@type': 'FAQPage',
-      mainEntity: copy.faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    }] : []),
   ]}
 >
   <div class="pdp" data-ground="paper" data-accent="cyan">
@@ -159,7 +106,7 @@ const productSchema = {
         crumbs={[
           { label: t('navMachines', locale), href: path('machines', locale) },
           { label: familyName, href: path(familyRoute, locale) },
-          { label: d.model },
+          { label: p.model },
         ]}
       />
     </div>
@@ -167,65 +114,51 @@ const productSchema = {
     <!-- HERO SPLIT -------------------------------------------------------- -->
     <section class="shell pdp__hero">
       <div class="pdp__media">
-        {has3d ? (
-          <div class="tabs" data-tabs>
-            <div class="tabs__list" role="tablist" aria-label={d.model}>
-              <button role="tab" type="button" id="tab-gallery" aria-controls="panel-gallery"
-                      aria-selected="true" class="tabs__tab">{t('gallery', locale)}</button>
-              <button role="tab" type="button" id="tab-3d" aria-controls="panel-3d"
-                      aria-selected="false" class="tabs__tab">{t('view3d', locale)}</button>
-            </div>
-            <div role="tabpanel" id="panel-gallery" aria-labelledby="tab-gallery">
-              <Gallery slides={slides} locale={locale} label={d.model} ratio="card" id={skuSlug} emptyMark={d.sku} />
-            </div>
-            <div role="tabpanel" id="panel-3d" aria-labelledby="tab-3d" hidden>
-              <ModelViewer
-                src={d.model3d!.glb}
-                poster={cutout ? `/img/${cutout}-768.webp` : d.model3d!.poster}
-                alt={`${d.model} — ${tr ? '360° model' : '360° model'}`}
-                locale={locale}
-                bytes={model3d!.bytes}
-                hotspots={d.model3d!.hotspots.map((h) => ({
-                  key: h.key,
-                  position: h.position,
-                  normal: h.normal,
-                  label: h.label[locale],
-                  body: h.body?.[locale],
-                }))}
-              />
-            </div>
-          </div>
-        ) : (
-          <Gallery slides={slides} locale={locale} label={d.model} ratio="card" id={skuSlug} emptyMark={d.sku} />
-        )}
+        <figure class="pdp__figure" data-flat={p.image.transparent ? undefined : ''}>
+          {image
+            ? <Picture src={image} alt={clean(p.image.alt[locale])} ratio="card" graded={false}
+                       fit="contain" priority sizes="(min-width: 1024px) 50vw, 100vw" />
+            : <div class="pdp__noimg code" lang="en">{p.model}</div>}
+        </figure>
       </div>
 
       <div class="pdp__intro">
-        <p class="eyebrow">{familyName}</p>
-        <!-- Each word is its own nowrap span so "MF-2513" cannot break at the
+        <p class="eyebrow">{maker && <><span lang="en">{maker}</span>{' · '}</>}{familyName}</p>
+        <!-- Each word is its own nowrap span so "AJ-2513" cannot break at the
              hyphen, but the spaces between words stay real break opportunities. -->
         <h1 class="model" lang="en">
-          {d.model.split(' ').map((w, i) => <>{i > 0 ? ' ' : ''}<span>{w}</span></>)}
+          {p.model.split(' ').map((w, i) => <>{i > 0 ? ' ' : ''}<span>{w}</span></>)}
         </h1>
-        <p class="lead">{copy.tagline}</p>
+        {sub && <p class="pdp__variant mono">{sub}</p>}
+        <p class="lead">{summary(p, locale)}</p>
 
-        <dl class="metrics">
-          {heroMetrics.map((m) => (
-            <div class="metric">
-              <dt class="eyebrow">{m.label}</dt>
-              <dd>
-                <!-- A headline metric can be a number ("50–60") or a name
-                     ("CMYK · Lc · Lm · W · Lak"). At one size the long ones
-                     swamp the column, so the scale follows the string. -->
-                <span
-                  class="metric__v mono"
-                  data-len={m.value.length > 22 ? 'long' : m.value.length > 12 ? 'mid' : 'short'}
-                >{m.value}</span>
-                {m.unit && <span class="metric__u mono">{m.unit}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {metrics.length > 0 && (
+          <dl class="metrics">
+            {metrics.map((m) => (
+              <div class="metric">
+                <dt class="eyebrow">{m.label}</dt>
+                <dd>
+                  <!-- A headline metric can be a number ("1600 mm") or a name
+                       ("2 × Epson I3200-A1"). At one size the long ones swamp
+                       the column, so the scale follows the string. -->
+                  <span
+                    class="metric__v mono"
+                    data-len={m.value.length > 22 ? 'long' : m.value.length > 12 ? 'mid' : 'short'}
+                  >{m.value}</span>
+                  {m.unit && <span class="metric__u mono">{m.unit}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {p.scope === 'series-catalogue' && (
+          <p class="pdp__note muted">
+            {tr
+              ? 'Bu model için elimizde üreticinin kısa seri kataloğundaki bilgi var; kendi teknik föyü yok. Eksik değerleri göstermiyoruz. Ayrıntı için yazın.'
+              : 'For this model we only have the entry in the maker\'s short series catalogue, not its own technical sheet. Missing values are not shown. Write to us for detail.'}
+          </p>
+        )}
 
         <div class="cluster pdp__cta">
           <a class="btn" href={path('quote', locale)}>
@@ -241,168 +174,102 @@ const productSchema = {
     </section>
   </div>
 
-  <!-- SUMMARY + FEATURES -------------------------------------------------- -->
-  <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label"><p class="eyebrow">01 — {tr ? 'ÖZET' : 'OVERVIEW'}</p></div>
-      <div class="section__body">
-        <p class="lead reveal">{copy.summary}</p>
-
-        <div class="features" data-stagger>
-          {copy.features.map((f, i) => (
-            <article class="feature reveal">
-              <span class="feature__n mono">{String(i + 1).padStart(2, '0')}</span>
-              <h2 class="feature__term">{f.term}</h2>
-              <p class="muted">{f.body}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SPEED + SPECS -------------------------------------------------------- -->
-  <section class="section" data-ground="bone" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label"><p class="eyebrow">02 — {tr ? 'TEKNİK VERİLER' : 'TECHNICAL DATA'}</p></div>
-      <div class="section__body">
-        <h2 class="reveal">{t('specifications', locale)}</h2>
-
-        <!-- Speed is never one number. Publishing a single figure is the
-             clearest signal that a catalogue was invented. -->
-        <div class="table-wrap reveal">
-          <table class="spec-table speed">
-            <caption class="eyebrow">{SPECS.speedModes[locale]}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{tr ? 'Mod' : 'Mode'}</th>
-                <th scope="col">{tr ? 'Geçiş' : 'Pass'}</th>
-                <th scope="col">{tr ? 'Hız' : 'Speed'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {d.speedModes.map((m) => (
-                <tr>
-                  <td class="speed__mode">{m.mode?.[locale] ?? '—'}</td>
-                  <td>{num(m.pass, locale)}</td>
-                  <td>{range(m.value, locale)} {tr ? 'm²/sa' : 'm²/h'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="reveal">
-          <SpecTable specs={d.specs} locale={locale} />
-        </div>
-
-        {d.substrates.length > 0 && (
-          <div class="reveal chips-block">
-            <h3 class="eyebrow">{t('substrates', locale)}</h3>
-            <ul class="chips" role="list">
-              {d.substrates
-                .filter((s) => SUBSTRATES[s as SubstrateKey])
-                .map((s) => <li class="chip mono">{SUBSTRATES[s as SubstrateKey][locale]}</li>)}
-            </ul>
-          </div>
-        )}
-      </div>
-    </div>
-  </section>
-
-  <!-- INSTALLATION — the honest block ------------------------------------- -->
-  <section class="section" data-ground="ink" data-accent="yellow">
-    <div class="shell grid">
-      <div class="section__label"><p class="eyebrow">03 — {tr ? 'KURULUM' : 'INSTALLATION'}</p></div>
-      <div class="section__body">
-        <h2 class="reveal">{t('installRequirements', locale)}</h2>
-        <p class="lead muted reveal">
-          {tr
-            ? 'Bu bilgileri satıştan önce yayınlıyoruz. Makinenin kapıdan girmemesi ya da elektriğin yetmemesi, öğrenilecek en pahalı sürprizdir.'
-            : 'We publish this before the sale. A machine that will not fit through the door, or a supply that cannot carry it, is the most expensive surprise there is.'}
-        </p>
-
-        <dl class="install reveal">
-          <div>
-            <dt>{tr ? 'Elektrik' : 'Power'}</dt>
-            <dd class="mono">{d.installation.powerPhase === '3F' ? (tr ? 'Trifaze (380 V)' : 'Three-phase (380 V)') : (tr ? 'Monofaze (220 V)' : 'Single-phase (220 V)')}</dd>
-          </div>
-          <div>
-            <dt>{tr ? 'Gerekli alan' : 'Floor area'}</dt>
-            <dd class="mono">{num(d.installation.floorAreaM2, locale)} m²</dd>
-          </div>
-          <div>
-            <dt>{tr ? 'Tavan yüksekliği' : 'Ceiling height'}</dt>
-            <dd class="mono">{num(d.installation.ceilingHeightM, locale, { minimumFractionDigits: 1 })} m</dd>
-          </div>
-          <div>
-            <dt>{tr ? 'Paket ölçüsü' : 'Crated size'}</dt>
-            <dd class="mono">
-              {/* Millimetres are written without a thousands separator in this
-                  trade — see the note on UNGROUPED_UNITS in i18n/ui.ts. */}
-              {[d.installation.cratedDimensions.w,
-                d.installation.cratedDimensions.d,
-                d.installation.cratedDimensions.h]
-                .map((v) => num(v, locale, { useGrouping: false }))
-                .join(' × ')} {d.installation.cratedDimensions.unit}
-            </dd>
-          </div>
-          <div>
-            <dt>{tr ? 'Havalandırma' : 'Ventilation'}</dt>
-            <dd class="mono">{d.installation.ventilationRequired ? (tr ? 'Zorunlu' : 'Required') : (tr ? 'Gerekmez' : 'Not required')}</dd>
-          </div>
-          {d.installation.compressedAir && (
-            <div>
-              <dt>{tr ? 'Basınçlı hava' : 'Compressed air'}</dt>
-              <dd class="mono">{d.installation.compressedAir}</dd>
+  <!-- WHAT IT PRINTS ON ---------------------------------------------------- -->
+  {(printsOn || apps.length > 0) && (
+    <section class="section section--ruled" data-ground="paper" data-accent="cyan">
+      <div class="shell grid">
+        <div class="section__label"><p class="eyebrow">01 — {tr ? 'NEYE BASAR' : 'WHAT IT PRINTS ON'}</p></div>
+        <div class="section__body">
+          {printsOn && <p class="lead reveal">{printsOn}</p>}
+          {apps.length > 0 && (
+            <div class="reveal chips-block">
+              <h3 class="eyebrow">{t('applications', locale)}</h3>
+              <ul class="chips" role="list">
+                {apps.map((a) => <li class="chip mono">{clean(a)}</li>)}
+              </ul>
             </div>
           )}
-        </dl>
-
-        <div class="not-included reveal">
-          <h3 class="eyebrow">{t('notIncluded', locale)}</h3>
-          <ul role="list">
-            {d.installation.notIncluded[locale].map((item) => <li>{item}</li>)}
-          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
-  <!-- FAQ ------------------------------------------------------------------ -->
-  <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label"><p class="eyebrow">04 — {tr ? 'SORULAR' : 'QUESTIONS'}</p></div>
-      <div class="section__body">
-        <h2 class="reveal">{t('faq', locale)}</h2>
-        <div class="faq reveal">
-          {copy.faq.map((item, i) => (
-            <details name="pdp-faq" open={i === 0}>
-              <summary>
-                <span>{item.q}</span>
-                <Chevron />
-              </summary>
-              <div class="accordion__panel"><div><p>{item.a}</p></div></div>
-            </details>
-          ))}
+  <!-- SPEED + SPECS -------------------------------------------------------- -->
+  {(p.speeds.length > 0 || rows.length > 0 || extras.length > 0) && (
+    <section class="section" data-ground="bone" data-accent="cyan">
+      <div class="shell grid">
+        <div class="section__label">
+          <p class="eyebrow">{(printsOn || apps.length > 0) ? '02' : '01'} — {tr ? 'TEKNİK VERİLER' : 'TECHNICAL DATA'}</p>
+        </div>
+        <div class="section__body">
+          <h2 class="reveal">{t('specifications', locale)}</h2>
+
+          {/* Speed is a list of modes, never one number. A sheet that gives time per
+              A2 sheet instead of m²/h shows a dash and its own words. */}
+          {p.speeds.length > 0 && (
+            <div class="table-wrap reveal">
+              <table class="spec-table speed">
+                <caption class="eyebrow">{tr ? 'Baskı hızı' : 'Print speed'}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{tr ? 'Mod' : 'Mode'}</th>
+                    {hasPass && <th scope="col">{tr ? 'Geçiş' : 'Pass'}</th>}
+                    {hasRes && <th scope="col">{tr ? 'Çözünürlük' : 'Resolution'}</th>}
+                    <th scope="col">{tr ? 'Hız' : 'Speed'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {p.speeds.map((s) => (
+                    <tr>
+                      <td class="speed__mode">{clean(s.mode[locale])}</td>
+                      {hasPass && <td>{s.passes ?? '—'}</td>}
+                      {hasRes && <td>{s.resolution ?? '—'}</td>}
+                      <td>{speedLabel(s, locale)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {rows.length > 0 && (
+            <div class="reveal">
+              <SpecTable rows={rows} caption={tr ? 'Teknik föy' : 'Specification sheet'} />
+            </div>
+          )}
+
+          {extras.length > 0 && (
+            <div class="reveal extras-block">
+              <h3 class="eyebrow">{tr ? 'Föyde yazan diğer özellikler' : 'Other features on the sheet'}</h3>
+              <dl class="extras">
+                {extras.map((e) => (
+                  <div class="extra">
+                    <dt>{e.label}</dt>
+                    <dd class="muted">{e.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <!-- SIBLINGS -------------------------------------------------------------- -->
   {siblings.length > 0 && (
-    <section class="section" data-ground="bone" data-accent="cyan">
+    <section class="section section--ruled" data-ground="paper" data-accent="cyan">
       <div class="shell grid">
-        <div class="section__label"><p class="eyebrow">05 — {tr ? 'BENZER' : 'SIMILAR'}</p></div>
+        <div class="section__label"><p class="eyebrow">{tr ? 'AYNI AİLE' : 'SAME FAMILY'}</p></div>
         <div class="section__body">
           <h2 class="reveal">{t('similarMachines', locale)}</h2>
           <ul class="cards sibling-cards reveal" role="list">
             {siblings.map((s) => (
               <li class="card">
                 <a class="sibling" href={machineHref(s, locale)}>
-                  <span class="sibling__model code" lang="en">{s.data.model}</span>
-                  <span class="sibling__tagline muted">{s.data.i18n[locale].tagline}</span>
+                  <span class="sibling__model code" lang="en">{s.model}</span>
+                  {variant(s, locale) && <span class="sibling__variant mono">{variant(s, locale)}</span>}
+                  <span class="sibling__tagline muted">{summary(s, locale)}</span>
                   <span class="sibling__cta">
                     {t('explore', locale)} <span class="arrow" aria-hidden="true">›</span>
                   </span>
@@ -410,6 +277,9 @@ const productSchema = {
               </li>
             ))}
           </ul>
+          <a class="link link--accent reveal" href={path(familyRoute, locale)}>
+            {tr ? `${familyName}: tüm modeller` : `${familyName}: all models`} <span class="arrow" aria-hidden="true">›</span>
+          </a>
         </div>
       </div>
     </section>
@@ -448,46 +318,6 @@ const productSchema = {
   .pdp__intro .lead {
     color: var(--muted);
     margin-block-end: var(--sp-7);
-  }
-
-  /* --- tabs --- */
-  .tabs__list {
-    display: flex;
-    gap: var(--sp-6);
-    border-bottom: var(--border) solid var(--rule);
-    margin-block-end: var(--sp-5);
-  }
-
-  .tabs__tab {
-    position: relative;
-    padding-block: var(--sp-3);
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .tabs__tab::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform var(--d-base) var(--e-out);
-  }
-
-  .tabs__tab[aria-selected='true'] {
-    color: var(--ink);
-  }
-
-  .tabs__tab[aria-selected='true']::after,
-  .tabs__tab:hover::after {
-    transform: scaleX(1);
-    transform-origin: left center;
   }
 
   /* --- hero metrics --- */
@@ -537,43 +367,38 @@ const productSchema = {
     font-size: var(--step--1);
   }
 
-  /* --- features --- */
-  .features {
-    display: grid;
-    gap: 0;
-    margin-block-start: var(--sp-8);
-  }
-
-  .feature {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas: 'n term' '. body';
-    gap: var(--sp-2) var(--sp-5);
-    padding-block: var(--sp-6);
-    border-top: var(--border) solid var(--hairline);
-  }
-
-  .feature:last-child {
-    border-bottom: var(--border) solid var(--hairline);
-  }
-
-  .feature__n {
-    grid-area: n;
-    font-size: var(--step--2);
-    color: var(--accent-text);
-    padding-block-start: 0.5em;
-  }
-
-  .feature__term {
-    grid-area: term;
-    font-size: var(--step-1);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-
-  .feature p {
-    grid-area: body;
+  .pdp__variant {
+    margin-block: calc(var(--sp-2) * -1) var(--sp-4);
     font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .pdp__note {
+    font-size: var(--step--1);
+    max-width: 52ch;
+    margin-block: calc(var(--sp-3) * -1) var(--sp-6);
+    padding-inline-start: var(--sp-4);
+    border-inline-start: 2px solid var(--rule);
+  }
+
+  /* The picture sits in a panel: a vendor photo that kept its light page
+     background reads as a deliberate tile, not a cut-out floating on paper. */
+  .pdp__figure {
+    margin: 0;
+    padding: var(--sp-5);
+    background: var(--bone);
+  }
+
+  .pdp__figure[data-flat] {
+    background: #f4f4f2;
+  }
+
+  .pdp__noimg {
+    display: grid;
+    place-content: center;
+    aspect-ratio: 3 / 2;
+    font-size: var(--step-2);
+    color: color-mix(in srgb, var(--ink) 24%, transparent);
   }
 
   /* --- speed table --- */
@@ -587,6 +412,42 @@ const productSchema = {
 
   .speed__mode {
     font-family: var(--font-sans);
+  }
+
+  .extras-block {
+    margin-block-start: var(--sp-8);
+  }
+
+  .extras {
+    display: grid;
+    gap: 0 var(--gutter);
+    margin: var(--sp-4) 0 0;
+    border-top: var(--border) solid var(--hairline);
+  }
+
+  @media (min-width: 900px) {
+    .extras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .extra {
+    padding-block: var(--sp-4);
+    border-bottom: var(--border) solid var(--hairline);
+  }
+
+  .extra dt {
+    font-weight: 500;
+    margin-block-end: var(--sp-1);
+  }
+
+  .extra dd {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+
+  .section__body > .reveal + .reveal {
+    margin-block-start: var(--sp-8);
   }
 
   .chips-block {
@@ -607,73 +468,6 @@ const productSchema = {
     border: var(--border) solid var(--hairline);
     color: var(--on-ground-muted);
   }
-
-  /* --- installation --- */
-  .install {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-    gap: var(--sp-6) var(--gutter);
-    margin-block: var(--sp-8);
-    padding-block-start: var(--sp-6);
-    border-top: var(--border) solid var(--rule-dark);
-  }
-
-  .install dt {
-    font-size: var(--step--2);
-    font-family: var(--font-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted-dark);
-    margin-block-end: var(--sp-2);
-  }
-
-  .install dd {
-    margin: 0;
-    font-size: var(--step-0);
-    color: var(--paper);
-  }
-
-  .not-included {
-    border-top: var(--border) solid var(--rule-dark);
-    padding-block-start: var(--sp-6);
-  }
-
-  .not-included ul {
-    margin-block-start: var(--sp-4);
-    padding-inline-start: 1.1em;
-    color: var(--muted-dark);
-    font-size: var(--step--1);
-    display: grid;
-    gap: var(--sp-2);
-  }
-
-  /* --- faq --- */
-  .faq {
-    margin-block-start: var(--sp-7);
-    border-top: var(--border) solid var(--hairline);
-  }
-
-  .faq details {
-    border-bottom: var(--border) solid var(--hairline);
-  }
-
-  .faq summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--sp-5);
-    padding-block: var(--sp-5);
-    font-size: var(--step-1);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-
-  .faq p {
-    padding-block-end: var(--sp-6);
-    color: var(--muted);
-    max-width: 68ch;
-  }
-
 
   /* --- siblings --- */
   .sibling-cards .card {
@@ -696,8 +490,18 @@ const productSchema = {
     font-weight: 500;
   }
 
+  .sibling__variant {
+    font-size: var(--step--2);
+    color: var(--muted);
+  }
+
   .sibling__tagline {
     font-size: var(--step--1);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .sibling__cta {
@@ -713,33 +517,3 @@ const productSchema = {
     }
   }
 </style>
-
-<script>
-  // Tab switching for the gallery / 3D pair. Bound per page-load so it survives
-  // client-side navigation.
-  function initTabs() {
-    document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
-      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-      const select = (tab: HTMLButtonElement) => {
-        tabs.forEach((other) => {
-          const selected = other === tab;
-          other.setAttribute('aria-selected', String(selected));
-          const panel = document.getElementById(other.getAttribute('aria-controls')!);
-          if (panel) panel.hidden = !selected;
-        });
-      };
-      tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(tab));
-        tab.addEventListener('keydown', (e) => {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          e.preventDefault();
-          const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-          next.focus();
-          select(next);
-        });
-      });
-    });
-  }
-
-  document.addEventListener('astro:page-load', initTabs);
-</script>

@@ -17,7 +17,7 @@
  * No team section: there is no real photography, and stock people captioned as
  * staff is worse than no section at all.
  */
-import { getCollection } from 'astro:content';
+import { families, products } from '../lib/catalogue';
 
 import { SITE, type Locale } from '../config/site';
 import { path } from '../i18n/routes';
@@ -34,9 +34,8 @@ const tr = locale === 'tr';
 
 const C = SITE.commitments;
 
-const machines = (await getCollection('machines')).filter((m) => m.data.status !== 'discontinued');
-const inkSeries = (await getCollection('inks')).filter((i) => i.data.type === 'ink');
-const machineFamilies = new Set(machines.map((m) => m.data.family)).size;
+const machines = products;
+const machineFamilies = families.length;
 
 const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
   encodeURIComponent(SITE.contact.whatsapp.prefill[locale])
@@ -45,13 +44,13 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 /* --- 2. what we actually do --------------------------------------------- */
 const WHAT_WE_DO: string[] = tr
   ? [
-      `İthal ettiğimiz makineleri kendimiz seçiyoruz. Bir modeli kataloğa almadan önce Türkiye’de bulunabilen malzemeyle test ediyor, baskı kafasının tedarik geçmişini ve yedek parça sürelerini kontrol ediyoruz. Bugün ${machineFamilies} makine ailesinde ${num(machines.length, locale)} model satıyoruz: UV flatbed, UV hibrit, eko solvent, DTF, süblimasyon, UV DTF ve dijital kesim. Baktığımız ama kataloğa almadığımız makine sayısı bundan çok daha fazla — bir makineyi listeden çıkarmanın sebebi genellikle fiyatı değil, üç yıl sonra parçasını bulamayacak olmamız.`,
-      `Mürekkebi stokluyoruz, çünkü makine bir kez, mürekkep her ay satılır. ${num(inkSeries.length, locale)} mürekkep serisi ve kritik sarf malzemesi İstanbul deposunda duruyor; bir litrelik siparişi de iki yüz litreliği de aynı hafta gönderiyoruz. Sattığımız her kimyasal ürünün Türkçe Güvenlik Bilgi Formu ve üreticinin teknik veri sayfası, kayıt istemeden indirilebilir şekilde sitede duruyor. Bunu talep etmeniz gerekmiyor; talep edilmesi gereken bir şey olmamalı.`,
+      `İthal ettiğimiz makineleri kendimiz seçiyoruz; baskı kafasının tedarik geçmişine ve yedek parça sürelerine bakıyoruz. Sitede şu an ${machineFamilies} makine ailesinde ${num(machines.length, locale)} model var: UV düz tabla, hibrit ve rulo, UV DTF, DTF, süblimasyon, eko solvent, etiket, özel baskı ve kesim.`,
+      `Mürekkebi ve sarfı stokluyoruz, çünkü makine bir kez, mürekkep her ay satılır. Hangi mürekkebin hangi makineye uyduğunu makinenin föyündeki mürekkep türüne bakarak birlikte netleştiriyoruz; mürekkep sayfasında her makinenin türü ve renk kanalları yazıyor. Bir kimyasal ürünün Türkçe Güvenlik Bilgi Formu’nu ve üreticinin teknik veri sayfasını talep edebilirsiniz.`,
       `Servisi taşerona vermiyoruz. Makineyi kuran teknisyen, iki yıl sonra arızasına da bakan teknisyendir. ${num(C.installationsCount, locale)}’den fazla kurulumun seri numarası, kurulum tarihi, değişen parçaları ve son bakım tarihi kayıtlı; ${C.onSiteCities.length} şehirde kendi ekibimizle sahaya çıkıyoruz. Bir arıza kaydı açıldığında sayaç başlar ve ${C.responseHours} saat içinde uzaktan bağlanırız.`,
     ]
   : [
-      `We choose the machines we import ourselves. Before a model enters the catalogue we test it on material that is actually available in Turkey, and check the printhead's supply history and spare-part lead times. Today we sell ${num(machines.length, locale)} models across ${machineFamilies} families: UV flatbed, UV hybrid, eco-solvent, DTF, dye-sublimation, UV DTF and digital cutting. The number of machines we looked at and did not list is far larger — and the usual reason for rejecting one is not its price but the certainty that parts will be hard to find in three years.`,
-      `We hold ink in stock, because a machine sells once and its ink sells every month. ${num(inkSeries.length, locale)} ink series and the critical consumables sit in the Istanbul warehouse; a one-litre order and a two-hundred-litre order both ship the same week. Every chemical product we sell has a Turkish safety data sheet and the manufacturer's technical data sheet on this site, downloadable without registration. You do not have to ask for them — they should never be something you have to ask for.`,
+      `We choose the machines we import ourselves; we look at the printhead's supply history and at spare-part lead times. The site lists ${num(machines.length, locale)} models across ${machineFamilies} families: UV flatbed, hybrid and roll, UV DTF, DTF, sublimation, eco-solvent, label, specialty and cutting.`,
+      `We hold ink and consumables in stock, because a machine sells once and its ink sells every month. Which ink fits which machine we settle together from the ink type on the machine's sheet; the ink page gives every machine's type and colour channels. You can ask for the Turkish safety data sheet and the manufacturer's technical data sheet of any chemical product.`,
       `We do not subcontract service. The engineer who installs the machine is the engineer who returns to it two years later. Serial number, installation date, replaced parts and last service visit are on file for more than ${num(C.installationsCount, locale)} installations, and our own team travels to ${C.onSiteCities.length} cities. When a fault is logged the clock starts, and we connect remotely within ${C.responseHours} hours.`,
     ];
 
@@ -68,9 +67,9 @@ const FIGURES = [
     label: tr ? 'Tamamlanan kurulum' : 'Installations completed',
   },
   {
-    value: inkSeries.length,
+    value: machines.length,
     suffix: '',
-    label: tr ? 'Stoklanan mürekkep serisi' : 'Ink series held in stock',
+    label: tr ? 'Sitedeki model' : 'Models on the site',
   },
   {
     value: C.onSiteCities.length,
@@ -84,7 +83,7 @@ const COMMITMENTS = tr
   ? [
       {
         h: 'Stok',
-        b: `${num(inkSeries.length, locale)} mürekkep serisi ve üretimi durduran yedek parçalar İstanbul deposunda tutulur. Stoktaki kalem aynı iş günü kargoya verilir; stokta olmayanın tedarik tarihi tahmin olarak değil, tarih olarak yazılır.`,
+        b: `Mürekkep, sarf malzemesi ve üretimi durduran yedek parçalar İstanbul deposunda tutulur. Stoktaki kalem aynı iş günü kargoya verilir; stokta olmayanın tedarik tarihi tahmin olarak değil, tarih olarak yazılır.`,
       },
       {
         h: 'Servis',
@@ -92,7 +91,7 @@ const COMMITMENTS = tr
       },
       {
         h: 'Güvenlik Bilgi Formu',
-        b: 'Sattığımız her kimyasal ürünün Türkçe GBF’si ve üreticinin teknik veri sayfası sitede, ücretsiz ve kayıt istemeden indirilebilir. Sürüm numarası ve tarihi her belgenin üzerinde yazar.',
+        b: 'Bir kimyasal ürünün Türkçe GBF’sini ve üreticinin teknik veri sayfasını talep edebilirsiniz; sürüm numarası ve tarihi belgenin üzerinde yazar.',
       },
       {
         h: 'Eğitim',
@@ -102,7 +101,7 @@ const COMMITMENTS = tr
   : [
       {
         h: 'Stock',
-        b: `${num(inkSeries.length, locale)} ink series and the spare parts that stop production are held in Istanbul. Stocked items ship the same working day; for anything not in stock you get a date, not an estimate.`,
+        b: `Ink, consumables and the spare parts that stop production are held in Istanbul. Stocked items ship the same working day; for anything not in stock you get a date, not an estimate.`,
       },
       {
         h: 'Service',
@@ -110,7 +109,7 @@ const COMMITMENTS = tr
       },
       {
         h: 'Safety data sheets',
-        b: 'Every chemical product we sell has a Turkish SDS and the manufacturer technical data sheet on this site, free and without registration. Version number and date are printed on each document.',
+        b: 'You can ask for the Turkish SDS and the manufacturer technical data sheet of any chemical product; version number and date are printed on the document.',
       },
       {
         h: 'Training',

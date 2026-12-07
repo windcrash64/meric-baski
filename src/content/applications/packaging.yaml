@@ -43,8 +43,7 @@ gallery:
     alt: { tr: Ahşap hediye kutusunun kapağına basılmış görsel, en: Graphic printed onto the lid of a wooden gift box }
     caption: { tr: Ahşap Hediye Kutusu UV Baskı, en: UV printed wooden gift box }
 
-machines: [MF-2513-R8, MC-300-U1, MF-6090-U3, MF-3220-K12, MK-1612]
-inks: [mi-310-uv-dtf, mi-210-uv-led-r, mi-220-uv-led-e, mi-110-uv]
+families: [label, uv-dtf, cutting-table]
 substrates: [paper, photoblock, foamboard, pvc, film, acrylic, glass, metal, wood, ceramic]
 
 i18n:
@@ -86,39 +85,38 @@ i18n:
           versiyonlu işlerde dijital açık ara ucuzdur, birkaç binin üzerinde ise
           ofset kazanır. Doğru kurgu ikisini yarıştırmak değil; numuneyi,
           prototipi ve kısa seriyi dijitale, hacmi ofsete vermektir.
-      - q: Gıda ambalajı basabilir miyim?
+      - q: "Gıda ambalajı basabilir miyim?"
         a: >-
-          Gıdayla doğrudan temas eden yüzeye hayır. Kataloğumuzdaki UV ve UV DTF
-          mürekkepleri düşük migrasyonlu değildir; gıda teması olan bir uygulama
-          bariyer katmanı ve düşük migrasyonlu bir mürekkep sistemi ister.
-          Ambalajın dış yüzeyine baskı, etiket ve teşhir kutusu tarafında böyle
-          bir kısıt yoktur. Gıda projesi konuşuluyorsa bunu ilk görüşmede söyleyin
-          — hangi katmana basılacağı, makine seçiminden önce netleşmesi gereken
-          sorudur.
-      - q: Kristal etiket makinesi günde ne kadar iş çıkarır?
+          Mürekkebin gıda temasına uygun olduğunu gösteren bir belge görmeden
+          gıdayla doğrudan temas eden yüzeye basmayın. AJ-330E etiket
+          makinesinin föyü uygulamalar arasında gıda ambalajını sayıyor, ama
+          kataloğa aldığımız föylerin hiçbirinde mürekkebin gıda teması veya
+          migrasyon değeri yazmıyor. Ambalajın dış yüzeyi, etiket ve teşhir
+          kutusunda bu kısıt yok. Gıda projesi varsa ilk görüşmede söyleyin;
+          belgeyi üreticiden isteriz.
+      - q: "Kristal etiket makinesi günde ne kadar iş çıkarır?"
         a: >-
-          MC-300 U1, 30 cm genişlikte 4 geçişte 3,6 m²/sa üretir; bu 300 mm bantta
-          saatte yaklaşık 12 metre film demektir ve renk + beyaz + lak
-          katmanlarının tamamı bu hıza dahildir. Sekiz saatlik vardiyada 25–28 m²
-          gerçekçi bir üst sınırdır. Aylık etiket hacminiz bunu zorluyorsa 30 cm
-          sınıfı darboğaz olur; o noktada ya ikinci bir makine ya da ürüne
-          doğrudan basan bir flatbed konuşulur.
-      - q: Kutuyu ve bıçak izini kim kesecek?
+          Hızı genişlik değil geçiş sayısı belirler. A-600 Pro föyü 8 geçişte
+          (720 × 1200 dpi) 7 m²/sa veriyor; beyazlı ve vernikli işin ne kadar
+          yavaşladığını yazmıyor. Beyaz katman genelde hızı yarıya
+          yaklaştırır: AJ-1602 UV föyünde CMYK 21, beyaz + CMYK 11 m²/sa.
+          Aylık etiket hacminizi buna göre hesaplayın, mümkünse kendi
+          dosyanızla demo baskı isteyin.
+      - q: "Kutuyu ve bıçak izini kim kesecek?"
         a: >-
-          Kısa seride maket bıçağı ve şablonla başlanabilir, ama tekrarlanabilirlik
-          ilk yüz kutuda biter. MK-1612 basılı levhadaki register işaretlerini
-          okur, tangansiyel bıçakla mukavvayı keser, osilasyonlu takımla oluklu
-          mukavvaya girer ve katlama hatlarını bastırır. Osilasyonlu kesimde hız
-          10–16 m²/sa bandındadır; oluklu malzemede günlük kapasiteyi baskı değil,
-          çoğunlukla bu bant belirler.
-      - q: Kristal etiket ne kadar dayanır?
+          Kısa seride maket bıçağı ve şablonla başlanabilir, ama tekrar
+          edilebilirlik ilk yüz kutuda biter. Basılı levhayı kameralı bir
+          kesim masası okur: GK-3225 (3200 × 2500 mm, iki kafa, CCD kamera) ve
+          DTF hattının yanındaki 6090CT (600 × 900 mm, endüstriyel kamera,
+          çift katmanlı vakum tabla, rulo besleme) bu iş içindir. Oluklu
+          malzemede günlük kapasiteyi çoğunlukla baskı değil kesim belirler.
+      - q: "Kristal etiket ne kadar dayanır?"
         a: >-
-          Mürekkep tarafında yayınladığımız referans, dikey maruziyette ve Orta
-          Avrupa iklimi koşullarında düzgün yüzeye uygulanmış etiket için 12 aydır.
-          Bu bir dış mekân rakamıdır; rafta duran bir kavanoz etiketi çok daha uzun
-          yaşar. Buna karşılık kristal etiket bulaşık makinesine ve sürekli
-          sürtünmeye dayanıklı değildir — termos, matara ve mutfak ürünlerinde bunu
-          müşteriye baştan söylemek gerekir.
+          A-600 Pro föyü etiketin ısı gerektirmediğini, eğri ve pürüzlü
+          yüzeylere yapıştığını söylüyor; dayanım süresi veya yıkama dayanımı
+          yazmıyor. Termos, matara ve mutfak ürünlerinde sürekli temas ve
+          bulaşık makinesi söz konusuysa, vaat vermeden önce kendi ürününüzde
+          numune deneyin.
   en:
     name: Packaging & Labels
     kicker: Produce without waiting for tooling
@@ -157,35 +155,36 @@ i18n:
           wins clearly; above a few thousand, offset does. The right setup is not to
           make them compete: samples, prototypes and short runs go digital, volume
           goes to offset.
-      - q: Can I print food packaging?
+      - q: "Can I print food packaging?"
         a: >-
-          Not on a surface that touches food directly. The UV and UV DTF inks in our
-          catalogue are not low-migration; a food-contact application needs a barrier
-          layer and a low-migration ink system. Printing the outside of a pack, labels
-          and display boxes carries no such restriction. If a food project is on the
-          table, say so in the first conversation — which layer gets printed has to be
-          settled before a machine is chosen.
-      - q: How much can a crystal label machine actually produce in a day?
+          Do not print a food-contact surface without a document that shows
+          the ink is suitable for it. The AJ-330E label press lists food
+          packaging among its applications, but none of the sheets in our
+          catalogue states food-contact suitability or migration values for
+          the ink. The outside of a pack, labels and display boxes carry no
+          such restriction. If a food project is on the table, say so in the
+          first conversation and we will ask the maker for the paperwork.
+      - q: "How much can a crystal label machine produce in a day?"
         a: >-
-          The MC-300 U1 runs 3.6 m²/h at four passes on a 300 mm web — about 12 linear
-          metres of film an hour, with the colour, white and varnish layers all
-          included in that figure. Over an eight-hour shift, 25–28 m² is a realistic
-          ceiling. If your monthly label volume pushes past that, the 30 cm class
-          becomes the bottleneck, and the conversation turns to a second machine or to
-          a flatbed printing the product directly.
-      - q: Who cuts the box and the die line?
+          Pass count sets the speed, not width. The A-600 Pro sheet gives 7
+          m²/h at 8 passes (720 × 1200 dpi) and does not say how much white
+          and varnish slow it down. White usually brings the speed close to
+          half: the AJ-1602 UV sheet gives 21 m²/h for CMYK and 11 for white +
+          CMYK. Work out your monthly label volume on that basis, and ask for
+          a demo print with your own file.
+      - q: "Who cuts the box and the die line?"
         a: >-
-          At low volume a knife and a template will do, but repeatability runs out
-          after the first hundred boxes. The MK-1612 reads the registration marks in
-          the printed sheet, cuts board with the tangential knife, goes through
-          corrugated with the oscillating tool and presses the creases. Oscillating
-          cutting runs at 10–16 m²/h; on corrugated it is usually that figure, not the
-          printer, that sets daily capacity.
-      - q: How long does a crystal label last?
+          At low volume a knife and a template will do, but repeatability runs
+          out after the first hundred boxes. A cutting table with a camera
+          reads the printed sheet: the GK-3225 (3200 × 2500 mm, two heads, CCD
+          camera) and the 6090CT beside the DTF line (600 × 900 mm, industrial
+          camera, double-layer vacuum table, roll feed) are meant for this. On
+          corrugated, cutting rather than printing usually sets daily
+          capacity.
+      - q: "How long does a crystal label last?"
         a: >-
-          The reference we publish on the ink side is 12 months of vertical exposure in
-          a central European climate, for a label applied to a smooth surface. That is
-          an outdoor figure — a jar label living on a shelf lasts far longer. What a
-          crystal label will not survive is a dishwasher or constant abrasion, so on
-          flasks, bottles and kitchenware tell the customer that before the order, not
-          after.
+          The A-600 Pro sheet says the label needs no heat and sticks to
+          curved and rough surfaces; it gives no service life or wash
+          resistance. On flasks, bottles and kitchenware, where constant
+          contact and the dishwasher are in play, test a sample on your own
+          product before you promise anything.

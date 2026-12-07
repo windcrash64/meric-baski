@@ -43,8 +43,7 @@ gallery:
     alt: { tr: Mağaza içi duvarı kaplayan baskılı alüminyum kompozit paneller, en: Printed aluminium composite panels lining a retail interior wall }
     caption: { tr: Alüminyum Kompozit İç Mekân Paneli UV Baskı, en: UV printed aluminium composite interior panel }
 
-machines: [MF-2513-R8, MF-3220-K12, MF-1216-R4, MS-1802-E4, MH-3200-R12]
-inks: [mi-210-uv-led-r, mi-110-uv, mi-410-eco, mi-920-primer]
+families: [uv-flatbed, uv-hybrid, specialty]
 substrates: [mdf, wood, glass, acrylic, polycarb, alucomp, pvc, metal, wallpaper, canvas]
 
 i18n:
@@ -113,15 +112,15 @@ i18n:
           alanları boş bırakmak ve baskılı numuneyi akustik hesabı yapan kişiye
           onaylatmaktır. Dekoratif desen isteyen proje ile ölçülü akustik hedefi
           olan proje aynı şey değildir.
-      - q: Panel mi rulo mu, hangi makineyle başlamalı?
+      - q: "Panel mi rulo mu, hangi makineyle başlamalı?"
         a: >-
-          Aylık metrekarenizin hangi tarafta olduğuna bakın. Ağırlık dolap kapağı,
-          cam ve panelse UV flatbed ile başlanır; MF-1216 R4 düşük hacimde,
-          MF-2513 R8 günlük 40 m² üzerinde doğru yerdedir. Duvar kaplaması ve
-          kanvas ağırlıklıysa önce MS-1802 E4 gibi bir eko solvent rulo makinesi
-          alınır. İkisini birden taşımanız gerekiyorsa MH-3200 R12 hibrit tek
-          şasede çözer; karşılığında rijit tarafta 100 mm değil, 30 mm levha
-          kalınlığı sınırıyla yaşarsınız.
+          Aylık metrekarenizin hangi tarafta olduğuna bakın. Dolap kapağı, cam
+          ve panel ağırlıklıysa UV düz tabla; belirleyici olan tabla ölçüsü ve
+          malzeme kalınlığıdır. Duvar kaplaması ve kanvas ağırlıklıysa eko
+          solvent rulo makinesi (katalogda 1,6, 1,9 ve 3,2 m). İkisini birden
+          taşımanız gerekiyorsa hibrit UV tek şasede rulo ve levha basar;
+          karşılığında levha kalınlığı düşer, AJ-1800H için föy 29 mm,
+          AJ-3200HS için 35 mm yazıyor.
   en:
     name: Furniture & Interiors
     kicker: Build the room from its surfaces
@@ -188,11 +187,13 @@ i18n:
           a printed sample signed off by whoever did the acoustic calculation. A
           project that wants a decorative pattern is not the same as a project with a
           measured acoustic target.
-      - q: Panels or rolls — which machine comes first?
+      - q: "Panels or rolls: which machine first?"
         a: >-
-          Look at which side your monthly square metres sit on. If cabinet doors, glass
-          and panels dominate, start with a UV flatbed: the MF-1216 R4 at low volume,
-          the MF-2513 R8 above roughly 40 m² a day. If wallcovering and canvas dominate,
-          an eco-solvent roll printer such as the MS-1802 E4 comes first. If you have to
-          carry both, the MH-3200 R12 hybrid does it on one chassis — the trade-off is
-          living with 30 mm of sheet thickness on the rigid side instead of 100 mm.
+          Look at which side your monthly square metres sit on. If cabinet
+          doors, glass and panels dominate, start with a UV flatbed; bed size
+          and material thickness decide it. If wallcovering and canvas
+          dominate, an eco-solvent roll printer comes first (1.6, 1.9 and 3.2
+          m in the catalogue). If you have to carry both, a hybrid UV prints
+          roll and sheet on one chassis; the price is sheet thickness, which
+          the sheets give as 29 mm for the AJ-1800H and 35 mm for the
+          AJ-3200HS.
