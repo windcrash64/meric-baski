@@ -61,6 +61,14 @@ const all: Crumb[] = [{ label: t('home', locale), href: path('home', locale) }, 
     color: var(--on-ground-muted);
   }
 
+  /* "HOME" is 34 × 29 px of text; an invisible ::before makes it a 44 px
+     target without moving the trail. */
+  .crumbs a::before {
+    content: '';
+    position: absolute;
+    inset: -8px -5px;
+  }
+
   .crumbs [aria-current='page'] {
     color: var(--on-ground);
   }

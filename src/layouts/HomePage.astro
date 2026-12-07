@@ -513,6 +513,13 @@ const description = tr
     font-size: var(--step--1);
   }
 
+  /* "UV ink" alone is 39 × 31 px; the invisible ::before brings it to 44. */
+  .ink-families a::before {
+    content: '';
+    position: absolute;
+    inset: -7px -6px;
+  }
+
   /* --- compatibility --- */
   .compat {
     margin-block: var(--sp-6);
