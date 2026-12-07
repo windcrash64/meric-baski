@@ -101,3 +101,56 @@ Lighthouse ran against the local preview, not Vercel; network timing on the real
 ## Screenshots
 
 22 PNGs in this folder, from loop 4 (full page): `home`, `category`, `product`, `sparse` (A-3203UV, a short sheet), `compare`, `ink`, `contact`, at 360 and 1440 TR plus selected EN and 768.
+
+## Layout pass (2026-12-07)
+
+Scope: how card collections are laid out per screen size. Fonts, colours, spacing, section numbering and the hero slider are unchanged. Evidence note: `C:\work\atlas\30-knowledge\research\2026-12-07-mobile-card-layouts.md` (a rail only for a short set with a visible peek; long sets are grids or lists; no evidence for paged 2x2 swipers or tall multi-row scrollers, so none were built).
+
+### Matrix as built
+
+| Collection | Phone 360-430 | Tablet 768 | Desktop 1280-1440 |
+|---|---|---|---|
+| Home 02 Makineler, 11 families | 2-column grid of tiles (photo, name, "13 model") + 12th tile "Tüm makineler / All machines" (72, 11 families): 6 rows of 2 | 3 columns, 4 rows | 4 columns, 3 rows, static |
+| Home 01 Uygulamalar, 6 sectors | 2 x 3 | 3 x 2 | 3 x 2 (the body column is 9/12 wide, 6 across would be ~140 px each) |
+| /makineler/ per family | up to 4 products: 2-column tiles (a lone product is a full-width row). More: one-row rail, cards 72vw (65-73 px of the next card visible), "1 / 8" counter, last card "Tümünü gör" | up to 4: 2 columns. More: rail, cards 42vw, previous/next buttons always visible | static grid, 3 columns at 1024, 4 from 1280, all products, no rail |
+| Family pages | compact rows (unchanged) | 2-column cards | 3 columns at 1024, 4 from 1280 |
+| Related machines (product page) | up to 4: 2 columns. More: rail of at most 8, 72vw, counter, last card "Tümünü gör" | rail, 42vw, buttons | static 4-up |
+
+Deviations from the brief, each deliberate:
+- A rail never holds more than 8 cards (the research caps it at 6-8; NN/g: last item within 3-4 steps). Textile has 22 products, UV flatbed 13: the rail shows 8 and the closing card links to the family. The counter reads "3 / 8", not "3 / 13". Desktop grids show every product, and while the finder box has a query the rails turn into a plain grid so no match hides behind the cap.
+- Card width on tablet is 42vw, not 44vw: at 44vw only 14 px of the third card showed; at 42vw about 46 px does.
+- Phone rail cards drop the tagline and show three spec rows (the full card was about 660 px tall; a tall row eats the vertical scroll, Baymard #1096).
+- Contact page channel cards were a phone rail only because they shared the global `.cards` rule; with that rule gone they stack on a phone (4 short cards) and are 2 / 4 columns above.
+
+### Rail behaviour (reused `RailHead.astro` + `rails()` in `enhance.ts`, no second implementation)
+
+Scroller is `role="region"` with the family name as `aria-label`; `scroll-snap-type: x mandatory` on equal cards, `scroll-snap-align: start`, `scroll-padding-inline` = page margin; no autoplay, no dots; counter is text; buttons are native `<button>`s at 44 x 44, hidden on phones, always visible at 768+; `prefers-reduced-motion` switches scrolling to instant. Focusing a card brings all of it inside the gutter (explicit `focusin` correction).
+
+### Fixes found while verifying
+
+- Reveal sections at ~20% opacity: with `reduce` applied after load (or sampled in the first 200 ms) the reduced-motion CSS faded 0 to 1 over 200 ms. Now `transition: none`, the hidden state is never armed when the preference is set, and a later change shows everything at once. Measured: 15 of 15 `.reveal` elements at opacity 1 at 30 ms (before: 15 of 15 below 0.99 until 300 ms). With `reduce` set before load: 0 below 1 at load, +150 ms, +550 ms and after a full-page capture, on home, /makineler/, EN home and a product page.
+- /makineler/ CLS 0.152: the finder box and the rail counter appeared after JS ran. Both now reserve space and become visible when ready. CLS is 0.019.
+- 5 px page overflow at exactly 1280 px (EN header: tel + WhatsApp shown, labels longer). Link gap tightened between 1280 and 1359.
+- axe found the "72" on the all-machines tile at 2:1; it is now full ink.
+
+### Results (build at commit time)
+
+| Check | Result |
+|---|---|
+| `npm run build` | exit 0, 205 pages |
+| `npm run check` | 0 errors, 0 warnings (39 existing hints) |
+| axe-core (wcag2a/aa, 2.1, 2.2 AA, best-practice), 6 page types x TR/EN x 360/390/768/1280/1440 = 60 runs | 0 violations |
+| Horizontal page overflow, same 60 captures | 0 |
+| Truncated text in tiles / card titles / spec cells, same 60 | 0 |
+| Tap targets under 44 px inside the new components | 0 (the remaining small hits are the hero dots and breadcrumb/body links that already extend their hit area with `::before`) |
+| Keyboard, Tab through the first rail on /makineler/ and the related rail on a product page, 390 and 768, TR and EN | all 36 stops fully inside the scroller, 2 px focus outline on every card, the last stop is the "see all" card |
+| Finder with a query at 390 / 768 / 1440 | "textil" 22 of 72, "i3200" 47 of 72, no overflow, clearing restores the rails |
+| Lighthouse mobile (Playwright Chromium 1255, local server; two runs each, identical) | / and /en/: 99 / 100 / 100 / 100, LCP 1.8 s, CLS 0.019. /makineler/: 96 / 100 / 100 / 100, LCP 2.3 s, CLS 0.019. /en/machines/: 96 / 100 / 100 / 100, LCP 2.3 s, CLS 0.019 |
+
+Method: static server on 127.0.0.1, Playwright with every non-127.0.0.1 request aborted, `reducedMotion: reduce` for the captures, pages scrolled once so lazy images load. Two critique passes on the PNGs: pass 1 found the right-aligned spec values in the two-column tiles, 660 px-tall rail cards, empty images (lazy loading in the capture), the 14 px tablet peek; pass 2 (after fixes) found the finder overflow of 10 px at 390 and the "72" contrast. Both lists were fixed and re-measured.
+
+Lighthouse ran against a local server, not Vercel. Performance on /makineler/ is lower than home because 7 rails of 9 cards each load their images.
+
+### Screenshots
+
+`layout-2026-12-07/`: home, machines, family (UV flatbed), product (AJ-2513 UV) x TR/EN x 390 and 1440, full page. 390 shots are 1:1; 1440 shots are downscaled to 720 px wide to stay under the size limit (3.3 MB total).

@@ -445,7 +445,10 @@ summary::-webkit-details-marker {
     transform: none !important;
     clip-path: none !important;
     opacity: 1 !important;
-    transition: opacity 200ms linear !important;
+    /* No fade at all. A 200 ms opacity transition here meant that when the
+       preference was applied after load, or a full-page capture was taken in
+       the first moments, whole sections sat at 20% opacity mid-fade. */
+    transition: none !important;
   }
 
   .marquee__track {

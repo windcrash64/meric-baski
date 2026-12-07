@@ -311,6 +311,15 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     }
   }
 
+  /* At exactly 1280 the English row (longer labels, phone and WhatsApp now
+     shown) ran 5 px past the viewport and gave the whole page a sideways
+     scroll. A tighter link gap buys that back until 1360. */
+  @media (min-width: 1280px) and (max-width: 1359px) {
+    .site-header__nav ul {
+      gap: var(--sp-5);
+    }
+  }
+
   @media (min-width: 1280px) {
     .site-header__tel {
       display: flex;

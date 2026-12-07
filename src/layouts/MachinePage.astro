@@ -19,6 +19,7 @@ import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import Picture from '../components/media/Picture.astro';
 import SpecTable from '../components/product/SpecTable.astro';
+import RailHead from '../components/ui/RailHead.astro';
 
 export interface Props {
   machine: Product;
@@ -49,7 +50,11 @@ const hasPass = p.speeds.some((s) => s.passes);
 const hasRes = p.speeds.some((s) => s.resolution);
 
 /* Same family, own sheet first; never the product itself. */
-const siblings = family.products.filter((m) => m.id !== p.id).slice(0, 3);
+/* Related machines: the rest of this family, at most eight (a rail longer than
+   that is a list), the first four of them on a desktop grid. */
+const SIBLING_CAP = 8;
+const siblings = family.products.filter((m) => m.id !== p.id).slice(0, SIBLING_CAP);
+const siblingRail = siblings.length > 4;
 
 const href = path('machines', locale, routeExtra[locale]);
 const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponent(
@@ -261,11 +266,18 @@ const productSchema = {
     <section class="section section--ruled" data-ground="paper" data-accent="cyan">
       <div class="shell grid">
         <div class="section__label"><p class="eyebrow">{tr ? 'AYNI AİLE' : 'SAME FAMILY'}</p></div>
-        <div class="section__body">
+        <div class="section__body" data-rail-group={siblingRail ? '' : undefined}>
           <h2 class="reveal">{t('similarMachines', locale)}</h2>
-          <ul class="cards sibling-cards reveal" role="list">
-            {siblings.map((s) => (
-              <li class="card">
+          {siblingRail && <RailHead locale={locale} total={siblings.length} />}
+          <div
+            class:list={['reveal', siblingRail && 'rail-set']}
+            role={siblingRail ? 'region' : undefined}
+            aria-label={siblingRail ? t('similarMachines', locale) : undefined}
+            data-rail={siblingRail ? '' : undefined}
+          >
+          <ul class:list={['pgrid sibling-cards', !siblingRail && 'pgrid--2']} role="list">
+            {siblings.map((s, i) => (
+              <li class="card" data-grid-more={i >= 4 ? '' : undefined}>
                 <a class="sibling" href={machineHref(s, locale)}>
                   <span class="sibling__model code" lang="en">{s.model}</span>
                   {variant(s, locale) && <span class="sibling__variant mono">{variant(s, locale)}</span>}
@@ -276,7 +288,19 @@ const productSchema = {
                 </a>
               </li>
             ))}
+            {siblingRail && (
+              <li class="card seeall" data-rail-end>
+                <a class="sibling" href={path(familyRoute, locale)}>
+                  <span class="sibling__model code">{family.products.length}</span>
+                  <span class="sibling__tagline">
+                    {tr ? 'Tümünü gör' : 'See all'}<span class="visually-hidden">: {familyName}</span>
+                  </span>
+                  <span class="sibling__cta"><span class="arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            )}
           </ul>
+          </div>
           <a class="link link--accent reveal" href={path(familyRoute, locale)}>
             {tr ? `${familyName}: tüm modeller` : `${familyName}: all models`} <span class="arrow" aria-hidden="true">›</span>
           </a>
@@ -470,9 +494,19 @@ const productSchema = {
   }
 
   /* --- siblings --- */
-  .sibling-cards .card {
-    grid-row: auto;
-    grid-template-rows: none;
+  .sibling-cards {
+    margin-block-end: var(--sp-5);
+  }
+
+  /* Two-up on a phone, so the card has to survive 150 px of content. */
+  @media (max-width: 767px) {
+    .sibling {
+      padding: var(--sp-4);
+    }
+
+    .sibling__model {
+      overflow-wrap: anywhere;
+    }
   }
 
   .sibling {

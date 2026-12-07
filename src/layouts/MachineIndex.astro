@@ -148,6 +148,11 @@ const INTROS: Record<string, Record<Locale, string[]>> = {
 
 const intro = family ? INTROS[family]?.[locale] ?? [] : [];
 
+/** More cards than this and a family becomes a rail on a phone and a tablet. */
+const RAIL_ABOVE = 4;
+/** A rail never runs past this many cards; the card after them links to the whole family. */
+const RAIL_CAP = 8;
+
 const primaryCount = machines.filter((m) => m.scope === 'primary').length;
 
 /* --- card helpers -------------------------------------------------------- */
@@ -231,7 +236,8 @@ const compareHref = path('machines.compare', locale);
           </p>
         )}
 
-        <div class="finder" data-finder hidden>
+        <noscript set:html="<style>[data-finder]{display:none}</style>" />
+        <div class="finder" data-finder>
           <label class="finder__label eyebrow" for="finder-input">
             {tr ? 'Model, kafa veya malzeme ara' : 'Search by model, head or material'}
           </label>
@@ -256,76 +262,110 @@ const compareHref = path('machines.compare', locale);
     </div>
 
     <section class="shell cat__grid-wrap">
-      {groups.map((group) => (
-        <div class="fam" data-rail-group data-finder-group>
+      {groups.map((group) => {
+        const n = group.products.length;
+        const railed = !family && n > RAIL_ABOVE;
+        const shown = Math.min(n, RAIL_CAP);
+        const famName = machineFamilyName(group.id, locale);
+        return (
+        <div class="fam" data-rail-group={railed ? '' : undefined} data-finder-group>
           {!family && (
             <div class="fam__head">
               <h2 class="fam__title">
                 <a class="link" href={path(machineFamilyRoute(group.id), locale)}>
-                  {machineFamilyName(group.id, locale)}
+                  {famName}
                 </a>
               </h2>
               <p class="fam__role muted">{FAMILY_ROLE[group.id]?.[locale] ?? ''}</p>
               <span class="fam__count mono">
-                {group.products.length} {t('models', locale)}
+                {n} {t('models', locale)}
               </span>
             </div>
           )}
 
-          {!family && <RailHead locale={locale} />}
+          {railed && <RailHead locale={locale} total={shown} />}
 
-          {/* A family page IS the list, so on a phone it stacks as compact rows
-              rather than a one-card-at-a-time rail (13 UV flatbeds = 13 swipes).
-              The all-machines page keeps one rail per family. */}
-          <ul class:list={['cards cards--2', family && 'cards--list']} role="list" data-stagger data-rail={family ? undefined : ''}>
-            {group.products.map((m) => {
-              const image = productImage(m.id);
-              const maker = brandName(m);
-              const v = variant(m, locale);
-              return (
-                <li class="card" data-accent="cyan" data-finder-card data-search={searchText(m)}>
-                  <a class="pcard" href={machineHref(m, locale)}>
-                    <span class="pcard__media" data-flat={m.image.transparent ? undefined : ''}>
-                      {image
-                        ? <Picture src={image} alt={clean(m.image.alt[locale])}
-                                   ratio="card" graded={false} fit="contain"
-                                   sizes="(min-width: 1024px) 40vw, 92vw" />
-                        : (
-                          <span class="pcard__noimg">
-                            <span class="pcard__noimg-mark code" lang="en">{m.model}</span>
+          {/* Layout by screen size (rules in styles/layout.css):
+              - a family page IS the list: compact rows on a phone, 2 / 3 / 4
+                columns from a tablet up;
+              - on the all-machines page a family of up to four is a grid, and a
+                longer one is a single-row rail on a phone and a tablet (at most
+                eight cards, then a "see all" card) and a static grid on desktop. */}
+          <div
+            class={railed ? 'rail-set' : undefined}
+            role={railed ? 'region' : undefined}
+            aria-label={railed ? famName : undefined}
+            data-rail={railed ? '' : undefined}
+          >
+            <ul class:list={['pgrid', family ? 'pgrid--family' : !railed && 'pgrid--2']} role="list">
+              {group.products.map((m, i) => {
+                const image = productImage(m.id);
+                const maker = brandName(m);
+                const v = variant(m, locale);
+                return (
+                  <li
+                    class="card"
+                    data-accent="cyan"
+                    data-finder-card
+                    data-rail-more={railed && i >= RAIL_CAP ? '' : undefined}
+                    data-search={searchText(m)}
+                  >
+                    <a class="pcard" href={machineHref(m, locale)}>
+                      <span class="pcard__media" data-flat={m.image.transparent ? undefined : ''}>
+                        {image
+                          ? <Picture src={image} alt={clean(m.image.alt[locale])}
+                                     ratio="card" graded={false} fit="contain"
+                                     sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 768px) 44vw, 72vw" />
+                          : (
+                            <span class="pcard__noimg">
+                              <span class="pcard__noimg-mark code" lang="en">{m.model}</span>
+                            </span>
+                          )}
+                      </span>
+                      <span class="pcard__body">
+                        <span class="pcard__model code" lang="en">{m.model}</span>
+                        {v && <span class="pcard__variant mono">{v}</span>}
+                        {(maker || m.scope !== 'primary') && (
+                          <span class="pcard__meta mono">
+                            {maker}{maker && m.scope !== 'primary' ? ' · ' : ''}{m.scope !== 'primary' ? SCOPE_TAG[m.scope][locale] : ''}
                           </span>
                         )}
-                    </span>
-                    <span class="pcard__body">
-                      <span class="pcard__model code" lang="en">{m.model}</span>
-                      {v && <span class="pcard__variant mono">{v}</span>}
-                      {(maker || m.scope !== 'primary') && (
-                        <span class="pcard__meta mono">
-                          {maker}{maker && m.scope !== 'primary' ? ' · ' : ''}{m.scope !== 'primary' ? SCOPE_TAG[m.scope][locale] : ''}
+                        <span class="pcard__tagline muted">{summary(m, locale)}</span>
+                        {cardRows(m).length > 0 && (
+                          <span class="pcard__specs">
+                            {cardRows(m).map((s) => (
+                              <span class="pcard__spec">
+                                <span class="pcard__spec-l">{s.label}</span>
+                                <span class="pcard__spec-v mono">{s.value}</span>
+                              </span>
+                            ))}
+                          </span>
+                        )}
+                        <span class="pcard__cta">
+                          {t('explore', locale)} <span class="arrow" aria-hidden="true">›</span>
                         </span>
-                      )}
-                      <span class="pcard__tagline muted">{summary(m, locale)}</span>
-                      {cardRows(m).length > 0 && (
-                        <span class="pcard__specs">
-                          {cardRows(m).map((s) => (
-                            <span class="pcard__spec">
-                              <span class="pcard__spec-l">{s.label}</span>
-                              <span class="pcard__spec-v mono">{s.value}</span>
-                            </span>
-                          ))}
-                        </span>
-                      )}
-                      <span class="pcard__cta">
-                        {t('explore', locale)} <span class="arrow" aria-hidden="true">›</span>
                       </span>
+                    </a>
+                  </li>
+                );
+              })}
+              {railed && (
+                <li class="card seeall" data-accent="cyan" data-rail-end>
+                  <a class="seeall__link" href={path(machineFamilyRoute(group.id), locale)}>
+                    <span class="seeall__n mono">{n}</span>
+                    <span class="seeall__label">
+                      {tr ? 'Tümünü gör' : 'See all'}
+                      <span class="visually-hidden">: {famName}</span>
                     </span>
+                    <span class="seeall__go arrow" aria-hidden="true">→</span>
                   </a>
                 </li>
-              );
-            })}
-          </ul>
+              )}
+            </ul>
+          </div>
         </div>
-      ))}
+        );
+      })}
       <p class="finder__none" data-finder-none hidden>
         {tr ? 'Bu aramayla eşleşen makine yok. Daha kısa bir sözcük deneyin.' : 'No machine matches that search. Try a shorter word.'}
       </p>
@@ -472,7 +512,8 @@ const compareHref = path('machines.compare', locale);
     flex-direction: column;
     gap: var(--sp-3);
     flex: 1 1 auto;
-    padding: var(--sp-6);
+    /* Cards are 260-340 px wide now (rail, 2-4 column grid), not 420. */
+    padding: var(--sp-5);
   }
 
   .pcard__model {
@@ -498,6 +539,13 @@ const compareHref = path('machines.compare', locale);
   }
 
   /* --- finder --- */
+  /* Present from the first paint but invisible until the script that makes it
+     work has run: un-hiding it afterwards pushed the whole page down (CLS
+     0.12 on the machines index). Without JS it is removed outright, below. */
+  .finder:not([data-ready]) {
+    visibility: hidden;
+  }
+
   .finder {
     display: grid;
     gap: var(--sp-3);
@@ -566,61 +614,125 @@ const compareHref = path('machines.compare', locale);
     font-variant-numeric: tabular-nums;
   }
 
-  /* --- family page on a phone: compact rows instead of a rail --- */
+  /* --- card sizes ---------------------------------------------------------
+     The card is one component; what changes is how much of it a given slot
+     can carry. The full card (picture, tagline, four spec rows) needs about
+     240 px; below that it drops to a tile or a row. */
+
+  .pcard__model {
+    overflow-wrap: anywhere;
+  }
+
+  /* Phone, family page: compact rows, thumbnail left. */
   @media (max-width: 767px) {
-    .cards--list {
-      grid-auto-flow: row;
-      grid-template-columns: minmax(0, 1fr);
-      grid-auto-columns: auto;
+    .pgrid--family {
       gap: var(--sp-3);
-      overflow: visible;
-      scroll-snap-type: none;
-      margin-inline: 0;
-      padding-inline: 0;
-      padding-block-end: 0;
     }
 
-    .cards--list .pcard {
+    .pgrid--family .pcard,
+    .pgrid--2 > li:last-child:nth-child(odd) .pcard {
       flex-direction: row;
       align-items: stretch;
     }
 
-    .cards--list .pcard__media {
+    .pgrid--family .pcard__media,
+    .pgrid--2 > li:last-child:nth-child(odd) .pcard__media {
       flex: 0 0 38%;
       display: grid;
       align-items: center;
     }
 
-    .cards--list .pcard__body {
-      gap: var(--sp-2);
-      padding: var(--sp-4);
+    .pgrid--family .pcard__body,
+    .pgrid--2 > li:last-child:nth-child(odd) .pcard__body {
       min-width: 0;
     }
 
-    .cards--list .pcard__model {
+    .pgrid--family .pcard__spec-v {
+      text-align: left;
+    }
+  }
+
+  /* Phone, small family on the all-machines page (and any family while the
+     finder is filtering): a two-column tile with the picture on top, the model
+     and two spec lines. */
+  @media (max-width: 767px) {
+    :is(.pgrid--2, .pgrid--family, [data-finding] .pgrid) .pcard__body {
+      gap: var(--sp-2);
+      padding: var(--sp-4);
+    }
+
+    :is(.pgrid--2, .pgrid--family, [data-finding] .pgrid) .pcard__model {
       font-size: var(--step-1);
     }
 
-    .cards--list .pcard__tagline,
-    .cards--list .pcard__cta,
-    .cards--list .pcard__spec:nth-child(n + 3) {
+    :is(.pgrid--2, .pgrid--family, [data-finding] .pgrid) .pcard__tagline,
+    :is(.pgrid--2, .pgrid--family, [data-finding] .pgrid) .pcard__cta,
+    :is(.pgrid--2, .pgrid--family, [data-finding] .pgrid) .pcard__spec:nth-child(n + 3) {
       display: none;
     }
 
-    .cards--list .pcard__specs {
+    :is(.pgrid--2, .pgrid--family, [data-finding] .pgrid) .pcard__specs {
       margin-block-start: 0;
     }
 
-    .cards--list .pcard__spec {
+    :is(.pgrid--2, .pgrid--family, [data-finding] .pgrid) .pcard__spec {
       flex-direction: column;
       align-items: flex-start;
       gap: 0;
       padding-block: var(--sp-1);
     }
 
-    .cards--list .pcard__spec-v {
+    :is(.pgrid--2, [data-finding] .pgrid) .pcard__spec-v {
       text-align: left;
     }
+  }
+
+  /* Rail cards on a phone are about 260 px wide and sit in a row that has to
+     stay short, or the row swallows the vertical scroll: no tagline, three
+     spec lines. The tablet card keeps both. */
+  @media (max-width: 767px) {
+    .rail-set .pcard__body {
+      padding: var(--sp-4);
+    }
+
+    .rail-set .pcard__model {
+      font-size: var(--step-1);
+    }
+
+    .rail-set .pcard__tagline,
+    .rail-set .pcard__spec:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  /* --- the closing "see all" card of a rail --- */
+  .seeall__link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    height: 100%;
+    min-height: 220px;
+    padding: var(--sp-5);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .seeall__n {
+    font-size: var(--step-4);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--muted);
+  }
+
+  .seeall__label {
+    font-size: var(--step-0);
+    font-weight: 500;
+  }
+
+  .seeall__go {
+    font-size: var(--step-1);
   }
 
   .pcard__cta {
@@ -647,7 +759,7 @@ const compareHref = path('machines.compare', locale);
     const none = document.querySelector<HTMLElement>('[data-finder-none]');
     const tr = document.documentElement.lang.startsWith('tr');
     const locale = tr ? 'tr-TR' : 'en-GB';
-    root.hidden = false;
+    root.setAttribute('data-ready', '');
 
     const apply = () => {
       const words = input.value.toLocaleLowerCase(locale).replace(/ı/g, 'i').split(/\s+/).filter(Boolean);
@@ -658,7 +770,12 @@ const compareHref = path('machines.compare', locale);
         card.hidden = !hit;
         if (hit) shown += 1;
       }
-      for (const g of groups) g.hidden = !g.querySelector('[data-finder-card]:not([hidden])');
+      for (const g of groups) {
+        g.hidden = !g.querySelector('[data-finder-card]:not([hidden])');
+        // A rail would hide matches behind its scroll and its cap, so while a
+        // query is active the family lays out as a plain grid (layout.css).
+        g.toggleAttribute('data-finding', words.length > 0);
+      }
       if (none) none.hidden = shown > 0;
       status.textContent = words.length
         ? (tr ? `${shown} / ${cards.length} model` : `${shown} of ${cards.length} models`)

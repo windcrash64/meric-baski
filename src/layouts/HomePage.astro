@@ -1,18 +1,19 @@
 ---
 import { SITE, type Locale } from '../config/site';
 import { FAMILY_ROUTE, live, path } from '../i18n/routes';
-import { FAMILY_ROLE, FAMILY_SHORT } from '../i18n/families';
+import { FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import { CHANNELS, type ChannelCode } from '../i18n/specs';
 import {
-  families, products, getProduct, compact, bestSpeed, speedUnit, headlineMetrics,
+  families, products, getProduct, compact, headlineMetrics,
   INK_PROCESS_ORDER, INK_PROCESS_LABEL, inkProcess, text as clean,
 } from '../lib/catalogue';
 import { machineHref } from '../lib/product';
+import { productImage } from '../lib/media';
 import Base from './Base.astro';
 import HeroSlider from '../components/media/HeroSlider.astro';
 import ApplicationIcon from '../components/ui/ApplicationIcon.astro';
-import RailHead from '../components/ui/RailHead.astro';
+import Picture from '../components/media/Picture.astro';
 
 export interface Props {
   locale: Locale;
@@ -22,21 +23,19 @@ const { locale } = Astro.props;
 const tr = locale === 'tr';
 
 /**
- * Family cards. The count, head makes, ink process and top speed are computed
- * from catalogue/, so a card can never claim something its family does not hold.
+ * Family tiles. The count is read from catalogue/ and the picture is a machine
+ * that is actually in the family (its own render, a cutout where there is one),
+ * so a tile can never show or claim something its family does not hold.
  */
-const HEAD_MAKES = ['Epson', 'Ricoh', 'Konica', 'Kyocera', 'Toshiba'];
-
 const FAMILIES = families.map((f) => {
-  const makes = HEAD_MAKES.filter((m) => f.products.some((p) => (p.specs.printHeads?.model ?? '').toLowerCase().includes(m.toLowerCase())));
-  const speeds = f.products.map(bestSpeed).filter((s) => s !== null).map((s) => s!.value as number);
-  const process = f.products.map(inkProcess).find(Boolean);
-  const chips = [
-    makes.length ? makes.join(' · ') : null,
-    process && process !== 'other' ? INK_PROCESS_LABEL[process][locale] : null,
-    speeds.length ? `${tr ? 'en çok' : 'up to'} ${Math.max(...speeds)} ${speedUnit(locale)}` : null,
-  ].filter(Boolean) as string[];
-  return { key: f.id, name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale], role: FAMILY_ROLE[f.id]?.[locale] ?? '', count: f.products.length, chips };
+  const shown = f.products.filter((p) => productImage(p.id));
+  const rep = shown.find((p) => p.image.transparent) ?? shown[0];
+  return {
+    key: f.id,
+    name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale],
+    count: f.products.length,
+    image: rep ? productImage(rep.id) : null,
+  };
 });
 
 /**
@@ -137,15 +136,14 @@ const description = tr
       <div class="section__label">
         <p class="eyebrow">01 — {tr ? 'UYGULAMALAR' : 'APPLICATIONS'}</p>
       </div>
-      <div class="section__body" data-rail-group>
+      <div class="section__body">
         <h2 class="reveal">{tr ? 'Kullanım Alanları' : 'Applications'}</h2>
         <p class="lead muted reveal">
           {tr
             ? 'Altı sektör. Her sayfada o işi yapan makineler ve kullandıkları mürekkep türleri listelenir.'
             : 'Six sectors. Each page lists the machines that do that work and the ink types they use.'}
         </p>
-        <RailHead locale={locale} />
-        <ul class="tiles reveal" role="list" data-stagger data-rail>
+        <ul class="tiles reveal" role="list" data-stagger>
           {APPLICATIONS.map((a) => (
             <li class="tile" data-accent={a.accent}>
               <a href={path(a.key, locale)}>
@@ -168,7 +166,7 @@ const description = tr
       <div class="section__label">
         <p class="eyebrow">02 — {tr ? 'MAKİNELER' : 'MACHINES'}</p>
       </div>
-      <div class="section__body" data-rail-group>
+      <div class="section__body">
         <h2 class="reveal">
           {tr ? 'Makineler' : 'Machines'}
         </h2>
@@ -183,27 +181,32 @@ const description = tr
             : `${families.length} families, ${products.length} models. Ink and material follow from the family.`}
         </p>
 
-        <RailHead locale={locale} />
-        <ul class="cards reveal" role="list" data-stagger data-rail>
+        <!-- 2 across on a phone, 3 on a tablet, 4 on a desktop; the twelfth tile
+             makes the grid even and is the way to the full list. -->
+        <ul class="fgrid reveal" role="list">
           {FAMILIES.map((f) => (
-            <li class="card" data-accent="cyan">
-              <a class="card__link" href={path(FAMILY_ROUTE[f.key as keyof typeof FAMILY_ROUTE], locale)}>
-                <span class="card__head">
-                  <span class="card__title">{f.name}</span>
-                  <span class="card__count mono">
-                    {f.count} {t('models', locale)}
-                  </span>
+            <li class="card ftile" data-accent="cyan">
+              <a class="ftile__link" href={path(FAMILY_ROUTE[f.key as keyof typeof FAMILY_ROUTE], locale)}>
+                <span class="ftile__media">
+                  {f.image && (
+                    <Picture src={f.image} alt="" ratio="card" graded={false} fit="contain"
+                             sizes="(min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 28vw, 44vw" />
+                  )}
                 </span>
-                <span class="card__role muted">{f.role}</span>
-                <span class="card__chips">
-                  {f.chips.map((c) => <span class="chip mono">{c}</span>)}
-                </span>
-                <span class="card__cta">
-                  {t('explore', locale)} <span class="arrow" aria-hidden="true">›</span>
-                </span>
+                <span class="ftile__name">{f.name}</span>
+                <span class="ftile__count mono">{f.count} {t('models', locale)}</span>
               </a>
             </li>
           ))}
+          <li class="card ftile ftile--all" data-accent="cyan">
+            <a class="ftile__link" href={path('machines', locale)}>
+              <span class="ftile__media ftile__media--all">
+                <span class="ftile__total mono">{products.length}</span>
+              </span>
+              <span class="ftile__name">{tr ? 'Tüm makineler' : 'All machines'}</span>
+              <span class="ftile__count mono">{families.length} {tr ? 'aile' : 'families'}</span>
+            </a>
+          </li>
         </ul>
       </div>
     </div>
@@ -215,7 +218,7 @@ const description = tr
       <div class="section__label">
         <p class="eyebrow">03 — {tr ? 'MÜREKKEP & SARF' : 'INKS & SUPPLIES'}</p>
       </div>
-      <div class="section__body" data-rail-group>
+      <div class="section__body">
         <h2 class="reveal">
           {tr ? 'Mürekkep ve Sarf Malzemeleri' : 'Inks and Consumables'}
         </h2>
@@ -266,7 +269,7 @@ const description = tr
       <div class="section__label">
         <p class="eyebrow">04 — {tr ? 'KARŞILAŞTIRMA' : 'COMPARE'}</p>
       </div>
-      <div class="section__body" data-rail-group>
+      <div class="section__body">
         <h3 class="reveal">
           {tr ? 'Üç makine, yan yana' : 'Three machines, side by side'}
         </h3>
@@ -309,7 +312,7 @@ const description = tr
       <div class="section__label">
         <p class="eyebrow">05 — {tr ? 'TEKNİK SERVİS' : 'SERVICE'}</p>
       </div>
-      <div class="section__body" data-rail-group>
+      <div class="section__body">
         <h2 class="reveal">
           {tr ? 'Teknik Servis' : 'Technical Service'}
         </h2>
@@ -394,69 +397,90 @@ const description = tr
     font-weight: 500;
   }
 
-  /* --- machine cards ---
-     No `padding: 0` here. It was undoing the list reset, which now carries no
-     specificity of its own, and as a scoped rule it outranked the mobile rail's
-     own padding — the rail bleeds to the screen edge with a matching pad so its
-     cards stay on the page margin, and killing the pad put the first card at
-     x=0 while every heading beside it sat at x=20. */
-  .cards {
+  /* --- family tiles ---
+     A picture, a name, a count. The old card carried a role sentence and three
+     chips; at 150 px wide that was a column of wrapped text, and the picture is
+     what tells one family from another anyway. */
+  .fgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
     margin-block-start: var(--sp-8);
+    padding: 0;
+    list-style: none;
   }
 
-  .card__link {
+  @media (min-width: 768px) {
+    .fgrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .fgrid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .ftile__link {
     display: flex;
     flex-direction: column;
-    gap: var(--sp-4);
-    padding: var(--sp-6);
     height: 100%;
     color: inherit;
     text-decoration: none;
   }
 
-  .card__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--sp-4);
+  .ftile__media {
+    display: grid;
+    place-items: center;
+    background: var(--bone);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
   }
 
-  .card__title {
-    font-size: var(--step-2);
+  .ftile__media :global(picture) {
+    width: 100%;
+    transition: transform var(--d-slow) var(--e-out);
+  }
+
+  .card:hover .ftile__media :global(picture),
+  .card:focus-within .ftile__media :global(picture) {
+    transform: scale(1.03);
+  }
+
+  .ftile__total {
+    font-size: var(--step-4);
     font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    color: var(--ink);
   }
 
-  .card__count {
+  .ftile__name {
+    padding: var(--sp-4) var(--sp-4) 0;
+    font-size: var(--step-0);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .ftile__count {
+    padding: var(--sp-1) var(--sp-4) var(--sp-4);
     font-size: var(--step--2);
     color: var(--muted);
-    white-space: nowrap;
   }
 
-  .card__role {
-    font-size: var(--step--1);
-  }
+  @media (min-width: 768px) {
+    .ftile__name {
+      padding-inline: var(--sp-5);
+      padding-block-start: var(--sp-5);
+      font-size: var(--step-1);
+    }
 
-  .card__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2);
-    align-content: start;
-  }
-
-  .chip {
-    font-size: var(--step--2);
-    padding: 4px 8px;
-    border: var(--border) solid var(--hairline);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .card__cta {
-    font-size: var(--step--1);
-    font-weight: 500;
-    margin-block-start: auto;
-    padding-block-start: var(--sp-3);
+    .ftile__count {
+      padding-inline: var(--sp-5);
+      padding-block-end: var(--sp-5);
+    }
   }
 
   /* --- channel strip --- */
