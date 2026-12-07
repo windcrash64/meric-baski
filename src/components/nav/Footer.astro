@@ -201,6 +201,9 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 
   .site-footer__col a,
   .site-footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--paper);
     font-size: var(--step--1);
     text-decoration: none;
@@ -230,12 +233,17 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
   }
 
   .site-footer__legal-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--muted-dark);
     text-decoration: none;
   }
 
-  .site-footer__legal-links a:hover {
-    color: var(--paper);
+  @media (hover: hover) {
+    .site-footer__legal-links a:hover {
+      color: var(--paper);
+    }
   }
 
   .site-footer__credits {

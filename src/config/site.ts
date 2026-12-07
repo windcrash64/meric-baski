@@ -25,9 +25,7 @@ export const SITE = {
   brand: {
     name: 'Maven',
     /** Full legal trade name — required in the footer by TTK m.39/2. */
-    legalName: TODO('Maven Dijital Baskı Teknolojileri San. ve Tic. Ltd. Şti.'),
-    foundedYear: 2005,
-    tagline: {
+    legalName: TODO('Maven Dijital Baskı Teknolojileri San. ve Tic. Ltd. Şti.'),    tagline: {
       tr: 'Dijital baskı makineleri, mürekkep ve teknik servis',
       en: 'Digital printing machines, inks and technical service',
     } satisfies Localized,
@@ -101,17 +99,6 @@ export const SITE = {
   },
 
   /** Rendered on /teknik-servis/ and the homepage proof strip. */
-  commitments: {
-    responseHours: 24,
-    warrantyElectronicMonths: 12,
-    warrantyMechanicalMonths: 24,
-    onSiteCities: [
-      'İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Konya', 'Antalya',
-      'Adana', 'Gaziantep', 'Kayseri', 'Denizli', 'Kocaeli', 'Mersin',
-    ],
-    installationsCount: 600,
-    yearsInBusiness: new Date().getFullYear() - 2005,
-  },
 
   /** Null on purpose: zero non-essential cookies means no consent banner. */
   analytics: null,

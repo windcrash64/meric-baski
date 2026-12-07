@@ -20,6 +20,9 @@ import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import Picture from '../components/media/Picture.astro';
 import SpecTable from '../components/product/SpecTable.astro';
 import RailHead from '../components/ui/RailHead.astro';
+import ScaleDrawing from '../components/product/ScaleDrawing.astro';
+import { machineSize, packingSize, mm } from '../lib/dimensions';
+import { specText } from '../lib/catalogue';
 
 export interface Props {
   machine: Product;
@@ -43,6 +46,23 @@ const extras = visibleExtras(p, locale);
 const image = productImage(p.id);
 
 const apps = p.applications?.[locale] ?? [];
+
+/* Size and placement: the drawing plus the facts an owner checks before
+   ordering — weight, power, crate size, room conditions. Sheet text only. */
+const size = machineSize(p);
+const crate = packingSize(p);
+const placeFacts = [
+  { k: tr ? 'Dış ölçü' : 'Outer size', v: size ? `${mm(size.w, locale)} × ${mm(size.d, locale)} × ${mm(size.h, locale)} mm` : null },
+  { k: tr ? 'Ağırlık' : 'Weight', v: specText(p, 'weight', locale) },
+  { k: tr ? 'Ambalajlı ölçü' : 'Crated size', v: crate ? `${mm(crate.w, locale)} × ${mm(crate.d, locale)} × ${mm(crate.h, locale)} mm` : specText(p, 'packing', locale) },
+  { k: tr ? 'Elektrik' : 'Power', v: specText(p, 'power', locale) },
+  { k: tr ? 'Ortam' : 'Room conditions', v: specText(p, 'environment', locale) },
+].filter((x) => x.v);
+const hasPlace = Boolean(size) || placeFacts.length > 1;
+
+/* In-page jump links, only for sections this machine has. */
+const hasPrints = Boolean(p.printsOn) || apps.length > 0;
+const hasSpecs = p.speeds.length > 0 || specRows(p, locale).length > 0;
 const printsOn = p.printsOn ? clean(p.printsOn[locale]) : null;
 
 /* Speed table. Pass and resolution columns appear only if some mode has them. */
@@ -179,12 +199,22 @@ const productSchema = {
     </section>
   </div>
 
+  <!-- JUMP LINKS ------------------------------------------------------------ -->
+  <nav class="jump" data-pagefind-ignore aria-label={tr ? 'Bu sayfada' : 'On this page'}>
+    <ul class="shell jump__list" role="list">
+      {hasPrints && <li><a href="#ne-basar">{tr ? 'Neye basar' : 'Prints on'}</a></li>}
+      {hasPlace && <li><a href="#olculer">{tr ? 'Ölçüler' : 'Size'}</a></li>}
+      {hasSpecs && <li><a href="#teknik">{tr ? 'Teknik bilgiler' : 'Specifications'}</a></li>}
+      {siblings.length > 0 && <li><a href="#benzer">{tr ? 'Benzer modeller' : 'Similar models'}</a></li>}
+    </ul>
+  </nav>
+
   <!-- WHAT IT PRINTS ON ---------------------------------------------------- -->
   {(printsOn || apps.length > 0) && (
-    <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-      <div class="shell grid">
-        <div class="section__label"><p class="eyebrow">01 — {tr ? 'NEYE BASAR' : 'WHAT IT PRINTS ON'}</p></div>
-        <div class="section__body">
+    <section class="section section--ruled" id="ne-basar" data-ground="paper" data-accent="cyan">
+      <div class="shell">
+        <header class="sh"><h2 class="sh__title">{tr ? 'Neye basar' : 'What it prints on'}</h2></header>
+        <div class="prints">
           {printsOn && <p class="lead reveal">{printsOn}</p>}
           {apps.length > 0 && (
             <div class="reveal chips-block">
@@ -199,15 +229,44 @@ const productSchema = {
     </section>
   )}
 
+  <!-- SIZE AND PLACEMENT --------------------------------------------------- -->
+  {hasPlace && (
+    <section class="section" id="olculer" data-ground="panel" data-accent="cyan">
+      <div class="shell">
+        <header class="sh">
+          <h2 class="sh__title">{tr ? 'Atölyenize sığar mı?' : 'Will it fit your workshop?'}</h2>
+          <p class="sh__lead">
+            {tr
+              ? 'Ölçüler üreticinin föyünden. Çizim ölçeklidir: yanında 1,75 m boyunda bir kişi ve standart bir kapı var.'
+              : 'Sizes are from the maker\'s sheet. The drawing is to scale, next to a 1.75 m person and a standard door.'}
+          </p>
+        </header>
+        <div class="place">
+          {size && <div class="place__drawing reveal"><ScaleDrawing size={size} locale={locale} model={p.model} /></div>}
+          {placeFacts.length > 0 && (
+            <dl class="place__facts reveal">
+              {placeFacts.map((x) => (
+                <div class="place__fact">
+                  <dt class="eyebrow">{x.k}</dt>
+                  <dd>{x.v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- SPEED + SPECS -------------------------------------------------------- -->
   {(p.speeds.length > 0 || rows.length > 0 || extras.length > 0) && (
-    <section class="section" data-ground="bone" data-accent="cyan">
-      <div class="shell grid">
-        <div class="section__label">
-          <p class="eyebrow">{(printsOn || apps.length > 0) ? '02' : '01'} — {tr ? 'TEKNİK VERİLER' : 'TECHNICAL DATA'}</p>
-        </div>
-        <div class="section__body">
-          <h2 class="reveal">{t('specifications', locale)}</h2>
+    <section class="section" id="teknik" data-ground="bone" data-accent="cyan">
+      <div class="shell">
+        <header class="sh">
+          <h2 class="sh__title">{t('specifications', locale)}</h2>
+          <p class="sh__lead">{tr ? 'Üreticinin teknik föyündeki değerler, föyde yazdığı gibi.' : 'Values from the maker\'s technical sheet, as the sheet gives them.'}</p>
+        </header>
+        <div class="specs">
 
           {/* Speed is a list of modes, never one number. A sheet that gives time per
               A2 sheet instead of m²/h shows a dash and its own words. */}
@@ -263,11 +322,13 @@ const productSchema = {
 
   <!-- SIBLINGS -------------------------------------------------------------- -->
   {siblings.length > 0 && (
-    <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-      <div class="shell grid">
-        <div class="section__label"><p class="eyebrow">{tr ? 'AYNI AİLE' : 'SAME FAMILY'}</p></div>
-        <div class="section__body" data-rail-group={siblingRail ? '' : undefined}>
-          <h2 class="reveal">{t('similarMachines', locale)}</h2>
+    <section class="section section--ruled" id="benzer" data-ground="paper" data-accent="cyan">
+      <div class="shell">
+        <div data-rail-group={siblingRail ? '' : undefined}>
+          <header class="sh">
+            <h2 class="sh__title">{t('similarMachines', locale)}</h2>
+            <a class="sh__more" href={path(familyRoute, locale)}>{tr ? `Tüm ${familyName}` : `All ${familyName}`} <span aria-hidden="true">→</span></a>
+          </header>
           {siblingRail && <RailHead locale={locale} total={siblings.length} />}
           <div
             class:list={['reveal', siblingRail && 'rail-set']}
@@ -279,6 +340,12 @@ const productSchema = {
             {siblings.map((s, i) => (
               <li class="card" data-grid-more={i >= 4 ? '' : undefined}>
                 <a class="sibling" href={machineHref(s, locale)}>
+                  {productImage(s.id) && (
+                    <span class="sibling__media">
+                      <Picture src={productImage(s.id)!} alt="" ratio="card" graded={false} fit="contain"
+                               sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 70vw" />
+                    </span>
+                  )}
                   <span class="sibling__model code" lang="en">{s.model}</span>
                   {variant(s, locale) && <span class="sibling__variant mono">{variant(s, locale)}</span>}
                   <span class="sibling__tagline muted">{summary(s, locale)}</span>
@@ -301,16 +368,13 @@ const productSchema = {
             )}
           </ul>
           </div>
-          <a class="link link--accent reveal" href={path(familyRoute, locale)}>
-            {tr ? `${familyName}: tüm modeller` : `${familyName}: all models`} <span class="arrow" aria-hidden="true">›</span>
-          </a>
         </div>
       </div>
     </section>
   )}
 
   <!-- STICKY MOBILE ACTIONS -------------------------------------------------- -->
-  <nav class="sticky-actions" aria-label={t('getQuote', locale)}>
+  <nav class="sticky-actions" data-pagefind-ignore aria-label={t('getQuote', locale)}>
     <a href={path('quote', locale)}>{t('getQuote', locale)}</a>
     <a href={wa} target="_blank" rel="noopener">WhatsApp</a>
   </nav>
@@ -470,8 +534,90 @@ const productSchema = {
     font-size: var(--step--1);
   }
 
-  .section__body > .reveal + .reveal {
+  .prints > * + *,
+  .specs > * + * {
     margin-block-start: var(--sp-8);
+  }
+
+  .prints .lead { max-width: 60ch; }
+
+  #ne-basar, #olculer, #teknik, #benzer { scroll-margin-top: calc(var(--header-h-condensed) + 48px); }
+
+  /* --- jump links: one quiet row that sticks under the header --- */
+  .jump {
+    position: sticky;
+    top: var(--header-h-condensed);
+    z-index: var(--z-sticky);
+    background: var(--paper);
+    border-block: var(--border) solid var(--rule);
+  }
+
+  .jump__list {
+    display: flex;
+    gap: var(--sp-6);
+    margin: 0 auto;
+    padding-block: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .jump__list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition: color var(--d-fast) var(--e-out), box-shadow var(--d-fast) var(--e-out);
+  }
+
+  @media (hover: hover) {
+    .jump__list a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+  }
+
+  /* --- size and placement --- */
+  .place {
+    display: grid;
+    gap: var(--sp-7);
+  }
+
+  @media (min-width: 640px) {
+    .place__facts { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); column-gap: var(--gutter); }
+  }
+
+  .place__facts {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: var(--border) solid var(--hairline);
+  }
+
+  .place__fact {
+    padding-block: var(--sp-4);
+    border-bottom: var(--border) solid var(--hairline);
+  }
+
+  .place__fact dt { margin-block-end: var(--sp-1); }
+
+  .place__fact dd {
+    margin: 0;
+    font-size: var(--step-0);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .sibling__media {
+    display: block;
+    margin: calc(var(--sp-6) * -1) calc(var(--sp-6) * -1) var(--sp-2);
+    background: var(--paper);
+    border-bottom: var(--border) solid var(--hairline);
+  }
+
+  @media (max-width: 767px) {
+    .sibling__media { margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) var(--sp-2); }
   }
 
   .chips-block {

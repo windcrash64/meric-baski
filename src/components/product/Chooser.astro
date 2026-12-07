@@ -1,0 +1,307 @@
+---
+/**
+ * "İki soruda makine bulun" — what do you print, how wide.
+ *
+ * Every machine card is rendered at build time (real picture, real numbers)
+ * and the two questions only show or hide them, so there is no client-side
+ * templating and nothing to drift from the product pages. The mapping from
+ * "what you print" to families is the trade's plain reading of each family's
+ * brochure; the width is the sheet's own print width.
+ */
+import type { Locale } from '../../config/site';
+import { path } from '../../i18n/routes';
+import { products, getFamily, type Product } from '../../lib/catalogue';
+import { machineHref } from '../../lib/product';
+import { productImage } from '../../lib/media';
+import { FAMILY_SHORT } from '../../i18n/families';
+import Picture from '../media/Picture.astro';
+
+export interface Props {
+  locale: Locale;
+  wa: string;
+}
+
+const { locale, wa } = Astro.props;
+const tr = locale === 'tr';
+
+const WHAT = [
+  { id: 'textile', fams: ['dtf', 'textile-tx'], tr: 'Tişört, kumaş, tekstil', en: 'T-shirts, fabric, textiles' },
+  { id: 'small', fams: ['uv-flatbed', 'uv-dtf'], maxW: 900, tr: 'Kupa, kalem, kılıf gibi küçük ürünler', en: 'Mugs, pens, cases and other small items' },
+  { id: 'rigid', fams: ['uv-flatbed', 'uv-hybrid'], tr: 'Cam, ahşap, pleksi, metal levha', en: 'Glass, wood, acrylic, metal sheets' },
+  { id: 'roll', fams: ['eco-solvent', 'uv-roll', 'uv-hybrid'], tr: 'Branda, folyo, vinil, duvar kağıdı', en: 'Banner, film, vinyl, wallpaper' },
+  { id: 'label', fams: ['label', 'uv-dtf'], tr: 'Etiket ve ambalaj', en: 'Labels and packaging' },
+] as const;
+
+const WIDTH = [
+  { id: 'any', min: 0, max: Infinity, tr: 'Fark etmez', en: 'Any width' },
+  { id: 's', min: 0, max: 900, tr: '90 cm’e kadar', en: 'Up to 90 cm' },
+  { id: 'm', min: 901, max: 1700, tr: '1 – 1,7 m', en: '1 – 1.7 m' },
+  { id: 'l', min: 1701, max: 2300, tr: '1,8 – 2,2 m', en: '1.8 – 2.2 m' },
+  { id: 'xl', min: 2301, max: Infinity, tr: '3 m ve üstü', en: '3 m and over' },
+] as const;
+
+const firstNum = (v: unknown): number | null => {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') { const m = v.match(/\d{3,4}/); return m ? Number(m[0]) : null; }
+  return null;
+};
+
+const width = (p: Product): number | null => {
+  const s = p.specs as Record<string, any>;
+  return firstNum(s.printWidth?.value) ?? firstNum(s.printArea?.value) ?? firstNum(s.mediaWidth?.value);
+};
+
+const cards = products
+  .map((p) => {
+    const w = width(p);
+    const cats = WHAT.filter((q) => (q.fams as readonly string[]).includes(p.family) && (!('maxW' in q) || (w !== null && w <= q.maxW))).map((q) => q.id);
+    return { p, w, cats, img: productImage(p.id) };
+  })
+  .filter((c) => c.cats.length > 0)
+  .sort((a, b) => (a.w ?? 99999) - (b.w ?? 99999));
+
+const cm = (w: number) => (w / 10).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 0 });
+---
+
+<div class="chooser" data-chooser>
+  <form class="chooser__q" data-chooser-form>
+    <fieldset>
+      <legend><span class="chooser__n mono">1</span>{tr ? 'Ne basacaksınız?' : 'What will you print?'}</legend>
+      <div class="chooser__opts">
+        {WHAT.map((q, i) => (
+          <label class="opt">
+            <input type="radio" name="what" value={q.id} checked={i === 0} />
+            <span>{q[locale]}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="chooser__n mono">2</span>{tr ? 'Baskı genişliği ne kadar olsun?' : 'How wide should it print?'}</legend>
+      <div class="chooser__opts">
+        {WIDTH.map((q, i) => (
+          <label class="opt">
+            <input type="radio" name="width" value={q.id} data-min={q.min} data-max={q.max === Infinity ? '' : q.max} checked={i === 0} />
+            <span>{q[locale]}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="chooser__out">
+    <p class="chooser__count" role="status" aria-live="polite" data-chooser-count>
+      {tr ? 'Uyan makineler' : 'Matching machines'}
+    </p>
+    <ul class="chooser__list" role="list" data-chooser-list>
+      {cards.map((c) => (
+        <li data-cats={c.cats.join(' ')} data-w={c.w ?? ''}>
+          <a href={machineHref(c.p, locale)}>
+            <span class="chooser__img">
+              {c.img && <Picture src={c.img} alt="" ratio="card" graded={false} fit="contain" sizes="(min-width: 1024px) 18vw, 44vw" />}
+            </span>
+            <span class="chooser__model code" lang="en">{c.p.model}</span>
+            <span class="chooser__meta">
+              {FAMILY_SHORT[c.p.family]?.[locale] ?? getFamily(c.p.family)?.label[locale]}
+              {c.w && <>{' · '}{cm(c.w)} cm</>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="chooser__more" hidden data-chooser-more></button>
+    <p class="chooser__empty" hidden data-chooser-empty>
+      {tr ? 'Bu ikisine uyan makine yok. Genişliği değiştirin ya da bize yazın, birlikte bakalım.' : 'No machine matches both. Change the width, or write to us and we will look together.'}
+    </p>
+    <p class="chooser__help">
+      {tr ? 'Emin değilseniz ne bastığınızı yazın, uygun makineyi birlikte seçelim.' : 'Not sure? Tell us what you print and we will pick a machine together.'}
+      {' '}<a href={wa} target="_blank" rel="noopener">{tr ? 'WhatsApp’tan yazın' : 'Message us on WhatsApp'} →</a>
+    </p>
+  </div>
+</div>
+
+<script is:inline define:vars={{ countWord: tr ? 'makine uyuyor' : 'machines match', oneWord: tr ? 'makine uyuyor' : 'machine matches', moreWord: tr ? 'Hepsini göster' : 'Show all' }}>
+  (() => {
+    const root = document.querySelector('[data-chooser]');
+    if (!root) return;
+    const form = root.querySelector('[data-chooser-form]');
+    const items = [...root.querySelectorAll('[data-chooser-list] > li')];
+    const count = root.querySelector('[data-chooser-count]');
+    const empty = root.querySelector('[data-chooser-empty]');
+    const more = root.querySelector('[data-chooser-more]');
+    const CAP = 6;
+    let expanded = false;
+    const apply = () => {
+      const what = form.what.value;
+      const wIn = form.querySelector('input[name="width"]:checked');
+      const min = Number(wIn.dataset.min || 0);
+      const max = wIn.dataset.max ? Number(wIn.dataset.max) : Infinity;
+      const any = wIn.value === 'any';
+      let n = 0;
+      for (const li of items) {
+        const w = Number(li.dataset.w || NaN);
+        const ok = li.dataset.cats.split(' ').includes(what) && (any || (w >= min && w <= max));
+        if (ok) n++;
+        li.hidden = !ok || (!expanded && n > CAP);
+      }
+      more.hidden = expanded || n <= CAP;
+      more.textContent = `${moreWord} (${n})`;
+      count.textContent = `${n} ${n === 1 ? oneWord : countWord}`;
+      empty.hidden = n > 0;
+    };
+    form.addEventListener('change', () => { expanded = false; apply(); });
+    more.addEventListener('click', () => {
+      expanded = true; apply();
+      const next = items.filter((li) => !li.hidden)[CAP];
+      next && next.querySelector('a').focus();
+    });
+    apply();
+  })();
+</script>
+
+<style>
+  .chooser {
+    display: grid;
+    gap: var(--sp-7);
+  }
+
+  @media (min-width: 1024px) {
+    .chooser { grid-template-columns: minmax(18rem, 2fr) 5fr; align-items: start; }
+    .chooser__q { position: sticky; top: calc(var(--header-h-condensed) + var(--sp-5)); }
+  }
+
+  .chooser__q { display: grid; gap: var(--sp-6); margin: 0; }
+
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+
+  legend {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-3);
+    padding: 0;
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  .chooser__n {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    font-size: var(--step--1);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .chooser__opts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+  @media (min-width: 1024px) {
+    .chooser__opts { flex-direction: column; flex-wrap: nowrap; }
+  }
+
+  .opt { position: relative; display: block; }
+
+  .opt input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .opt span {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: var(--sp-2) var(--sp-4);
+    border: var(--border) solid var(--hairline);
+    background: var(--paper);
+    font-size: var(--step-0);
+    line-height: 1.25;
+    transition: border-color var(--d-fast) var(--e-out), background var(--d-fast) var(--e-out);
+  }
+
+  .opt input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .opt input:focus-visible + span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--focus); }
+
+  @media (hover: hover) {
+    .opt input:not(:checked):hover + span { border-color: var(--ink); }
+  }
+
+  .chooser__count {
+    margin: 0 0 var(--sp-4);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  .chooser__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .chooser__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .chooser__list a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--paper);
+    border: var(--border) solid var(--hairline);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .chooser__list a:hover { border-color: var(--ink); }
+  }
+
+  .chooser__img { display: block; background: var(--paper); border-bottom: var(--border) solid var(--hairline); }
+
+  .chooser__model {
+    padding: var(--sp-3) var(--sp-4) 0;
+    font-size: var(--step-0);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .chooser__meta {
+    padding: var(--sp-1) var(--sp-4) var(--sp-4);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .chooser__more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    margin-top: var(--gutter);
+    border: var(--border) solid var(--ink);
+    background: var(--paper);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chooser__more[hidden] { display: none; }
+
+  @media (hover: hover) {
+    .chooser__more:hover { background: var(--ink); color: var(--paper); }
+  }
+
+  .chooser__empty, .chooser__help { margin: var(--sp-5) 0 0; max-width: 60ch; }
+  .chooser__help a { font-weight: 600; color: var(--ink); white-space: nowrap; }
+</style>

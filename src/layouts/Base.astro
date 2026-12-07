@@ -54,7 +54,6 @@ const organization = {
   legalName: SITE.legal.tradeName,
   url: origin,
   logo: new URL('/img/og/logo.png', origin).href,
-  foundingDate: String(SITE.brand.foundedYear),
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.contact.address.street,
@@ -137,7 +136,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...s
   <body class={bodyClass}>
     <a class="skip-link" href="#main">{t('skipToContent', locale)}</a>
     <Header locale={locale} routeKey={routeKey} routeExtra={routeExtra} />
-    <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1" data-pagefind-body>
       <slot />
     </main>
     <Footer locale={locale} />

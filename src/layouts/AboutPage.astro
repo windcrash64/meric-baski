@@ -2,26 +2,25 @@
 /**
  * Company page — /kurumsal/.
  *
- * Every Turkish B2B "kurumsal" page in this trade opens with the same sentence
- * ("sektörün lider çözüm ortağı") and closes with three stock photographs of
- * people in a meeting. Neither tells a buyer anything, and both are the tell
- * that the site was assembled from a template. So this page answers three
- * literal questions instead: what do you import, what do you actually hold in
- * stock, and who fixes it when it breaks.
+ * Short on purpose. It says what Maven sells and what it does after the sale,
+ * and nothing it cannot back: no founding year, install counts, city counts,
+ * warranty months or stock claims until the owner confirms them. The only
+ * number on the page is the model count, and that is read from the catalogue
+ * the site is built from, so it cannot drift.
  *
- * The numbers band is the only place the page raises its voice, and the brands
- * section is deliberately worded down: we never write "yetkili distribütör"
- * without a signed agreement behind it, because that single phrase is the most
- * common lie in this market and the easiest one for a buyer to check.
+ * The brands paragraph stays worded down: we never write "yetkili distribütör"
+ * without a signed agreement behind it.
  *
- * No team section: there is no real photography, and stock people captioned as
- * staff is worse than no section at all.
+ * Shapes, top to bottom: a plain head; the machine families as a ruled link
+ * list with model counts; a dark band of four short after-sale lines; the
+ * brands note; a closing action band that runs into the footer.
  */
 import { families, products } from '../lib/catalogue';
 
 import { SITE, type Locale } from '../config/site';
-import { path } from '../i18n/routes';
+import { FAMILY_ROUTE, path } from '../i18n/routes';
 import { num, t } from '../i18n/ui';
+import { machineFamilyName } from '../lib/product';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 
@@ -32,154 +31,40 @@ export interface Props {
 const { locale } = Astro.props;
 const tr = locale === 'tr';
 
-const C = SITE.commitments;
-
-const machines = products;
-const machineFamilies = families.length;
-
 const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
   encodeURIComponent(SITE.contact.whatsapp.prefill[locale])
 }`;
 
-/* --- 2. what we actually do --------------------------------------------- */
-const WHAT_WE_DO: string[] = tr
+/* --- the machine families, straight from the catalogue ------------------- */
+const FAMILIES = families
+  .filter((f) => f.id in FAMILY_ROUTE && f.products.length > 0)
+  .map((f) => ({
+    name: machineFamilyName(f.id, locale),
+    count: f.products.length,
+    href: path(FAMILY_ROUTE[f.id as keyof typeof FAMILY_ROUTE], locale),
+  }));
+
+/* --- after the sale: one or two sentences each ----------------------------- */
+const AFTER = tr
   ? [
-      `İthal ettiğimiz makineleri kendimiz seçiyoruz; baskı kafasının tedarik geçmişine ve yedek parça sürelerine bakıyoruz. Sitede şu an ${machineFamilies} makine ailesinde ${num(machines.length, locale)} model var: UV düz tabla, hibrit ve rulo, UV DTF, DTF, süblimasyon, eko solvent, etiket, özel baskı ve kesim.`,
-      `Mürekkebi ve sarfı stokluyoruz, çünkü makine bir kez, mürekkep her ay satılır. Hangi mürekkebin hangi makineye uyduğunu makinenin föyündeki mürekkep türüne bakarak birlikte netleştiriyoruz; mürekkep sayfasında her makinenin türü ve renk kanalları yazıyor. Bir kimyasal ürünün Türkçe Güvenlik Bilgi Formu’nu ve üreticinin teknik veri sayfasını talep edebilirsiniz.`,
-      `Servisi taşerona vermiyoruz. Makineyi kuran teknisyen, iki yıl sonra arızasına da bakan teknisyendir. ${num(C.installationsCount, locale)}’den fazla kurulumun seri numarası, kurulum tarihi, değişen parçaları ve son bakım tarihi kayıtlı; ${C.onSiteCities.length} şehirde kendi ekibimizle sahaya çıkıyoruz. Bir arıza kaydı açıldığında sayaç başlar ve ${C.responseHours} saat içinde uzaktan bağlanırız.`,
+      { h: 'Kurulum ve eğitim', b: 'Kurulumu ve ilk eğitimi biz yapıyoruz.' },
+      { h: 'Arıza', b: 'Önce telefonla ve uzaktan bakıyoruz; gerekirse yerine geliyoruz.' },
+      { h: 'Yedek parça', b: 'Sık değişen parçaları elde tutmaya çalışıyoruz; olmayanın ne zaman geleceğini önceden söylüyoruz.' },
+      { h: 'Garanti', b: 'Koşullar makineye ve markaya göre değişir; teklifte yazılı olarak verilir.' },
     ]
   : [
-      `We choose the machines we import ourselves; we look at the printhead's supply history and at spare-part lead times. The site lists ${num(machines.length, locale)} models across ${machineFamilies} families: UV flatbed, hybrid and roll, UV DTF, DTF, sublimation, eco-solvent, label, specialty and cutting.`,
-      `We hold ink and consumables in stock, because a machine sells once and its ink sells every month. Which ink fits which machine we settle together from the ink type on the machine's sheet; the ink page gives every machine's type and colour channels. You can ask for the Turkish safety data sheet and the manufacturer's technical data sheet of any chemical product.`,
-      `We do not subcontract service. The engineer who installs the machine is the engineer who returns to it two years later. Serial number, installation date, replaced parts and last service visit are on file for more than ${num(C.installationsCount, locale)} installations, and our own team travels to ${C.onSiteCities.length} cities. When a fault is logged the clock starts, and we connect remotely within ${C.responseHours} hours.`,
-    ];
-
-/* --- 3. the numbers band ------------------------------------------------- */
-const FIGURES = [
-  {
-    value: C.yearsInBusiness,
-    suffix: '',
-    label: tr ? 'Sektörde yıl' : 'Years in the trade',
-  },
-  {
-    value: C.installationsCount,
-    suffix: '+',
-    label: tr ? 'Tamamlanan kurulum' : 'Installations completed',
-  },
-  {
-    value: machines.length,
-    suffix: '',
-    label: tr ? 'Sitedeki model' : 'Models on the site',
-  },
-  {
-    value: C.onSiteCities.length,
-    suffix: '',
-    label: tr ? 'Yerinde servis şehri' : 'Cities with on-site service',
-  },
-];
-
-/* --- 4. commitments ------------------------------------------------------ */
-const COMMITMENTS = tr
-  ? [
-      {
-        h: 'Stok',
-        b: `Mürekkep, sarf malzemesi ve üretimi durduran yedek parçalar İstanbul deposunda tutulur. Stoktaki kalem aynı iş günü kargoya verilir; stokta olmayanın tedarik tarihi tahmin olarak değil, tarih olarak yazılır.`,
-      },
-      {
-        h: 'Servis',
-        b: `Arıza kaydı açıldıktan sonra ${C.responseHours} saat içinde uzaktan bağlanırız. Garanti ikiye ayrılır: elektronik ${C.warrantyElectronicMonths} ay, mekanik ${C.warrantyMechanicalMonths} ay. Baskı kafasının sarf malzemesi olduğunu teklifin içinde yazarız.`,
-      },
-      {
-        h: 'Güvenlik Bilgi Formu',
-        b: 'Bir kimyasal ürünün Türkçe GBF’sini ve üreticinin teknik veri sayfasını talep edebilirsiniz; sürüm numarası ve tarihi belgenin üzerinde yazar.',
-      },
-      {
-        h: 'Eğitim',
-        b: 'Operatör eğitimi ekibiniz makineyi tek başına çalıştırana kadar sürer, saatle sınırlı değildir. Personel değiştiğinde eğitimin tekrarı ücretsizdir.',
-      },
-    ]
-  : [
-      {
-        h: 'Stock',
-        b: `Ink, consumables and the spare parts that stop production are held in Istanbul. Stocked items ship the same working day; for anything not in stock you get a date, not an estimate.`,
-      },
-      {
-        h: 'Service',
-        b: `We connect remotely within ${C.responseHours} hours of a fault being logged. The warranty is split: electronics ${C.warrantyElectronicMonths} months, mechanical ${C.warrantyMechanicalMonths} months. That a printhead is a consumable is written into the quote.`,
-      },
-      {
-        h: 'Safety data sheets',
-        b: 'You can ask for the Turkish SDS and the manufacturer technical data sheet of any chemical product; version number and date are printed on the document.',
-      },
-      {
-        h: 'Training',
-        b: 'Operator training runs until your team can work the machine unaided; it is not capped in hours. When staff change, the repeat is free.',
-      },
-    ];
-
-/* --- 5. brands and supply ------------------------------------------------ */
-const SUPPLY = tr
-  ? [
-      {
-        k: 'Makineler',
-        v: 'Üretici fabrikalardan doğrudan ithal ediyoruz; ara ithalatçı yok.',
-        s: 'İthal ediyoruz',
-      },
-      {
-        k: 'Baskı kafaları',
-        v: 'Ricoh, Konica Minolta, Epson ve Kyocera endüstriyel serileri, orijinal ambalajında.',
-        s: 'Stoklarımızda bulunur',
-      },
-      {
-        k: 'Maven MI serisi mürekkepler',
-        v: 'Kendi markamız, sözleşmeli üretim. Her parti için viskozite, yüzey gerilimi ve renk raporu tutulur.',
-        s: 'Kendi markamız',
-      },
-      {
-        k: 'DTF filmi, toz, süblimasyon kağıdı',
-        v: 'Üretici seçimini kendi test baskılarımıza göre yapıyoruz; marka değişirse önceden haber veriyoruz.',
-        s: 'Tedarik ediyoruz',
-      },
-      {
-        k: 'Yedek parça ve sarf',
-        v: 'Damper, mürekkep pompası, encoder şerit, kayış, filtre seti, UV LED modülü ve sürücü kartı.',
-        s: 'Stoklarımızda bulunur',
-      },
-    ]
-  : [
-      {
-        k: 'Machines',
-        v: 'Imported directly from the manufacturing plants — no intermediate importer.',
-        s: 'We import',
-      },
-      {
-        k: 'Printheads',
-        v: 'Ricoh, Konica Minolta, Epson and Kyocera industrial series, in original packaging.',
-        s: 'Held in stock',
-      },
-      {
-        k: 'Maven MI series inks',
-        v: 'Our own brand, produced under contract. Viscosity, surface tension and colour are recorded per batch.',
-        s: 'Our own brand',
-      },
-      {
-        k: 'DTF film, powder, sublimation paper',
-        v: 'We pick the producer from our own test prints, and tell you in advance if the brand changes.',
-        s: 'We supply',
-      },
-      {
-        k: 'Spare parts and consumables',
-        v: 'Dampers, ink pumps, encoder strips, belts, filter sets, UV LED modules and driver boards.',
-        s: 'Held in stock',
-      },
+      { h: 'Installation and training', b: 'We install the machine and give the first training ourselves.' },
+      { h: 'Faults', b: 'We look first by phone and remotely, and come out if we need to.' },
+      { h: 'Spare parts', b: 'We try to keep the parts that wear often on hand, and tell you up front when anything else will arrive.' },
+      { h: 'Warranty', b: 'Terms depend on the machine and the maker; they are set out in writing in the quote.' },
     ];
 
 const title = tr
-  ? 'Kurumsal — Ne İthal Ediyor, Ne Stokluyor, Neyi Servis Ediyoruz | Maven'
-  : 'Company — What We Import, Stock and Service | Maven';
+  ? 'Kurumsal — Makine, Mürekkep ve Servis | Maven'
+  : 'Company — Machines, Ink and Service | Maven';
 const description = tr
-  ? `${SITE.brand.foundedYear}’ten beri dijital baskı makinesi ithal ediyor, mürekkebini stokluyor ve servisini kendi ekibimizle veriyoruz. ${num(C.installationsCount, locale)}+ kurulum, ${C.onSiteCities.length} şehirde yerinde servis.`
-  : `Since ${SITE.brand.foundedYear} we have imported digital printing machines, stocked their inks and serviced them with our own engineers. ${num(C.installationsCount, locale)}+ installations, on-site service in ${C.onSiteCities.length} cities.`;
+  ? 'Maven dijital baskı makinesi, mürekkep ve sarf malzemesi satıyor; sattığı makinenin kurulumunu, ilk eğitimini ve servisini yapıyor.'
+  : 'Maven sells digital printing machines, inks and consumables, and installs, trains on and services the machines it sells.';
 ---
 
 <Base
@@ -195,358 +80,279 @@ const description = tr
     mainEntity: { '@id': `${SITE.url}/#organization` },
   }]}
 >
-  <!-- 1 — HEADER ------------------------------------------------------------ -->
-  <div data-ground="paper" data-accent="cyan">
-    <div class="shell abt__crumbs">
-      <Breadcrumb locale={locale} crumbs={[{ label: t('navAbout', locale) }]} />
-    </div>
-
+  <!-- 1 — HEAD --------------------------------------------------------------- -->
+  <div class="abt-head" data-ground="paper" data-accent="cyan">
     <div class="shell">
-      <header class="abt__head">
-      <h1>{tr ? 'Kurumsal' : 'Company'}</h1>
-      <p class="lead">
-        {tr
-          ? `${SITE.brand.foundedYear}’ten beri dijital baskı makinesi ithal ediyor, mürekkebini stokluyor ve servisini kendi ekibimizle veriyoruz. Üçünü birden yapan firma sayısı, bu piyasada sandığınızdan az.`
-          : `Since ${SITE.brand.foundedYear} we have imported digital printing machines, stocked their inks and serviced them with our own engineers. Fewer companies in this market do all three than you would expect.`}
-      </p>
-    </header>
+      <Breadcrumb locale={locale} crumbs={[{ label: t('navAbout', locale) }]} />
+      <header class="abt-head__inner">
+        <h1>{tr ? 'Kurumsal' : 'Company'}</h1>
+        <p class="lead">
+          {tr
+            ? 'Maven dijital baskı makinesi, mürekkep ve sarf malzemesi satıyor. Sattığı makinenin kurulumunu, ilk eğitimini ve servisini de kendisi yapıyor.'
+            : 'Maven sells digital printing machines, inks and consumables. We also install, train on and service the machines we sell.'}
+        </p>
+      </header>
     </div>
   </div>
 
-  <!-- 2 — WHAT WE DO --------------------------------------------------------- -->
-  <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label">
-        <p class="eyebrow">01 — {tr ? 'NE YAPIYORUZ' : 'WHAT WE DO'}</p>
-      </div>
-      <div class="section__body">
-        <h2 class="reveal">
-          {tr
-            ? 'Ne Yapıyoruz'
-            : 'We bring in the machine, we stock its ink, and we fix it ourselves.'}
-        </h2>
-        <div class="abt__prose" data-stagger>
-          {WHAT_WE_DO.map((p) => <p class="reveal">{p}</p>)}
-        </div>
-
-        <div class="cluster abt__links">
-          <a class="link link--accent" href={path('machines', locale)}>
-            {t('navMachines', locale)} <span class="arrow" aria-hidden="true">›</span>
-          </a>
-          <a class="link link--accent" href={path('inks', locale)}>
-            {t('navInks', locale)} <span class="arrow" aria-hidden="true">›</span>
-          </a>
-          <a class="link link--accent" href={path('service', locale)}>
-            {t('navService', locale)} <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 — MAVEN IN NUMBERS ---------------------------------------------------- -->
-  <section class="section" data-ground="ink" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label">
-        <p class="eyebrow">02 — {tr ? 'SAYILARLA' : 'IN NUMBERS'}</p>
-      </div>
-      <div class="section__body section__body--wide">
-        <h2 class="reveal">{tr ? 'Sayılarla Maven' : 'Maven in numbers'}</h2>
-        <p class="lead muted reveal">
-          {tr
-            ? 'Dördü de doğrulanabilir. Kurulum listesini, stok kalemlerini ve servis kayıtlarını isteyen bir müşteriye gösteriyoruz.'
-            : 'All four are checkable. We show the installation list, the stock items and the service records to any customer who asks.'}
-        </p>
-
-        <dl class="figures reveal" data-stagger>
-          {FIGURES.map((f) => (
-            <div class="figure reveal">
-              <dt class="eyebrow">{f.label}</dt>
-              <dd class="figure__v">
-                <span class="counter" data-count-to={f.value}>0</span>
-                {f.suffix && <span class="figure__suffix">{f.suffix}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 — COMMITMENTS ---------------------------------------------------------- -->
-  <section class="section" data-ground="bone" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label">
-        <p class="eyebrow">03 — {tr ? 'TAAHHÜT' : 'COMMITMENTS'}</p>
-      </div>
-      <div class="section__body">
-        <h2 class="reveal">
-          {tr ? 'Neyi taahhüt ediyoruz' : 'What we commit to'}
-        </h2>
-
-        <ul class="pledges reveal" role="list" data-stagger>
-          {COMMITMENTS.map((c) => (
-            <li class="pledge reveal">
-              <h3 class="pledge__h">{c.h}</h3>
-              <p class="muted">{c.b}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 — BRANDS AND SUPPLY ------------------------------------------------------ -->
-  <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label">
-        <p class="eyebrow">04 — {tr ? 'TEDARİK' : 'SUPPLY'}</p>
-      </div>
-      <div class="section__body">
-        <h2 class="reveal">{t('brandsSupply', locale)}</h2>
-        <p class="lead reveal">
-          {tr
-            ? 'Bu sayfada hiçbir marka için “yetkili distribütör” yazmıyoruz. Yazılı bir distribütörlük sözleşmemiz olduğunda markanın adını ve sözleşme tarihini buraya ekleriz; o zamana kadar “tedarik ediyoruz” veya “stoklarımızda bulunur” diyoruz.'
-            : 'We do not write "authorised distributor" for any brand on this page. When we hold a written distribution agreement we will name the brand and the date here; until then we say "we supply" or "held in stock".'}
-        </p>
-        <p class="muted reveal">
-          {tr
-            ? 'Aradaki fark, garantinin kimin üzerinde olduğunu sorduğunuzda ortaya çıkar — ve bunu satın almadan önce bilmek sizin hakkınız.'
-            : 'The difference shows up the moment you ask whose warranty it is — and you are entitled to know that before you buy, not after.'}
-        </p>
-
-        <dl class="supply reveal" data-stagger>
-          {SUPPLY.map((row) => (
-            <div class="supply__row reveal">
-              <dt class="supply__k">{row.k}</dt>
-              <dd class="supply__v">
-                <span class="supply__note muted">{row.v}</span>
-                <span class="supply__status mono">{row.s}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 — CTA ---------------------------------------------------------------------- -->
-  <section class="abt__cta" data-ground="ink" data-accent="cyan">
+  <!-- 2 — WHAT WE SELL: families as a ruled link list ----------------------- -->
+  <section class="section section--ruled" data-ground="bone" data-accent="cyan">
     <div class="shell">
-      <h2 class="abt__cta-h">
-        {tr ? 'Teklif ve Bilgi' : 'Quotes and Information'}
-      </h2>
-      <p class="lead muted">
-        {tr
-          ? 'Günlük hacminizi ve malzemenizi söyleyin; hangi makinenin gerçekten gerektiğini — ve hangisinin gereksiz olduğunu — kalem kalem yazalım.'
-          : 'Tell us your daily volume and your material, and we will set out, item by item, which machine you actually need and which you do not.'}
+      <header class="sh reveal">
+        <h2 class="sh__title">{tr ? 'Ne satıyoruz' : 'What we sell'}</h2>
+        <a class="sh__more" href={path('machines', locale)}>
+          {tr ? 'Tüm makineler' : 'All machines'} <span aria-hidden="true">→</span>
+        </a>
+        <p class="sh__lead">
+          {tr
+            ? `Sitede şu an ${FAMILIES.length} makine ailesinde ${num(products.length, locale)} model var. Mürekkebini ve sarfını da biz veriyoruz.`
+            : `The site lists ${num(products.length, locale)} models in ${FAMILIES.length} families. We supply their inks and consumables too.`}
+        </p>
+      </header>
+
+      <ul class="fams reveal" role="list">
+        {FAMILIES.map((f) => (
+          <li>
+            <a class="fams__row" href={f.href}>
+              <span class="fams__name">{f.name}</span>
+              <span class="fams__count mono">{f.count} {tr || f.count !== 1 ? t('models', locale) : 'model'}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="abt-inks reveal">
+        <a class="link link--accent" href={path('inks', locale)}>
+          {t('navInks', locale)} <span class="arrow" aria-hidden="true">›</span>
+        </a>
       </p>
-      <div class="cluster">
-        <a class="btn btn--outline" href={path('quote', locale)}>
+    </div>
+  </section>
+
+  <!-- 3 — AFTER THE SALE: dark band of four short lines ---------------------- -->
+  <section class="section" data-ground="ink" data-accent="cyan">
+    <div class="shell">
+      <header class="sh reveal">
+        <h2 class="sh__title">{tr ? 'Satıştan sonra' : 'After the sale'}</h2>
+        <a class="sh__more" href={path('service', locale)}>
+          {t('navService', locale)} <span aria-hidden="true">→</span>
+        </a>
+      </header>
+
+      <dl class="after reveal" data-stagger>
+        {AFTER.map((a) => (
+          <div class="after__row">
+            <dt class="after__h">{a.h}</dt>
+            <dd class="after__b">{a.b}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 4 — BRANDS, WORDED DOWN ------------------------------------------------ -->
+  <section class="section" data-ground="paper" data-accent="cyan">
+    <div class="shell">
+      <header class="sh reveal">
+        <h2 class="sh__title">{t('brandsSupply', locale)}</h2>
+        <p class="sh__lead">
+          {tr
+            ? 'Hiçbir marka için “yetkili distribütör” yazmıyoruz. Yazılı bir sözleşme olduğunda markanın adını buraya ekleriz; o zamana kadar “tedarik ediyoruz” diyoruz. Bir makinenin garantisinin kimin üzerinde olduğunu teklif aşamasında sorabilirsiniz.'
+            : 'We do not write “authorised distributor” for any brand. When there is a written agreement we will name the brand here; until then we say “we supply”. You can ask whose warranty a machine carries at the quote stage.'}
+        </p>
+      </header>
+    </div>
+  </section>
+
+  <!-- 5 — CLOSING ACTION BAND ------------------------------------------------ -->
+  <section class="abt-close" data-ground="ink" data-accent="cyan">
+    <div class="shell">
+      <h2 class="abt-close__h">
+        {tr ? 'Ne bastığınızı söyleyin' : 'Tell us what you print'}
+      </h2>
+      <p class="lead abt-close__lead">
+        {tr
+          ? 'Malzemenizi ve günlük işinizi anlatın; uygun makineyi birlikte seçelim.'
+          : 'Tell us your material and your daily work, and we will pick the right machine together.'}
+      </p>
+      <div class="abt-actions">
+        <a class="btn btn--light" href={path('quote', locale)}>
           {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
-        <a class="link link--accent" href={path('contact', locale)}>
-          {t('navContact', locale)} <span class="arrow" aria-hidden="true">›</span>
+        <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">
+          WhatsApp<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
-        <a class="link link--accent" href={wa} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="abt-link" href={path('contact', locale)}>{t('navContact', locale)}</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  /* --- 1. header --- */
-  .abt__crumbs {
-    padding-block: var(--sp-5) var(--sp-7);
+  /* --- 1. head --- */
+  .abt-head .shell {
+    padding-block: var(--sp-5) var(--sp-9);
   }
 
-  /* `max-width` must NOT sit on the same element as `.shell`. The shell centres
-     itself with `margin-inline: auto`, so a narrower max-width on it centres the
-     measure instead of the page: the h1 drifted right as the viewport grew
-     (105px at 1024, 295px at 1440) while every h2 below stayed on the grid.
-     The shell is now the outer box and the measure an inner one. Subtracting the
-     page margin keeps the rendered line length identical — the old value sat on
-     a padded border-box, this one on content. */
-  .abt__head {
+  /* max-width on an inner box, never on .shell (it would centre the measure). */
+  .abt-head__inner {
     display: grid;
     gap: var(--sp-5);
-    padding-block-end: var(--section-pad);
-    max-width: calc(74ch - var(--page-margin) * 2);
+    max-width: 52ch;
+    padding-block-start: var(--sp-8);
   }
 
-  .abt__head .lead {
+  .abt-head__inner .lead {
     color: var(--muted);
+    text-wrap: pretty;
   }
 
-  /* --- 2. prose --- */
-  .abt__prose {
+  /* --- 2. families --- */
+  .fams {
     display: grid;
-    gap: var(--sp-6);
-    margin-block-start: var(--sp-7);
-  }
-
-  .abt__prose p {
-    max-width: 68ch;
-    color: var(--on-ground-muted);
-  }
-
-  .abt__links {
-    margin-block-start: var(--sp-8);
-    --cluster-gap: var(--sp-6);
-    font-size: var(--step--1);
-    font-weight: 500;
-  }
-
-  /* --- 3. numbers --- */
-  .figures {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-8) var(--gutter);
-    margin: var(--sp-9) 0 0;
-    padding-block-start: var(--sp-7);
+    gap: 0 var(--sp-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
     border-top: var(--border) solid var(--hairline);
   }
 
   @media (min-width: 900px) {
-    .figures {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .fams {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .figure dt {
-    margin-block-end: var(--sp-3);
+  .fams__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: var(--sp-4);
+    min-height: 44px;
+    padding-block: var(--sp-4);
+    border-bottom: var(--border) solid var(--hairline);
+    color: inherit;
+    text-decoration: none;
   }
 
-  .figure__v {
-    display: flex;
-    align-items: baseline;
-    gap: 0.06em;
-    margin: 0;
-    /* The counter renders in mono (base.css), so it is tracked, not condensed —
-       a width axis here would do nothing and a tight letter-spacing would
-       break the tabular alignment the count-up depends on. */
-    font-size: var(--step-4);
+  .fams__name {
+    font-size: var(--step-1);
     font-weight: 500;
-    line-height: 1;
     letter-spacing: -0.01em;
   }
 
-  /* On ink the accent is allowed to be a word — the suffix is the only one. */
-  .figure__suffix {
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    font-size: 0.5em;
+  .fams__count {
+    font-size: var(--step--2);
+    letter-spacing: 0.04em;
+    color: var(--on-ground-muted);
   }
 
-  /* --- 4. pledges --- */
-  .pledges {
+  @media (hover: hover) {
+    .fams__row:hover .fams__name {
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  .abt-inks {
+    margin-block-start: var(--sp-6);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .abt-inks a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+  }
+
+  /* --- 3. after the sale --- */
+  .after {
     display: grid;
-    gap: 0;
-    margin-block-start: var(--sp-8);
-    padding: 0;
+    gap: 0 var(--sp-8);
+    margin: 0;
     border-top: var(--border) solid var(--hairline);
   }
 
   @media (min-width: 900px) {
-    .pledges {
+    .after {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--sp-8);
     }
   }
 
-  .pledge {
-    position: relative;
-    padding-block: var(--sp-6);
-    border-bottom: var(--border) solid var(--hairline);
-  }
-
-  /* Accent as a rule, never as text: a 28 px cyan segment on the hairline. */
-  .pledge::before {
-    content: '';
-    position: absolute;
-    bottom: calc(var(--border) * -1);
-    left: 0;
-    width: 28px;
-    height: 2px;
-    background: var(--accent);
-  }
-
-  .pledge__h {
-    font-size: var(--step-1);
-    font-weight: 500;
-    margin-block-end: var(--sp-3);
-  }
-
-  .pledge p {
-    font-size: var(--step--1);
-    max-width: 58ch;
-  }
-
-  /* --- 5. supply --- */
-  .supply {
-    margin: var(--sp-8) 0 0;
-    border-top: var(--border) solid var(--hairline);
-  }
-
-  .supply__row {
+  .after__row {
     display: grid;
-    gap: var(--sp-2) var(--sp-6);
+    gap: var(--sp-2);
     padding-block: var(--sp-5);
     border-bottom: var(--border) solid var(--hairline);
   }
 
-  @media (min-width: 900px) {
-    .supply__row {
-      grid-template-columns: minmax(0, 26ch) minmax(0, 1fr);
-      align-items: baseline;
-    }
-  }
-
-  .supply__k {
-    font-size: var(--step-0);
+  .after__h {
+    font-size: var(--step-1);
     font-weight: 500;
+    color: var(--accent-text);
   }
 
-  .supply__v {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--sp-3) var(--sp-6);
+  .after__b {
     margin: 0;
+    max-width: 46ch;
+    color: var(--on-ground-muted);
+    text-wrap: pretty;
   }
 
-  .supply__note {
-    font-size: var(--step--1);
-    max-width: 58ch;
+  /* --- 4. brands: the head is the whole section --- */
+  [data-ground='paper'] .sh:only-child {
+    margin-block-end: 0;
   }
 
-  /* Deliberately reads as a status field, not a badge: no pill, no colour,
-     because the wording is the honesty and a coloured chip would oversell it. */
-  .supply__status {
-    flex: none;
-    font-size: var(--step--2);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--on-ground);
-    border-bottom: 2px solid var(--accent);
-    padding-block-end: 2px;
+  /* --- 5. closing band --- */
+  .abt-close {
+    padding-block: var(--section-pad) var(--sp-8);
   }
 
-  /* --- 6. cta --- */
-  .abt__cta {
-    padding-block: var(--section-pad) var(--sp-9);
-  }
-
-  .abt__cta-h {
-    font-size: var(--step-4);
-    font-variation-settings: 'wdth' 84;
+  .abt-close__h {
     max-width: 18ch;
     margin-block-end: var(--sp-5);
+    font-size: var(--step-4);
+    text-wrap: balance;
   }
 
-  .abt__cta .lead {
-    margin-block-end: var(--sp-7);
-    max-width: 56ch;
+  .abt-close__lead {
+    max-width: 52ch;
+    color: var(--on-ground-muted);
+  }
+
+  .abt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-5);
+    margin-block-start: var(--sp-7);
+  }
+
+  .btn--light {
+    --btn-bg: var(--paper);
+    --btn-fg: var(--ink);
+  }
+
+  .abt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--sp-2);
+    color: var(--on-ground);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (hover: hover) {
+    .abt-link:hover { text-decoration-color: var(--accent); }
   }
 </style>

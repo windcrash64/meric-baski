@@ -1,0 +1,195 @@
+---
+/**
+ * "Will it fit?" — the machine's outer size drawn to scale, the way an
+ * architect draws a plan, next to a 1.75 m person and a 90 × 210 cm door.
+ *
+ * Every line comes from the brochure's dimensions line (see lib/dimensions).
+ * The machine is drawn as its outer box on purpose: we know its size, not its
+ * profile, and a box that claims no more than the sheet says is the honest
+ * picture. The SVG works in millimetres, so the scale is literally 1 unit = 1 mm.
+ */
+import type { Locale } from '../../config/site';
+import { mm, m1, type Size } from '../../lib/dimensions';
+
+export interface Props {
+  size: Size;
+  locale: Locale;
+  model: string;
+}
+
+const { size, locale, model } = Astro.props;
+const tr = locale === 'tr';
+const { w, d, h } = size;
+
+/* ---- Front view: door · person · machine, on one floor line ---------------- */
+const DOOR_W = 900, DOOR_H = 2100, PERSON_H = 1750;
+const gap = Math.max(500, w * 0.08);
+const doorX = 0;
+const personX = DOOR_W + gap + 260;          // centre of the figure
+const machX = personX + 260 + gap;
+const frontW = machX + w;
+const frontH = Math.max(DOOR_H, h);
+const pad = Math.max(frontW, 3500) * 0.06;
+const fs = Math.max(frontW, 3500) / 30;      // label size, ~constant on screen
+const dimOff = fs * 1.6;
+
+const vbFront = `${-pad} ${-frontH - pad} ${frontW + pad * 2} ${frontH + pad * 2 + dimOff + fs * 1.4}`;
+
+/* ---- Top view: footprint on a 1 m floor grid -------------------------------- */
+const gridW = Math.ceil((w + 1000) / 1000) * 1000;
+const gridD = Math.ceil((d + 1000) / 1000) * 1000;
+const offX = (gridW - w) / 2, offY = (gridD - d) / 2;
+const fsTop = Math.max(gridW, 3000) / 22;
+const padTop = fsTop * 1.5;
+const vbTop = `${-padTop} ${-padTop} ${gridW + padTop * 2} ${gridD + padTop * 2.4}`;
+const area = ((w / 1000) * (d / 1000)).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 1 });
+
+/* A standing figure, feet at (0,0), 1750 mm tall. Drawn once, placed with a transform. */
+const PERSON = 'M-95,-1500 h190 l70,40 l40,560 l-60,10 l-40,-470 l-15,470 l-10,890 h-95 l-10,-800 h-10 l-10,800 h-95 l-10,-890 l-15,-470 l-40,470 l-60,-10 l40,-560 z';
+
+const L = {
+  front: tr ? 'Önden görünüş' : 'Front view',
+  top: tr ? 'Üstten görünüş, 1 m kareler' : 'Plan view, 1 m squares',
+  door: tr ? 'Kapı 90 × 210 cm' : 'Door 90 × 210 cm',
+  person: '1,75 m',
+  footprint: tr ? `Kapladığı alan ${m1(w, locale)} × ${m1(d, locale)} m, yaklaşık ${area} m²` : `Footprint ${m1(w, locale)} × ${m1(d, locale)} m, about ${area} m²`,
+  title: tr ? `${model}: ölçekli boyut çizimi` : `${model}: scale size drawing`,
+  desc: tr
+    ? `Makinenin dış ölçüsü ${mm(w, locale)} mm genişlik, ${mm(d, locale)} mm derinlik, ${mm(h, locale)} mm yükseklik. Çizimde 1,75 m boyunda bir kişi ve 90 × 210 cm bir kapıyla yan yana gösteriliyor.`
+    : `The machine's outer size is ${mm(w, locale)} mm wide, ${mm(d, locale)} mm deep and ${mm(h, locale)} mm high, drawn next to a 1.75 m person and a 90 × 210 cm door.`,
+};
+const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
+---
+
+<figure class="sd">
+  <div class="sd__views">
+    <div class="sd__view sd__view--front">
+      <svg viewBox={vbFront} role="img" aria-labelledby={`${uid}-t ${uid}-d`} preserveAspectRatio="xMidYMax meet">
+        <title id={`${uid}-t`}>{L.title}</title>
+        <desc id={`${uid}-d`}>{L.desc}</desc>
+        <defs>
+          <pattern id={`${uid}-hatch`} width={fs * 0.9} height={fs * 0.9} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2={fs * 0.9} class="sd__hatch" />
+          </pattern>
+        </defs>
+
+        <!-- floor -->
+        <line x1={-pad} y1="0" x2={frontW + pad} y2="0" class="sd__floor" />
+
+        <!-- door: frame, leaf, swing -->
+        <g class="sd__ref">
+          <rect x={doorX} y={-DOOR_H} width={DOOR_W} height={DOOR_H} />
+          <line x1={doorX + DOOR_W - 120} y1={-1000} x2={doorX + DOOR_W - 60} y2={-1000} />
+          <text x={doorX + DOOR_W / 2} y={-DOOR_H - fs * 0.6} font-size={fs * 0.8} text-anchor="middle">{L.door}</text>
+        </g>
+
+        <!-- person -->
+        <g class="sd__ref" transform={`translate(${personX} 0)`}>
+          <circle cx="0" cy="-1640" r="105" />
+          <path d={PERSON} />
+          <text x="0" y={-PERSON_H - fs * 0.6} font-size={fs * 0.8} text-anchor="middle">{L.person}</text>
+        </g>
+
+        <!-- machine envelope -->
+        <rect x={machX} y={-h} width={w} height={h} class="sd__mach" fill={`url(#${uid}-hatch)`} />
+        <text x={machX + w / 2} y={-h / 2} font-size={fs * 1.05} text-anchor="middle" dominant-baseline="middle" class="sd__name">{model}</text>
+
+        <!-- width dimension -->
+        <g class="sd__dim">
+          <line x1={machX} y1={dimOff} x2={machX + w} y2={dimOff} />
+          <line x1={machX} y1={dimOff - fs * 0.4} x2={machX} y2={dimOff + fs * 0.4} />
+          <line x1={machX + w} y1={dimOff - fs * 0.4} x2={machX + w} y2={dimOff + fs * 0.4} />
+          <text x={machX + w / 2} y={dimOff + fs * 1.25} font-size={fs} text-anchor="middle">{mm(w, locale)} mm</text>
+        </g>
+        <!-- height dimension -->
+        <g class="sd__dim">
+          <line x1={machX + w + dimOff * 0.7} y1={0} x2={machX + w + dimOff * 0.7} y2={-h} />
+          <line x1={machX + w + dimOff * 0.7 - fs * 0.4} y1={-h} x2={machX + w + dimOff * 0.7 + fs * 0.4} y2={-h} />
+          <line x1={machX + w + dimOff * 0.7 - fs * 0.4} y1={0} x2={machX + w + dimOff * 0.7 + fs * 0.4} y2={0} />
+          <text x={machX + w + dimOff * 0.7} y={-h - fs * 0.6} font-size={fs} text-anchor="middle">{mm(h, locale)}</text>
+        </g>
+      </svg>
+      <p class="sd__cap mono">{L.front}</p>
+    </div>
+
+    <div class="sd__view sd__view--top">
+      <svg viewBox={vbTop} role="img" aria-label={L.footprint} preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <pattern id={`${uid}-hatch2`} width={fsTop * 0.7} height={fsTop * 0.7} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2={fsTop * 0.7} class="sd__hatch" />
+          </pattern>
+        </defs>
+        <g class="sd__grid">
+          {Array.from({ length: gridW / 1000 + 1 }, (_, i) => <line x1={i * 1000} y1="0" x2={i * 1000} y2={gridD} />)}
+          {Array.from({ length: gridD / 1000 + 1 }, (_, i) => <line x1="0" y1={i * 1000} x2={gridW} y2={i * 1000} />)}
+        </g>
+        <rect x={offX} y={offY} width={w} height={d} class="sd__mach" fill={`url(#${uid}-hatch2)`} />
+        <text x={offX + w / 2} y={offY + d / 2} font-size={fsTop} text-anchor="middle" dominant-baseline="middle" class="sd__name sd__name--plate">{mm(w, locale)} × {mm(d, locale)}</text>
+        <text x={gridW / 2} y={gridD + fsTop * 1.6} font-size={fsTop * 0.9} text-anchor="middle" class="sd__label">{L.footprint}</text>
+      </svg>
+      <p class="sd__cap mono">{L.top}</p>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .sd { margin: 0; }
+
+  .sd__views {
+    display: grid;
+    gap: var(--sp-6);
+  }
+
+  @media (min-width: 1024px) {
+    .sd__views { grid-template-columns: 7fr 4fr; align-items: stretch; }
+    .sd__view { display: flex; flex-direction: column; justify-content: space-between; }
+  }
+
+  .sd__view {
+    padding: var(--sp-5);
+    background: var(--paper);
+    border: var(--border) solid var(--hairline);
+  }
+
+  .sd svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 30rem;
+    overflow: visible;
+    font-family: var(--font-mono);
+  }
+
+  .sd__floor { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+  .sd__ref rect, .sd__ref path, .sd__ref circle, .sd__ref line {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+  .sd__ref text, .sd__label { fill: var(--muted); }
+
+  .sd__mach {
+    stroke: var(--ink);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .sd__mach--solid { fill: var(--ink); }
+  .sd__hatch { stroke: var(--cyan); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.45; }
+
+  .sd__name { fill: var(--ink); font-weight: 600; }
+  .sd__name--plate { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+  .sd__dim line { stroke: var(--cyan-ink); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+  .sd__dim text { fill: var(--cyan-ink); font-weight: 600; }
+
+  .sd__grid line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+  .sd__cap {
+    margin: var(--sp-3) 0 0;
+    font-size: var(--step--2);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+</style>

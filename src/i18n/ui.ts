@@ -133,8 +133,8 @@ export const UI = {
     en: 'I have read the privacy notice and consent to the processing of my personal data.',
   },
   formAfterSubmit: {
-    tr: 'Formu gönderdiğinizde 1 iş günü içinde bir satış mühendisimiz sizi arar. Acil ihtiyaçlar için WhatsApp daha hızlıdır.',
-    en: 'A sales engineer will call you within one business day. For urgent needs WhatsApp is faster.',
+    tr: 'Formu aldıktan sonra sizi arıyoruz. Acele bir durum varsa WhatsApp’tan da yazabilirsiniz.',
+    en: 'Once we have the form we will call you. If it is urgent, you can also write on WhatsApp.',
   },
   formError: {
     tr: 'Form gönderilemedi. Lütfen telefon veya WhatsApp ile ulaşın.',

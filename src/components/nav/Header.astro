@@ -3,6 +3,12 @@ import { SITE, type Locale } from '../../config/site';
 import { path, switchLocale, type RouteKey } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Logo from '../ui/Logo.astro';
+import Search from './Search.astro';
+import Picture from '../media/Picture.astro';
+import { families } from '../../lib/catalogue';
+import { productImage } from '../../lib/media';
+import { FAMILY_ROUTE } from '../../i18n/routes';
+import { FAMILY_SHORT } from '../../i18n/families';
 
 export interface Props {
   locale: Locale;
@@ -20,6 +26,26 @@ const NAV = [
   { key: 'service', label: 'navService', accent: 'yellow' },
   { key: 'about', label: 'navAbout', accent: 'cyan' },
   { key: 'contact', label: 'navContact', accent: 'cyan' },
+] as const;
+
+/* The machines panel: two ways in, side by side — by what you want to print
+   (how an owner thinks) and by machine type (how the trade files it). */
+const PANEL_FAMILIES = families.map((f) => {
+  const rep = f.products.find((p) => productImage(p.id) && p.image.transparent) ?? f.products.find((p) => productImage(p.id));
+  return {
+    name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale],
+    href: path(FAMILY_ROUTE[f.id as keyof typeof FAMILY_ROUTE], locale),
+    count: f.products.length,
+    image: rep ? productImage(rep.id) : null,
+  };
+});
+const PANEL_APPS = [
+  { key: 'applications.textile', tr: 'Tişört, tekstil, promosyon', en: 'T-shirts, textiles, promo' },
+  { key: 'applications.signage', tr: 'Tabela, afiş, branda', en: 'Signs, posters, banners' },
+  { key: 'applications.packaging', tr: 'Ambalaj, kutu, etiket', en: 'Packaging, boxes, labels' },
+  { key: 'applications.interior', tr: 'Mobilya, dekorasyon, duvar', en: 'Furniture, décor, walls' },
+  { key: 'applications.industrial', tr: 'Cam, metal, sert yüzey', en: 'Glass, metal, rigid' },
+  { key: 'applications.vehicle', tr: 'Araç giydirme', en: 'Vehicle wraps' },
 ] as const;
 
 const current = Astro.url.pathname;
@@ -46,7 +72,51 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 
     <nav class="site-header__nav" aria-label={t('menu', locale)}>
       <ul role="list">
-        {NAV.map((item) => (
+        {NAV.map((item) => item.key === 'machines' ? (
+          <li data-accent={item.accent} class="has-panel">
+            <a
+              class="link link--accent"
+              href={path(item.key, locale)}
+              aria-current={isActive(path(item.key, locale)) ? 'page' : undefined}
+              aria-expanded="false"
+              aria-controls="machines-panel"
+              data-panel-toggle
+            >
+              {t(item.label, locale)}<span class="caret" aria-hidden="true"></span>
+            </a>
+            <div class="mpanel" id="machines-panel" data-ground="paper" hidden data-panel>
+              <div class="shell mpanel__inner">
+                <div class="mpanel__col">
+                  <p class="mpanel__h">{locale === 'tr' ? 'Ne basmak istiyorsunuz?' : 'What do you want to print?'}</p>
+                  <ul role="list" class="mpanel__apps">
+                    {PANEL_APPS.map((a) => (
+                      <li><a href={path(a.key, locale)}>{a[locale]}<span aria-hidden="true">→</span></a></li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="mpanel__col mpanel__col--wide">
+                  <p class="mpanel__h">{locale === 'tr' ? 'Makine türleri' : 'Machine types'}</p>
+                  <ul role="list" class="mpanel__fams">
+                    {PANEL_FAMILIES.map((f) => (
+                      <li>
+                        <a href={f.href}>
+                          <span class="mpanel__img">
+                            {f.image && <Picture src={f.image} alt="" ratio="card" graded={false} fit="contain" sizes="120px" />}
+                          </span>
+                          <span class="mpanel__name">{f.name}<small class="mono">{f.count} {locale === 'tr' ? 'model' : 'models'}</small></span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="mpanel__foot">
+                    <a href={path('machines', locale)}>{locale === 'tr' ? 'Tüm makineler' : 'All machines'} →</a>
+                    <a href={path('machines.compare', locale)}>{locale === 'tr' ? 'Yan yana karşılaştır' : 'Compare side by side'} →</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+        ) : (
           <li data-accent={item.accent}>
             <a
               class="link link--accent"
@@ -61,6 +131,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     </nav>
 
     <div class="site-header__actions">
+      <Search locale={locale} />
       <a class="site-header__tel mono" href={`tel:${SITE.contact.phone.e164}`}>
         {SITE.contact.phone.display[locale]}
       </a>
@@ -122,6 +193,11 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
             <span>{t(item.label, locale)}</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
+          {item.key === 'machines' && (
+            <ul class="mobile-nav__fams" role="list">
+              {PANEL_FAMILIES.map((f) => <li><a href={f.href}>{f.name}</a></li>)}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
@@ -136,7 +212,140 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
   </nav>
 </div>
 
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('[data-panel-toggle]');
+    const panel = document.querySelector('[data-panel]');
+    if (!btn || !panel) return;
+    const li = btn.closest('li');
+    const set = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+    // First click opens the panel; the panel itself carries the link to the list.
+    btn.addEventListener('click', (e) => {
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        e.preventDefault();
+        set(btn.getAttribute('aria-expanded') !== 'true');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!li.contains(e.target)) set(false); });
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) set(false); });
+  })();
+</script>
+
 <style>
+  .caret {
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-inline-start: 0.4em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.2em) rotate(45deg);
+    transition: transform var(--d-fast) var(--e-out);
+  }
+
+  [aria-expanded='true'] > .caret { transform: translateY(0.05em) rotate(-135deg); }
+
+  .mpanel {
+    position: fixed;
+    inset-inline: 0;
+    top: var(--header-h);
+    z-index: var(--z-menu);
+    background: var(--paper);
+    border-block: var(--border) solid var(--rule);
+    box-shadow: 0 24px 48px -24px rgb(11 11 12 / 0.25);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
+
+  [data-condensed='true'] .mpanel { top: var(--header-h-condensed); }
+
+  .mpanel__inner {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) 3fr;
+    gap: var(--sp-8);
+    padding-block: var(--sp-7);
+  }
+
+  .mpanel__h {
+    margin: 0 0 var(--sp-4);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .mpanel ul { list-style: none; margin: 0; padding: 0; }
+
+  .site-header__nav .mpanel a { font-size: var(--step-0); white-space: normal; }
+
+  .mpanel__apps a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: var(--border) solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mpanel__fams {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-2) var(--sp-4);
+  }
+
+  .mpanel__fams a {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-2);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mpanel__img { display: block; background: var(--bone); }
+
+  .mpanel__name { display: grid; font-weight: 500; line-height: 1.2; }
+  .mpanel__name small { font-size: var(--step--2); color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+  .mpanel__foot {
+    display: flex;
+    gap: var(--sp-7);
+    margin: var(--sp-6) 0 0;
+    padding-top: var(--sp-4);
+    border-top: var(--border) solid var(--rule);
+  }
+
+  .mpanel__foot a { font-weight: 600; color: var(--ink); }
+
+  @media (hover: hover) {
+    .mpanel__apps a:hover, .mpanel__foot a:hover { text-decoration: underline; }
+    .mpanel__fams a:hover { background: var(--bone); }
+  }
+
+  .mobile-nav__fams {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--sp-4);
+    padding: 0 0 var(--sp-4) !important;
+  }
+
+  .mobile-nav .mobile-nav__fams li { border: 0; }
+
+  .mobile-nav .mobile-nav__fams a {
+    min-height: 44px;
+    padding: var(--sp-2) 0;
+    font-size: var(--step-0);
+    font-weight: 400;
+    color: var(--muted-dark);
+  }
+
   .site-header {
     position: sticky;
     top: 0;
@@ -169,7 +378,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     margin-inline-start: var(--sp-5);
   }
 
-  .site-header__nav ul {
+  .site-header__nav > ul {
     display: flex;
     align-items: center;
     gap: clamp(var(--sp-4), 2vw, var(--sp-7));
@@ -178,7 +387,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     padding: 0;
   }
 
-  .site-header__nav a {
+  .site-header__nav > ul > li > a {
     font-size: var(--step--1);
     font-weight: 500;
     white-space: nowrap;
@@ -306,8 +515,12 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
       margin-inline-start: 0;
     }
 
-    .site-header__nav ul {
-      gap: var(--sp-4);
+    .site-header__nav > ul {
+      gap: var(--sp-3);
+    }
+
+    .site-header__actions {
+      gap: var(--sp-2);
     }
   }
 
@@ -315,15 +528,20 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
      shown) ran 5 px past the viewport and gave the whole page a sideways
      scroll. A tighter link gap buys that back until 1360. */
   @media (min-width: 1280px) and (max-width: 1359px) {
-    .site-header__nav ul {
+    .site-header__nav > ul {
       gap: var(--sp-5);
     }
   }
 
-  @media (min-width: 1280px) {
+  /* The phone number waits for 1366: with search in the row it no longer
+     fits at 1280 without pushing the row past the viewport. */
+  @media (min-width: 1366px) {
     .site-header__tel {
       display: flex;
     }
+  }
+
+  @media (min-width: 1280px) {
 
     .site-header__icon {
       display: grid;
