@@ -52,7 +52,7 @@ const BLOCKS: Locale[] = ['tr', 'en'];
               : <h2 class="nf__h">{t('notFoundTitle', locale)}</h2>}
             <p class="lead muted">{t('notFoundBody', locale)}</p>
 
-            <nav class="nf__nav" aria-label={t('menu', locale)}>
+            <nav class="nf__nav" aria-label={locale === 'tr' ? 'Önerilen sayfalar' : 'Suggested pages'}>
               <ul role="list">
                 {DESTINATIONS.map((d) => (
                   <li>
