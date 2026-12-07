@@ -161,7 +161,7 @@ Not carried over: the archive's consumable records (DTF ink, PET film, hot-melt 
 
 - Text was pulled with `pdftotext -layout` where a text layer exists (7 LANQI/RUIYIN sheets, the quotation, part of the DTF Super brochure). Most Ainkjet brochures are image-only, so their tables were read from page renders at 2000+ px by zoomed crop, not OCR.
 - The transcription was done per brochure group, then two products (AJ-3220 and AJ-1908TX) were re-read against the page by a second pass; all values matched. The rest rely on the first reading and the validator, so treat a surprising number as a reason to look at the cited page.
-- `validate.mjs` output is in the commit message and the overnight report.
+- Run `node catalogue/validate.mjs`. Last run: 72 products in 11 families, 651 spec values, 234 speed entries, 481 extras, OK (page numbers checked against `source-files.json`, files checked on disk).
 
 ## Open questions
 
