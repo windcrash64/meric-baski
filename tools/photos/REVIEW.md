@@ -17,3 +17,6 @@ Third-party artwork printed on media in a brochure photo (cartoon characters, ot
 - Third-party art replaced: dtf-super-6202-6203-6204 (Pokémon film → neutral stickers).
 - aj-2513t-uv: brochure source is byte-identical to aj-2513-uv; reuses its accepted studio photo (own redo rejected, ~8% flatter).
 - Identical brochure sources share one studio photo (md5 checked): as50→as100, a-3202s→a-3204s, a-3202uv→a-3203uv/a-3204uv, aj-1800h→aj-1800ht, aj-2513-uv→aj-2513t-uv. For aj-9060x3-uv/x4-uv/x4-uv-pr the first accepted redo is reused for all three.
+- aj-9060x4-uv, aj-9060x4-uv-pr: own redos not used (identical source → aj-9060x3-uv photo).
+- Rejected: aj-s580 (stand ~13% shorter relative to the body).
+- Rejected: dtf-powder-shaker (source crops the right side; redo invents a large part of it).
