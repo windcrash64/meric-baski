@@ -33,6 +33,7 @@ const fwd = (p) => p.split(path.sep).join('/');
    it is swapped for neutral print; the machine itself still may not change. */
 const EXTRA = {
   'dtf-super-6202-6203-6204': 'Exception for the printed film only: replace the cartoon characters and slogans printed on the film with neutral colourful abstract stickers (circles, stripes, leaves), same layout and size. The machine stays exactly as in the photo.',
+  'mf-9060e': 'The three small yellow stickers under the two round buttons and the emergency stop carry mixed Chinese and English text. Copy them pixel-faithfully as in the photo: do not translate, rewrite or sharpen their lettering; leave them as soft and unreadable as they are.',
 };
 
 const MACHINE = (id) => `$imagegen Use the attached photo as the only reference. Make a clean studio product photograph of THIS EXACT machine.

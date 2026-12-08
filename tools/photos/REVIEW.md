@@ -20,3 +20,5 @@ Third-party artwork printed on media in a brochure photo (cartoon characters, ot
 - aj-9060x4-uv, aj-9060x4-uv-pr: own redos not used (identical source → aj-9060x3-uv photo).
 - Rejected: aj-s580 (stand ~13% shorter relative to the body).
 - Rejected: dtf-powder-shaker (source crops the right side; redo invents a large part of it).
+- Accepted (last six): em1800, fg3220pro, if1313max, if2513max, rm5200max, mf-9060e. Overall proportion within ~3% of the brochure crop (read off the side-by-side sheets, not machine-measured).
+- Rejected: first mf-9060e attempt (button stickers rewritten as invented English); retry with the sticker rule in `EXTRA` accepted.
