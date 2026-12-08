@@ -51,97 +51,75 @@ i18n:
     name: Reklam ve Tabela
     kicker: Şehirde görün
     intro: >-
-      Tabela işi tek bir baskı türü değildir. Aynı atölye bir gün ışıklı tabela
-      için 3 mm pleksi ve alüminyum kompozit levha basar, ertesi gün 40 m²'lik bir
-      cephe brandası çıkarır. Malzeme rijitten ruloya geçtiğinde makine de değişir:
-      UV flatbed levhayı doğrudan tablaya alıp basar, eko solvent rulo makinesi
-      brandayı ve folyoyu basar. Bu ikisini birbirinin yerine koymak, tabela
-      atölyelerinin en pahalı planlama hatasıdır.
-
-      İkinci belirleyici konu dayanımdır. Dış mekânda kalacak her iş için mürekkep,
-      malzeme ve laminasyon birlikte seçilir; UV mürekkep rijit yüzeyde çizilmeye
-      dayanır ama derin bükümlü folyoda çatlar, eko solvent folyoya yerleşir ama
-      laminasyonsuz bırakıldığında ilk yaz sonrası solmaya başlar. Bizim
-      yaklaşımımız makineyi işten önce değil, işi makineden önce konuşmaktır:
-      hangi malzemeden ayda kaç metrekare çıkıyor ve iş kaç yıl ayakta kalacak.
+      Levhayı UV düz tabla, brandayı ve folyoyu eko solvent rulo makinesi
+      basar; tabela işinde makineyi önce malzemeniz seçer.
     jobs:
-      - Işıklı tabela ve kutu harf yüzeyleri (pleksi, opal levha)
-      - Totem, yön bulma ve kat yönlendirme levhaları
-      - Alüminyum kompozit üzerine cephe panoları ve alınlıklar
-      - Cephe brandası, iskele brandası ve mesh
-      - Vitrin camı grafikleri, kumlama görünümlü kısmi kaplamalar
-      - Raket, CLP ve billboard afişleri
-      - Fuar standı panelleri, backdrop ve tezgâh giydirme
-      - Dekota ve fotoblok üzerine iç mekân yönlendirme
+      - Kutu harf ve ışıklı tabela yüzü
+      - Totem ve yönlendirme levhası
+      - Alüminyum kompozit cephe panosu
+      - Cephe ve iskele brandası, mesh
+      - Vitrin camı grafiği
+      - Raket, CLP ve billboard afişi
+      - Fuar standı ve backdrop
+      - Dekota ve fotoblok levha
     faq:
       - q: Tabela atölyesi önce hangi makineyi almalı?
         a: >-
-          İş dağılımınıza bakın. Aylık metrekarenizin yarıdan fazlası branda,
-          folyo ve afiş ise önce eko solvent rulo makinesi alınır; rijit levha
-          ağırlıklıysa sıra UV flatbed'dedir. İki makineyi aynı anda almak zorunda
-          değilsiniz — ikinci yarıyı hacim gerekçelendirene kadar fason yaptırmak,
-          düşük doluluklu bir makineyi finanse etmekten ucuzdur.
+          Aylık metrekarenizin yarıdan fazlası branda, folyo ve afişse önce eko
+          solvent rulo makinesi; rijit levha ağırlıklıysa UV düz tabla. Öbür
+          yarıyı hacim gelene kadar fason yaptırmak, yarı boş çalışan bir
+          makineyi finanse etmekten ucuzdur.
       - q: "Pleksi ve alüminyum kompozit için hangi makine?"
         a: >-
-          UV düz tabla. Katalogdaki düz tablaların baskı alanı yaklaşık 900 ×
-          600 mm ile 3200 × 2000 mm arasında; malzeme kalınlığı föylerde 1–100
-          mm ya da 180 mm'ye kadar veriliyor. Önce işin en büyük parçasını ve
-          en kalın malzemesini yazın: tabla ölçüsü ve kalınlık makineyi eler,
-          kafa sayısı hızı belirler.
-      - q: "Kesim ve şekillendirmeyi nasıl çözüyorsunuz?"
+          UV düz tabla. Katalogdaki tablalar yaklaşık 900 × 600 mm ile 3200 ×
+          2000 mm arasında, föylerde malzeme kalınlığı 1–100 mm ya da 180 mm'ye
+          kadar; tabla ölçüsü ve kalınlık makineyi eler, kafa sayısı hızı belirler.
+      - q: Dış mekân işinde mürekkep nasıl seçilir?
         a: >-
-          Küçük hacimde giyotin ve maket bıçağı yeter. Fotoblok, dekota ve
-          alüminyum kompozitte kenar kalitesi ve tekrar edilebilirlik
-          isteyince iş dijital kesim masasına gelir. Katalogdaki GK-3225'in
-          çalışma alanı 3200 × 2500 mm; iki kafalı ve CCD kameralı, V kesim,
-          sürükleme, kırım ve freze takımları opsiyonel. Kesimi baskıdan
-          ayırmak baskı makinesini de serbest bırakır.
+          UV mürekkep rijit yüzeyde çizilmeye dayanır ama derin bükümlü folyoda
+          çatlar. Eko solvent folyoya iyi oturur, laminasyonsuz bırakılırsa ilk
+          yazdan sonra solmaya başlar.
+      - q: "Kesimi nasıl çözersiniz?"
+        a: >-
+          Az işte giyotin ve maket bıçağı yeter; kenar kalitesi ve tekrar
+          gerekince iş kameralı kesim masasına geçer. Katalogdaki GK-3225'in
+          çalışma alanı 3200 × 2500 mm, iki kafalı ve CCD kameralı.
   en:
     name: Signage & Advertising
     kicker: Be seen in the city
     intro: >-
-      Signage is not one kind of printing. The same shop prints 3 mm acrylic and
-      aluminium composite for an illuminated sign one day and a 40 m² building
-      banner the next. When the material goes from rigid to roll, the machine
-      changes with it: a UV flatbed takes the sheet straight onto the bed, while an
-      eco-solvent roll printer handles banner and vinyl. Treating the two as
-      interchangeable is the most expensive planning mistake a sign shop makes.
-
-      The second deciding factor is durability. For anything that stays outdoors,
-      ink, material and lamination are chosen together. UV ink resists scuffing on
-      a rigid face but cracks on deeply formed vinyl; eco-solvent sits well on
-      vinyl but starts to fade after its first summer if left unlaminated. Our
-      approach is to talk about the work before the machine: how many square metres
-      of which material per month, and how many years the job has to survive.
+      Sheets go on a UV flatbed, banner and vinyl on an eco-solvent roll
+      printer; in a sign shop the material picks the machine first.
     jobs:
-      - Illuminated sign and channel-letter faces (acrylic, opal sheet)
-      - Pylon signs, wayfinding and floor-directory plates
-      - Facade panels and fascias on aluminium composite
-      - Building banners, scaffold banners and mesh
-      - Shop-window graphics and frosted-effect partial films
+      - Channel letters and lightbox faces
+      - Pylon and wayfinding signs
+      - Aluminium composite facade panels
+      - Building and scaffold banners, mesh
+      - Shop-window graphics
       - Citylight, CLP and billboard posters
-      - Exhibition stand panels, backdrops and counter wraps
-      - Interior wayfinding on foam PVC and foam board
+      - Exhibition stands and backdrops
+      - Foam PVC and foam board signs
     faq:
       - q: Which machine should a sign shop buy first?
         a: >-
-          Look at your mix. If more than half your monthly square metres are
-          banner, vinyl and poster, the eco-solvent roll printer comes first; if
-          rigid sheet dominates, the UV flatbed does. You do not have to buy both
-          at once — subcontracting the other half until volume justifies it is
-          cheaper than financing a machine that runs half empty.
+          If more than half your monthly square metres are banner, vinyl and
+          poster, the eco-solvent roll printer comes first; if rigid sheet
+          dominates, the UV flatbed. Subcontracting the other half until volume
+          justifies it is cheaper than financing a machine that runs half empty.
       - q: "Which machine for acrylic and aluminium composite?"
         a: >-
-          A UV flatbed. The beds in the catalogue run from roughly 900 × 600
-          mm to 3200 × 2000 mm, and the sheets give media thickness as 1–100
-          mm or up to 180 mm. Start from your largest piece and your thickest
-          material: bed size and thickness rule machines out, head count sets
+          A UV flatbed. The beds in the catalogue run from roughly 900 × 600 mm
+          to 3200 × 2000 mm and the sheets give media thickness as 1–100 mm or up
+          to 180 mm; bed size and thickness rule machines out, head count sets
           the speed.
-      - q: "How do you handle cutting and shaping?"
+      - q: How do you choose ink for outdoor work?
         a: >-
-          At low volume a guillotine and a knife will do. Once you need edge
-          quality and repeatability on foam board, foam PVC and aluminium
-          composite, the job goes to a digital cutting table. The GK-3225 in
-          the catalogue has a 3200 × 2500 mm working size, two heads and a CCD
-          camera; V-cut, drag, creasing and routing tools are optional. Taking
-          cutting off the printer frees the printer as well.
+          UV ink resists scuffing on a rigid face but cracks on deeply formed
+          vinyl. Eco-solvent sits well on vinyl but starts to fade after its
+          first summer if left unlaminated.
+      - q: "How do you handle cutting?"
+        a: >-
+          At low volume a guillotine and a knife will do; once you need clean
+          edges and repeatability the job moves to a camera cutting table. The
+          GK-3225 in the catalogue has a 3200 × 2500 mm working size, two heads
+          and a CCD camera.

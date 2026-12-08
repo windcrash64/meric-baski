@@ -80,20 +80,30 @@ const description = tr
             ? 'Her tabloda aynı ailenin kendi teknik föyü olan modelleri var. Değer föyde yazıyorsa gösterilir, yazmıyorsa çizgi çıkar; hiçbir değer tahmin edilmez.'
             : 'Each table holds the models of one family that have their own technical sheet. A value shows if the sheet gives it and a dash if not; nothing is estimated.'}
         </p>
-        <ul class="cmp__nav" role="list">
-          {blocks.map((b) => (
-            <li><a class="link" href={`#cmp-${b.family.id}`}>{b.family.label[locale]} <span class="mono cmp__n">{b.rows.length}</span></a></li>
-          ))}
-        </ul>
+        <nav aria-label={tr ? 'Tablolar' : 'Tables'}>
+          <ul class="cmp__nav" role="list">
+            {blocks.map((b) => (
+              <li><a class="cmp__jump" href={`#cmp-${b.family.id}`}>{b.family.label[locale]} <span class="mono cmp__n">{b.rows.length}</span></a></li>
+            ))}
+          </ul>
+        </nav>
       </header>
     </div>
 
     <div class="shell cmp__body">
       {blocks.map((b) => (
         <section class="cmp__block" id={`cmp-${b.family.id}`} aria-labelledby={`cmp-${b.family.id}-h`}>
-          <h2 id={`cmp-${b.family.id}-h`}>
-            <a class="link" href={path(machineFamilyRoute(b.family.id), locale)}>{b.family.label[locale]}</a>
-          </h2>
+          <header class="sh cmp__sh">
+            <h2 class="sh__title cmp__title" id={`cmp-${b.family.id}-h`}>
+              {b.family.label[locale]} <span class="cmp__count mono">{b.rows.length} {t('models', locale)}</span>
+            </h2>
+            <a class="sh__more" href={path(machineFamilyRoute(b.family.id), locale)}>
+              {tr ? 'Aile sayfası' : 'Family page'}<span class="visually-hidden">: {b.family.label[locale]}</span> <span aria-hidden="true">→</span>
+            </a>
+          </header>
+          <p class="cmp__hint" data-cmp-hint hidden>
+            {tr ? 'Tablo yana kayıyor; model adı solda sabit kalır.' : 'The table scrolls sideways; the model name stays put on the left.'} <span aria-hidden="true">→</span>
+          </p>
           <div class="table-wrap" tabindex="0" role="region" aria-label={`${b.family.label[locale]}: ${tr ? 'karşılaştırma tablosu' : 'comparison table'}`}>
             <table class="spec-table cmp__table">
               <thead>
@@ -157,9 +167,26 @@ const description = tr
   .cmp__nav {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-3) var(--sp-6);
+    gap: var(--sp-2);
     margin: var(--sp-3) 0 0;
     padding: 0;
+  }
+
+  .cmp__jump {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: 44px;
+    padding: 0 var(--sp-4);
+    font-size: var(--step--1);
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    border: var(--border) solid var(--hairline);
+  }
+
+  @media (hover: hover) {
+    .cmp__jump:hover { border-color: var(--ink); }
   }
 
   .cmp__n { font-size: var(--step--2); color: var(--muted); }
@@ -170,16 +197,35 @@ const description = tr
 
   .cmp__block { scroll-margin-block-start: var(--sp-9); }
 
-  .cmp__block h2 {
-    font-size: var(--step-2);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    margin-block-end: var(--sp-5);
-    padding-block-end: var(--sp-4);
-    border-bottom: var(--border) solid var(--rule);
+  .cmp__sh {
+    margin-block-end: var(--sp-4);
+    padding-block-start: var(--sp-4);
+    border-top: var(--border) solid var(--rule);
   }
 
-  .cmp__block h2 a { color: inherit; }
+  .cmp__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--sp-3);
+    max-width: none;
+    font-size: var(--step-2);
+    letter-spacing: -0.015em;
+  }
+
+  .cmp__count {
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  /* Shown by the script only when a table is wider than its box. */
+  .cmp__hint {
+    margin: 0 0 var(--sp-3);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
 
   .cmp__table { min-width: 720px; width: 100%; }
 
@@ -211,4 +257,26 @@ const description = tr
   .table-wrap:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
 
   .cmp__foot { margin-block-start: var(--sp-8); max-width: 70ch; font-size: var(--step--1); }
+
+  /* Phone: a narrower pinned model column leaves room for two figures. */
+  @media (max-width: 767px) {
+    .cmp__table { min-width: 640px; }
+    .cmp__table th[scope='row'],
+    .cmp__table thead th:first-child { width: 7.5rem; min-width: 7.5rem; }
+    .cmp__table td { min-width: 7rem; }
+  }
 </style>
+
+<script>
+  // Says "this scrolls" only where a table is actually wider than its box.
+  function initCompare() {
+    for (const wrap of document.querySelectorAll<HTMLElement>('.cmp__block .table-wrap')) {
+      const hint = wrap.previousElementSibling as HTMLElement | null;
+      if (!hint?.hasAttribute('data-cmp-hint')) continue;
+      const check = () => { hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 1; };
+      check();
+      new ResizeObserver(check).observe(wrap);
+    }
+  }
+  document.addEventListener('astro:page-load', initCompare);
+</script>

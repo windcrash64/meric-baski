@@ -51,140 +51,88 @@ i18n:
     name: Ambalaj ve Etiket
     kicker: Kalıp beklemeden üretin
     intro: >-
-      Ambalaj tarafında dijital baskının işi, ofset ve flekso tesisinin yerini
-      almak değil; kalıp maliyetinin anlamsız kaldığı yerde devreye girmektir.
-      Elli kutuluk bir numune serisi, on iki çeşitlik bir kampanya kutusu ya da
-      yarın müşterinin masasında olması gereken tek bir maket için kalıp ve klişe
-      açmak zaman ve para kaybıdır. UV flatbed mukavvayı ve mikro oluklu levhayı
-      doğrudan tablaya alır; kesim tablası aynı dosyadan bıçak izini keser,
-      katlama hatlarını bastırır; kutu kalıp beklemeden masaya gelir.
-
-      İkinci hat etikettir. UV DTF; A filmi üzerine renk, beyaz ve lak basar,
-      üzerine yapışkanlı B filmini hat üstünde lamine eder. Sonuç, kavanozdan
-      termosa kadar düz olmayan yüzeylere elle uygulanabilen kristal etikettir.
-      Teşhir standı ve raf üstü ürünleri ise fotoblok, dekota ve mikro oluklu
-      üzerine basılır; burada belirleyici olan baskı değil, kesim ve katlama
-      hattının tekrarlanabilirliğidir. Sınırı da baştan söyleyelim: bu
-      mürekkepler gıdayla doğrudan temas eden yüzeyler için değil, ambalajın
-      dış yüzeyi içindir.
+      Kalıp açmanın anlamsız kaldığı kısa seri kutu, maket ve etiket işleri
+      dijitalde basılır; hacimli işte ofset hâlâ daha ucuzdur.
     jobs:
-      - Kısa seri kutu ve karton ambalaj üretimi
-      - Ambalaj prototipi ve müşteri onayı için maket kutu
-      - Kristal etiket ve UV DTF transfer etiket
-      - Cam kavanoz, şişe ve teneke kutu üzerine doğrudan baskı
-      - Raf üstü teşhir standı ve POS ürünleri
-      - Mikro oluklu ve fotoblok üzerine teşhir kutusu
-      - Sınırlı sayı ve kişiselleştirilmiş ambalaj serileri
-      - Bıçak izi kontur kesim, oluk ve katlama hattı hazırlığı
+      - Kısa seri kutu ve karton
+      - Maket ve prototip kutu
+      - Kristal etiket (UV DTF)
+      - Kavanoz, şişe ve teneke baskısı
+      - Raf standı ve POS ürünleri
+      - Mikro oluklu teşhir kutusu
+      - Kişiye özel ambalaj serisi
+      - Bıçak izi kesim ve kırım
     faq:
       - q: Dijital ambalaj baskısı ofsetin yerini alır mı?
         a: >-
-          Hayır, ve bunu iddia eden satıcıya temkinli yaklaşın. Ofset ve flekso,
-          adet arttıkça kutu başı maliyeti düşen süreçlerdir; dijitalde maliyet
-          neredeyse sabit kalır. Kabaca birkaç yüz adedin altında ve çok
-          versiyonlu işlerde dijital açık ara ucuzdur, birkaç binin üzerinde ise
-          ofset kazanır. Doğru kurgu ikisini yarıştırmak değil; numuneyi,
-          prototipi ve kısa seriyi dijitale, hacmi ofsete vermektir.
+          Hayır. Kabaca birkaç yüz adedin altında ve çok versiyonlu işte dijital
+          ucuzdur, birkaç binin üzerinde ofset kazanır; numuneyi ve kısa seriyi
+          dijitale, hacmi ofsete verin.
       - q: "Gıda ambalajı basabilir miyim?"
         a: >-
-          Mürekkebin gıda temasına uygun olduğunu gösteren bir belge görmeden
-          gıdayla doğrudan temas eden yüzeye basmayın. AJ-330E etiket
-          makinesinin föyü uygulamalar arasında gıda ambalajını sayıyor, ama
-          kataloğa aldığımız föylerin hiçbirinde mürekkebin gıda teması veya
-          migrasyon değeri yazmıyor. Ambalajın dış yüzeyi, etiket ve teşhir
-          kutusunda bu kısıt yok. Gıda projesi varsa ilk görüşmede söyleyin;
-          belgeyi üreticiden isteriz.
-      - q: "Kristal etiket makinesi günde ne kadar iş çıkarır?"
+          Kataloğa aldığımız föylerin hiçbirinde mürekkebin gıda teması veya
+          migrasyon değeri yazmıyor; belge görmeden gıdayla doğrudan temas eden
+          yüzeye basmayın. Ambalajın dış yüzeyi, etiket ve teşhir kutusunda bu
+          kısıt yok.
+      - q: "Kristal etiket makinesi ne kadar iş çıkarır?"
         a: >-
-          Hızı genişlik değil geçiş sayısı belirler. A-600 Pro föyü 8 geçişte
-          (720 × 1200 dpi) 7 m²/sa veriyor; beyazlı ve vernikli işin ne kadar
-          yavaşladığını yazmıyor. Beyaz katman genelde hızı yarıya
-          yaklaştırır: AJ-1602 UV föyünde CMYK 21, beyaz + CMYK 11 m²/sa.
-          Aylık etiket hacminizi buna göre hesaplayın, mümkünse kendi
+          A-600 Pro föyü 8 geçişte (720 × 1200 dpi) 7 m²/sa veriyor, beyazlı ve
+          vernikli işin hızını yazmıyor. Beyaz katman hızı yarıya yaklaştırır
+          (AJ-1602 UV föyünde CMYK 21, beyaz + CMYK 11 m²/sa); mümkünse kendi
           dosyanızla demo baskı isteyin.
-      - q: "Kutuyu ve bıçak izini kim kesecek?"
+      - q: "Kutuyu ve bıçak izini kim keser?"
         a: >-
-          Kısa seride maket bıçağı ve şablonla başlanabilir, ama tekrar
-          edilebilirlik ilk yüz kutuda biter. Basılı levhayı kameralı bir
-          kesim masası okur: GK-3225 (3200 × 2500 mm, iki kafa, CCD kamera) ve
-          DTF hattının yanındaki 6090CT (600 × 900 mm, endüstriyel kamera,
-          çift katmanlı vakum tabla, rulo besleme) bu iş içindir. Oluklu
-          malzemede günlük kapasiteyi çoğunlukla baskı değil kesim belirler.
+          Basılı levhayı kameralı kesim masası okur: GK-3225 (3200 × 2500 mm,
+          iki kafa, CCD kamera) ya da 6090CT (600 × 900 mm, vakum tabla, rulo
+          besleme). Oluklu malzemede günlük kapasiteyi çoğunlukla baskı değil
+          kesim belirler.
       - q: "Kristal etiket ne kadar dayanır?"
         a: >-
-          A-600 Pro föyü etiketin ısı gerektirmediğini, eğri ve pürüzlü
-          yüzeylere yapıştığını söylüyor; dayanım süresi veya yıkama dayanımı
-          yazmıyor. Termos, matara ve mutfak ürünlerinde sürekli temas ve
-          bulaşık makinesi söz konusuysa, vaat vermeden önce kendi ürününüzde
-          numune deneyin.
+          A-600 Pro föyü etiketin ısı gerektirmediğini ve eğri, pürüzlü yüzeye
+          yapıştığını söylüyor; dayanım ya da yıkama süresi yazmıyor. Bulaşık
+          makinesine girecek bir üründe önce kendi ürününüzde numune deneyin.
   en:
     name: Packaging & Labels
     kicker: Produce without waiting for tooling
     intro: >-
-      In packaging, digital printing is not there to replace an offset or flexo
-      plant. It earns its place where tooling cost stops making sense: a fifty-box
-      sample run, a campaign carton in twelve versions, or the single mock-up that
-      has to be on the client's table tomorrow. Cutting a plate or a flexo cliché
-      for any of those is lost time and money. A UV flatbed takes board and
-      micro-flute straight onto the bed, and the cutting table works from the same
-      file — die line cut, creases pressed, box finished without waiting for tooling.
-
-      The second line is labels. UV DTF prints colour, white and varnish onto the
-      A-film and laminates the adhesive B-film over it inline. The result is a
-      crystal label that can be applied by hand to surfaces that are anything but
-      flat, from jars to vacuum flasks. Display stands and shelf-edge items are
-      printed on foam board, foam PVC and micro-flute, where the deciding factor
-      is not the printing but how repeatable the cutting and creasing line is. And
-      the limit, stated up front: these inks are for the outside of a pack, not
-      for a food-contact surface.
+      Short-run boxes, mock-ups and labels, where making a die makes no sense,
+      are printed digitally; at volume, offset is still cheaper.
     jobs:
-      - Short-run cartons and folding boxes
-      - Packaging prototypes and mock-ups for client approval
-      - Crystal labels and UV DTF transfer labels
-      - Direct printing on glass jars, bottles and tins
-      - Retail display stands and POS items
-      - Display boxes on micro-flute and foam board
-      - Limited-edition and personalised packaging runs
-      - Die-line contour cutting, creasing and folding preparation
+      - Short-run boxes and cartons
+      - Mock-up and prototype boxes
+      - Crystal labels (UV DTF)
+      - Printing on jars, bottles and tins
+      - Shelf stands and POS items
+      - Micro-flute display boxes
+      - Personalised packaging runs
+      - Die-line cutting and creasing
     faq:
       - q: Does digital packaging printing replace offset?
         a: >-
-          No — and be wary of any supplier who claims it does. Offset and flexo get
-          cheaper per box as the run grows; digital cost per box is close to flat.
-          Below roughly a few hundred units, and on heavily versioned work, digital
-          wins clearly; above a few thousand, offset does. The right setup is not to
-          make them compete: samples, prototypes and short runs go digital, volume
-          goes to offset.
+          No. Below roughly a few hundred units, and on many-version jobs,
+          digital is cheaper; above a few thousand offset wins, so give samples
+          and short runs to digital and volume to offset.
       - q: "Can I print food packaging?"
         a: >-
-          Do not print a food-contact surface without a document that shows
-          the ink is suitable for it. The AJ-330E label press lists food
-          packaging among its applications, but none of the sheets in our
-          catalogue states food-contact suitability or migration values for
-          the ink. The outside of a pack, labels and display boxes carry no
-          such restriction. If a food project is on the table, say so in the
-          first conversation and we will ask the maker for the paperwork.
-      - q: "How much can a crystal label machine produce in a day?"
+          None of the sheets in the catalogue gives a food-contact or migration
+          value for the ink; do not print a surface in direct contact with food
+          without that document. The outside of the pack, labels and display
+          boxes are not affected.
+      - q: "How much does a crystal label machine produce?"
         a: >-
-          Pass count sets the speed, not width. The A-600 Pro sheet gives 7
-          m²/h at 8 passes (720 × 1200 dpi) and does not say how much white
-          and varnish slow it down. White usually brings the speed close to
-          half: the AJ-1602 UV sheet gives 21 m²/h for CMYK and 11 for white +
-          CMYK. Work out your monthly label volume on that basis, and ask for
-          a demo print with your own file.
+          The A-600 Pro sheet gives 7 m²/h at 8 passes (720 × 1200 dpi) and does
+          not give the speed with white and varnish. A white layer brings speed
+          close to half (the AJ-1602 UV sheet: CMYK 21, white + CMYK 11 m²/h);
+          ask for a demo print with your own file if you can.
       - q: "Who cuts the box and the die line?"
         a: >-
-          At low volume a knife and a template will do, but repeatability runs
-          out after the first hundred boxes. A cutting table with a camera
-          reads the printed sheet: the GK-3225 (3200 × 2500 mm, two heads, CCD
-          camera) and the 6090CT beside the DTF line (600 × 900 mm, industrial
-          camera, double-layer vacuum table, roll feed) are meant for this. On
-          corrugated, cutting rather than printing usually sets daily
-          capacity.
+          A camera cutting table reads the printed sheet: the GK-3225 (3200 ×
+          2500 mm, two heads, CCD camera) or the 6090CT (600 × 900 mm, vacuum
+          bed, roll feed). On fluted board it is usually cutting, not printing,
+          that sets the daily output.
       - q: "How long does a crystal label last?"
         a: >-
-          The A-600 Pro sheet says the label needs no heat and sticks to
-          curved and rough surfaces; it gives no service life or wash
-          resistance. On flasks, bottles and kitchenware, where constant
-          contact and the dishwasher are in play, test a sample on your own
-          product before you promise anything.
+          The A-600 Pro sheet says the label needs no heat and sticks to curved
+          and textured surfaces; it gives no durability or wash figure. For
+          anything going into a dishwasher, test a sample on your own product
+          first.

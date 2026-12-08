@@ -2,17 +2,18 @@
 /**
  * Applications hub and sector page — one template, one optional prop.
  *
- * The sector page is the entry point of the journey the whole site is built
- * around: sector → machine → its ink type. A buyer arrives searching for the
- * work he sells ("cephe brandası", "kutu harf"), not for a printhead brand, so
- * this page has to name the jobs first and the machines second.
+ * A sector page answers the three things an owner asks, in order, and nothing
+ * else: what can I make, on which machine, with what ink. Then a few practical
+ * points from the trade, then a way to ask. No essay; the yaml holds short
+ * items, and the FAQ entries double as the "good to know" list (and the
+ * FAQPage JSON-LD).
  *
- * Which families serve a sector is the `families:` list in the sector's yaml;
- * the machines on the page are whatever catalogue/ holds for those families.
+ * The hub lists the six sectors as wide rows carrying the product words a
+ * visitor recognises ("Tabela, kutu harf, branda") — the same vocabulary as
+ * the home hero's answers.
  *
- * The hub's matrix is the payload: an application × machine-family grid, linked
- * on both axes. It is the one place on the site where a visitor can see, in a
- * single screen, that a hybrid does not do packaging and a DTF does not do glass.
+ * Which machines serve a sector comes from SECTOR_FAMILIES via
+ * sectorProducts(); the yaml's `families:` list is checked against it at build.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 
@@ -22,13 +23,14 @@ import { t } from '../i18n/ui';
 import { SUBSTRATES, type SubstrateKey } from '../i18n/specs';
 import { FAMILY_SHORT } from '../i18n/families';
 import {
-  families as catalogueFamilies, getFamily, compact, bestSpeed, speedUnit, summary, variant,
+  getFamily, compact, bestSpeed, speedUnit, sectorProducts, SECTOR_FAMILIES,
   inkProcess, INK_PROCESS_LABEL, INK_PROCESS_ORDER, type Product,
 } from '../lib/catalogue';
-import { machineFamilyName, machineFamilyRoute, machineHref } from '../lib/product';
+import { machineFamilyRoute, machineHref } from '../lib/product';
+import { productImage } from '../lib/media';
 import Base from './Base.astro';
-import Chevron from '../components/ui/Chevron.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Picture from '../components/media/Picture.astro';
 
 type Application = CollectionEntry<'applications'>;
 type ApplicationKey = Application['data']['key'];
@@ -42,149 +44,103 @@ export interface Props {
 const { locale, app } = Astro.props;
 const tr = locale === 'tr';
 
-/* The dotted route key is derivable from the collection key, so the mapping
-   lives nowhere — a new sector needs a slug in routes.ts and nothing else. */
 const appRoute = (key: ApplicationKey): RouteKey => `applications.${key}`;
 
 const apps = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
 
-/* Two different questions, two different sets.
-
-   `curated` is what the sector page lists: every machine in the families the
-   sector's yaml names, those with their own spec sheet first. `covering` is
-   what the matrix marks. With families as the unit they are the same set, so a
-   count on the hub can never disagree with the page it links to. */
+/* The yaml and SECTOR_FAMILIES must name the same families, or the hub row
+   and the sector page would disagree about which machines do the work. */
 for (const entry of apps) {
+  const want = SECTOR_FAMILIES[entry.data.key] ?? [];
   for (const id of entry.data.families) {
     if (!getFamily(id)) throw new Error(`applications/${entry.data.key}.yaml: unknown family "${id}"`);
   }
+  if (want.join() !== entry.data.families.join()) {
+    throw new Error(`applications/${entry.data.key}.yaml: families differ from SECTOR_FAMILIES.${entry.data.key}`);
+  }
 }
 
-const curated = (entry: Application): Product[] =>
-  entry.data.families.flatMap((id) => getFamily(id)!.products);
+const familyName = (id: string) => FAMILY_SHORT[id]?.[locale] ?? getFamily(id)?.label[locale] ?? id;
 
-const covers = (entry: Application, family: string) => entry.data.families.includes(family);
+/* --- the hub's product words: the same register as the home hero ---------- */
+const WORDS: Record<ApplicationKey, Record<Locale, string>> = {
+  signage: { tr: 'Tabela, kutu harf, branda, afiş', en: 'Signs, channel letters, banners, posters' },
+  packaging: { tr: 'Kutu, maket, kristal etiket', en: 'Boxes, mock-ups, crystal labels' },
+  interior: { tr: 'Dolap kapağı, cam, duvar kaplaması', en: 'Cabinet doors, glass, wallcovering' },
+  industrial: { tr: 'Cam, metal plaket, seramik', en: 'Glass, metal plaques, ceramics' },
+  textile: { tr: 'Tişört, forma, termos, bardak', en: 'T-shirts, jerseys, flasks, mugs' },
+  vehicle: { tr: 'Araç kaplama, dorse brandası, cam folyosu', en: 'Vehicle wraps, trailer tarps, window film' },
+};
 
-/* --- machine families, short form — the matrix header has to fit ---------- */
-const FAMILIES = catalogueFamilies.map((f) => f.id);
-const FAMILY_ROUTE_KEY = (id: string): RouteKey => machineFamilyRoute(id);
-
-/* --- one mono fact per machine, so the list stays a list ------------------ */
-function sizeOf(machine: Product): string {
-  return compact(machine, 'printArea', locale) ?? compact(machine, 'printWidth', locale) ?? '';
-}
-
-function speedOf(machine: Product): string {
-  const s = bestSpeed(machine);
+/* --- one key figure per machine card --------------------------------------- */
+function keyFigure(m: Product): string {
+  const size = compact(m, 'printArea', locale) ?? compact(m, 'printWidth', locale);
+  if (size) return size;
+  const s = bestSpeed(m);
   return s ? `${new Intl.NumberFormat(tr ? 'tr-TR' : 'en-GB').format(s.value as number)} ${speedUnit(locale)}` : '';
 }
 
-/* --- hub copy ------------------------------------------------------------- */
-const HUB = {
+/* Eight cards, taken in turn from each family so a sector with four families
+   does not show eight flatbeds. Pictured machines first within a family. */
+const CAP = 8;
+function pick(key: string): Product[] {
+  const queues = (SECTOR_FAMILIES[key] ?? []).map((id) =>
+    sectorProducts(key)
+      .filter((p) => p.family === id)
+      .sort((a, b) => Number(!!productImage(b.id)) - Number(!!productImage(a.id))),
+  );
+  const out: Product[] = [];
+  for (let i = 0; out.length < CAP && queues.some((q) => q.length > i); i++) {
+    for (const q of queues) if (q[i] && out.length < CAP) out.push(q[i]);
+  }
+  return out;
+}
+
+/* --- copy ------------------------------------------------------------------ */
+const COPY = {
   tr: {
-    h1: 'Uygulamalar',
-    lead:
-      'Makine seçimi teknik özellikten değil, işten başlar. Altı sektör sayfasının her birinde o işin ' +
-      'gerçekte ne bastığını, hangi makine ailesinin o işi yaptığını, hangi mürekkeple çalışıldığını ve ' +
-      'hangi malzemeye basıldığını tek tek yazdık. Kataloğu değil, kendi iş listenizi okuyarak karar verirsiniz.',
-    sectorsLabel: '01 — SEKTÖRLER',
-    matrixLabel: '02 — EŞLEŞME',
-    matrixH: 'Makine Ailesi – Kullanım Alanı Eşleşmesi',
-    matrixP:
-      'Satırlar sektör, sütunlar makine ailesi. İşaretli kutu, o ailede o işi fiilen yapan en az bir model ' +
-      'bulunduğunu gösterir; boş kutu ailenin o işe uygun olmadığını söyler. Her iki eksen de tıklanır: ' +
-      'satırdan sektöre, sütundan makine ailesine geçersiniz.',
-    hop:
-      'Sektör sayfasından makineye, makine sayfasından o makinenin föyünde yazan mürekkep türüne ' +
-      'gidebilirsiniz. Eşleşme aile düzeyindedir: işaretli bir aileden bir model seçmeden önce ' +
-      'o modelin malzeme kalınlığına, genişliğine ve kafa sayısına bakın.',
-    ctaH: 'Teklif ve Bilgi',
-    ctaP:
-      'Ne bastığınızı, aylık kaç metrekare çıktığınızı ve malzemenizi yazın. Size hangi ailenin ' +
-      'gerektiğini — ve hangisinin gerekmediğini — 1 iş günü içinde yazılı olarak söyleyelim.',
-    machinesWord: 'makine',
+    hubH1: 'Uygulamalar',
+    hubLead: 'Ne bastığınızı seçin; o işi yapan makineleri, mürekkebi ve dikkat edilecekleri bir sayfada görün.',
+    machines: 'makine',
+    print: 'Neler basılır',
+    materials: 'Basılan malzemeler',
+    machinesH: 'Hangi makine',
+    machinesAll: (n: number) => `${n} makinenin ${CAP} tanesi. Tamamı aile sayfalarında:`,
+    inkH: 'Hangi mürekkep',
+    inkLead: 'Bu işi yapan makinelerin föyünde yazan mürekkep türleri.',
+    inkMore: 'Makineye göre mürekkep',
+    tipsH: 'Bilmeniz gerekenler',
+    closeH: 'Ne bastığınızı yazın, makineyi birlikte seçelim.',
+    closeP: 'Ürününüzü, aylık adedinizi ve malzemenizi yazın; size uyan makineyi ve mürekkebi birlikte konuşalım.',
+    sample: 'Numune isteyin',
   },
   en: {
-    h1: 'Applications',
-    lead:
-      'Choosing a machine starts with the work, not the spec sheet. Each of the six sector pages sets out ' +
-      'what that trade actually prints, which machine family does it, which ink runs in it and which ' +
-      'materials it goes onto. You decide by reading your own job list, not our catalogue.',
-    sectorsLabel: '01 — SECTORS',
-    matrixLabel: '02 — MATRIX',
-    matrixH: 'Which machine family does which job.',
-    matrixP:
-      'Rows are sectors, columns are machine families. A marked cell means at least one model in that ' +
-      'family genuinely does that work; an empty cell means the family is not the right tool for it. ' +
-      'Both axes are links: rows go to the sector, columns to the machine family.',
-    hop:
-      'From a sector page you reach the machine, and from the machine the ink type its sheet names. ' +
-      'The match is at family level: before you pick a model from a marked family, check that ' +
-      'model\'s material thickness, width and head count.',
-    ctaH: 'Tell us the work; we will narrow the machine.',
-    ctaP:
-      'Send us what you print, how many square metres a month and on what material. We will tell you ' +
-      'which family you need — and which you do not — in writing within one business day.',
-    machinesWord: 'machines',
+    hubH1: 'Applications',
+    hubLead: 'Pick what you print, and see the machines that do it, the ink and what to watch for on one page.',
+    machines: 'machines',
+    print: 'What you can print',
+    materials: 'Materials',
+    machinesH: 'Which machine',
+    machinesAll: (n: number) => `${CAP} of ${n} machines. All of them on the family pages:`,
+    inkH: 'Which ink',
+    inkLead: 'The ink types named on the sheets of the machines that do this work.',
+    inkMore: 'Ink by machine',
+    tipsH: 'Good to know',
+    closeH: 'Tell us what you print and we will choose the machine together.',
+    closeP: 'Write your product, monthly volume and material, and we will talk through the machine and ink that fit.',
+    sample: 'Ask for a sample',
   },
 } as const;
 
-const hub = HUB[locale];
-
-/* --- sector copy ---------------------------------------------------------- */
-const SECTOR = {
-  tr: {
-    machinesLabel: '01 — MAKİNELER',
-    machinesP: (n: number) =>
-      `Bu sektörde çalışan ${n} makine. Her satırda föyde yazan baskı boyutu ve en yüksek hız var; ` +
-      'ayrıntı için makinenin sayfasına geçin.',
-    inksLabel: '02 — MÜREKKEP',
-    inksP:
-      'Makineyi bir kez alırsınız, mürekkebi her ay. Bu sektördeki makinelerin föylerinde yazan ' +
-      'mürekkep türleri aşağıda; her biri makine başına mürekkep tablosuna gider.',
-    substratesLabel: '03 — MALZEME',
-    substratesP:
-      'Bu listedeki bir malzemeye ilk kez basılacaksa numune isteyin: yapışma ve dış mekân dayanımı ' +
-      'mürekkep ile yüzeyin birlikte davranışına bağlıdır, tek başına mürekkebe değil.',
-    jobsLabel: '04 — İŞ LİSTESİ',
-    jobsH: 'Basılan İşler',
-    faqLabel: '05 — SORULAR',
-    ctaP:
-      'Aylık metrekarenizi ve malzemenizi yazın; bu sektör için doğru makine–mürekkep eşleşmesini ' +
-      'kalem kalem ayrılmış bir teklifle gönderelim.',
-  },
-  en: {
-    machinesLabel: '01 — MACHINES',
-    machinesP: (n: number) =>
-      `${n} machines work in this sector. Each row gives the print size and top speed on its sheet; ` +
-      'go to the machine page for the detail.',
-    inksLabel: '02 — INK',
-    inksP:
-      'You buy the machine once and the ink every month. These are the ink types named on the sheets ' +
-      'of the machines in this sector; each goes to the ink-by-machine table.',
-    substratesLabel: '03 — MATERIAL',
-    substratesP:
-      'If a material on this list is new to you, ask for a sample print: adhesion and outdoor life ' +
-      'depend on how the ink and the surface behave together, not on the ink alone.',
-    jobsLabel: '04 — JOB LIST',
-    jobsH: 'What the machines on this page print.',
-    faqLabel: '05 — QUESTIONS',
-    ctaP:
-      'Send your monthly square metres and your material, and we will send the right machine–ink pairing ' +
-      'for this sector as an itemised quote.',
-  },
-} as const;
-
-const sector = SECTOR[locale];
+const c = COPY[locale];
 
 /* --- resolved sector data ------------------------------------------------- */
 const copy = app ? app.data.i18n[locale] : null;
-const intro = copy ? copy.intro.split(/\n+/).map((p) => p.trim()).filter(Boolean) : [];
+const lead = copy ? copy.intro.trim() : c.hubLead;
 
-const appMachines = app ? curated(app) : [];
+const appMachines = app ? sectorProducts(app.data.key) : [];
+const shown = app ? pick(app.data.key) : [];
 
-/* The catalogue has no ink products. What a sector can say about ink is which
-   ink processes its machines run on, and how many machines use each. */
 const appInks = INK_PROCESS_ORDER
   .map((key) => ({ key, n: appMachines.filter((m) => inkProcess(m) === key).length }))
   .filter((g) => g.n > 0);
@@ -194,7 +150,7 @@ const appSubstrates = app
   : [];
 
 const routeKey: RouteKey = app ? appRoute(app.data.key) : 'applications';
-const heading = copy ? copy.name : hub.h1;
+const heading = copy ? copy.name : c.hubH1;
 const accent = app ? app.data.accent : 'cyan';
 
 const selfUrl = new URL(path(routeKey, locale), SITE.url).href;
@@ -261,685 +217,467 @@ const schema = app
   routeKey={routeKey}
   schema={schema}
 >
+  <!-- HEAD ---------------------------------------------------------------- -->
+  <div class="app__top" data-ground="paper" data-accent={accent}>
+    <div class="shell app__crumbs">
+      <Breadcrumb
+        locale={locale}
+        crumbs={app
+          ? [{ label: t('navApplications', locale), href: path('applications', locale) }, { label: heading }]
+          : [{ label: heading }]}
+      />
+    </div>
+    <div class="shell">
+      <header class="app__head">
+        <h1 class="app__h1">{heading}</h1>
+        <p class="app__lead">{lead}</p>
+      </header>
+    </div>
+  </div>
+
   {app ? (
     <>
-      <!-- SECTOR — 1. HEADER ------------------------------------------------ -->
-      <div data-ground="paper" data-accent={accent}>
-        <div class="shell app__crumbs">
-          <Breadcrumb
-            locale={locale}
-            crumbs={[
-              { label: t('navApplications', locale), href: path('applications', locale) },
-              { label: heading },
-            ]}
-          />
-        </div>
-
+      <!-- WHAT YOU CAN PRINT ------------------------------------------------ -->
+      <section class="section app__print" data-ground="paper" data-accent={accent} aria-labelledby="neler">
         <div class="shell">
-          <header class="app__head">
-          <p class="eyebrow">{copy!.kicker}</p>
-          <h1>{heading}</h1>
-          {intro.map((p) => <p class="lead muted">{p}</p>)}
-        </header>
+          <header class="sh">
+            <h2 class="sh__title" id="neler">{c.print}</h2>
+          </header>
+          <ul class="jobs" role="list">
+            {copy!.jobs.map((job) => <li>{job}</li>)}
+          </ul>
+          {appSubstrates.length > 0 && (
+            <div class="mats">
+              <h3 class="mats__h">{c.materials}</h3>
+              <ul class="mats__list" role="list">
+                {appSubstrates.map((s) => <li>{SUBSTRATES[s][locale]}</li>)}
+              </ul>
+            </div>
+          )}
         </div>
-      </div>
+      </section>
 
-      <!-- SECTOR — 2. MACHINES ---------------------------------------------- -->
-      <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-        <div class="shell grid">
-          <div class="section__label"><p class="eyebrow">{sector.machinesLabel}</p></div>
-          <div class="section__body">
-            <h2 class="reveal">{t('machinesForThis', locale)}</h2>
-            <p class="lead muted reveal">{sector.machinesP(appMachines.length)}</p>
-
-            <ul class="mlist reveal" role="list" data-stagger>
-              {appMachines.map((m) => (
-                <li class="mlist__item">
+      <!-- WHICH MACHINE ----------------------------------------------------- -->
+      <section class="section" data-ground="bone" data-accent="cyan" aria-labelledby="makine">
+        <div class="shell">
+          <header class="sh">
+            <h2 class="sh__title" id="makine">{c.machinesH}</h2>
+            <a class="sh__more" href={path('machines', locale)}>{t('exploreMachines', locale)} <span aria-hidden="true">→</span></a>
+          </header>
+          <ul class="mcards" role="list">
+            {shown.map((m) => {
+              const img = productImage(m.id);
+              return (
+                <li>
                   <a href={machineHref(m, locale)}>
-                    <span class="mlist__name">
-                      <span class="mlist__model code" lang="en">{m.model}</span>
-                      <span class="mlist__family">{machineFamilyName(m.family, locale)}</span>
+                    <span class="mcards__img">
+                      {img && <Picture src={img} alt="" ratio="card" graded={false} fit="contain" sizes="(min-width: 1024px) 22vw, 44vw" />}
                     </span>
-                    <span class="mlist__note muted">{variant(m, locale) ?? summary(m, locale)}</span>
-                    <span class="mlist__facts mono">
-                      <span>{sizeOf(m)}</span>
-                      <span>{speedOf(m)}</span>
+                    <span class="mcards__model code" lang="en">{m.model}</span>
+                    <span class="mcards__meta">
+                      {familyName(m.family)}
+                      {keyFigure(m) && <span class="mcards__fig mono">{keyFigure(m)}</span>}
                     </span>
-                    <span class="arrow" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="fams">
+            {appMachines.length > shown.length && <p class="fams__note">{c.machinesAll(appMachines.length)}</p>}
+            <ul class="fams__list" role="list">
+              {app.data.families.map((id) => (
+                <li>
+                  <a href={path(machineFamilyRoute(id), locale)}>
+                    <span>{familyName(id)}</span>
+                    <span class="fams__n mono">{getFamily(id)!.products.length}</span>
+                    <span aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}
             </ul>
-
-            <a class="link link--accent reveal" href={path('machines', locale)}>
-              {t('exploreMachines', locale)} <span class="arrow" aria-hidden="true">›</span>
-            </a>
           </div>
         </div>
       </section>
 
-      <!-- SECTOR — 3. INKS --------------------------------------------------- -->
-      <section class="section" data-ground="bone" data-accent="magenta">
-        <div class="shell grid">
-          <div class="section__label"><p class="eyebrow">{sector.inksLabel}</p></div>
-          <div class="section__body">
-            <h2 class="reveal">{t('inksUsed', locale)}</h2>
-            <p class="lead muted reveal">{sector.inksP}</p>
-
-            <ul class="ilist reveal" role="list" data-stagger>
-              {appInks.map((g) => (
-                <li class="ilist__item">
-                  <a href={`${path('inks', locale)}#ink-${g.key}`}>
-                    <span class="ilist__series code">{INK_PROCESS_LABEL[g.key][locale]}</span>
-                    <span class="ilist__role muted">
-                      {tr ? `${g.n} makine` : `${g.n} ${g.n === 1 ? 'machine' : 'machines'}`}
-                    </span>
-                    <span class="arrow" aria-hidden="true">›</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div class="cluster reveal app__inkcta">
-              <a class="link link--accent" href={path('inks', locale)}>
-                {t('navInks', locale)} <span class="arrow" aria-hidden="true">›</span>
-              </a>
-            </div>
-          </div>
+      <!-- WHICH INK --------------------------------------------------------- -->
+      <section class="section section--tight" data-ground="paper" data-accent="magenta" aria-labelledby="murekkep">
+        <div class="shell">
+          <header class="sh">
+            <h2 class="sh__title" id="murekkep">{c.inkH}</h2>
+            <a class="sh__more" href={path('inks', locale)}>{c.inkMore} <span aria-hidden="true">→</span></a>
+            <p class="sh__lead">{c.inkLead}</p>
+          </header>
+          <ul class="inks" role="list">
+            {appInks.map((g) => (
+              <li>
+                <a href={`${path('inks', locale)}#ink-${g.key}`}>
+                  <span class="inks__name">{INK_PROCESS_LABEL[g.key][locale]}</span>
+                  <span class="inks__n">{tr ? `${g.n} makine` : `${g.n} ${g.n === 1 ? 'machine' : 'machines'}`}</span>
+                  <span class="inks__go" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <!-- SECTOR — 4. SUBSTRATES --------------------------------------------- -->
-      <section class="section section--tight section--ruled" data-ground="bone" data-accent="cyan">
-        <div class="shell grid">
-          <div class="section__label"><p class="eyebrow">{sector.substratesLabel}</p></div>
-          <div class="section__body">
-            <h2 class="reveal">{t('substratesApplied', locale)}</h2>
-            <ul class="chips reveal" role="list">
-              {appSubstrates.map((s) => <li class="chip mono">{SUBSTRATES[s][locale]}</li>)}
-            </ul>
-            <p class="muted reveal app__note">
-              {sector.substratesP}
-              {' '}
-              <a class="link link--inline" href={path(live('samples') ?? 'quote', locale)}>{t('requestSample', locale)}</a>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTOR — 5. JOB LIST (dark punctuation) ---------------------------- -->
-      <section class="section" data-ground="ink" data-accent="yellow">
-        <div class="shell grid">
-          <div class="section__label"><p class="eyebrow">{sector.jobsLabel}</p></div>
-          <div class="section__body">
-            <h2 class="reveal">{sector.jobsH}</h2>
-            <ol class="jobs reveal" role="list" data-stagger>
-              {copy!.jobs.map((job, i) => (
-                <li class="job">
-                  <span class="job__n mono">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="job__t">{job}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTOR — 6. FAQ ----------------------------------------------------- -->
-      <section class="section" data-ground="paper" data-accent="cyan">
-        <div class="shell grid">
-          <div class="section__label"><p class="eyebrow">{sector.faqLabel}</p></div>
-          <div class="section__body">
-            <h2 class="reveal">{t('faq', locale)}</h2>
-            <div class="faq reveal">
-              {copy!.faq.map((item, i) => (
-                <details name="app-faq" open={i === 0}>
-                  <summary>
-                    <span>{item.q}</span>
-                    <Chevron />
-                  </summary>
-                  <div class="accordion__panel"><div><p>{item.a}</p></div></div>
-                </details>
-              ))}
-            </div>
-          </div>
+      <!-- GOOD TO KNOW ------------------------------------------------------ -->
+      <section class="section" data-ground="ink" data-accent="yellow" aria-labelledby="bilgi">
+        <div class="shell">
+          <header class="sh">
+            <h2 class="sh__title" id="bilgi">{c.tipsH}</h2>
+            <a class="sh__more" href={path(live('samples') ?? 'quote', locale)}>{c.sample} <span aria-hidden="true">→</span></a>
+          </header>
+          <ul class="tips" role="list">
+            {copy!.faq.slice(0, 5).map((f) => (
+              <li class="tip">
+                <h3 class="tip__q">{f.q}</h3>
+                <p class="tip__a">{f.a}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
   ) : (
-    <>
-      <!-- HUB — 1. HEADER ---------------------------------------------------- -->
-      <div data-ground="paper" data-accent="cyan">
-        <div class="shell app__crumbs">
-          <Breadcrumb locale={locale} crumbs={[{ label: heading }]} />
-        </div>
-        <div class="shell">
-          <header class="app__head">
-          <h1>{heading}</h1>
-          <p class="lead muted">{hub.lead}</p>
-        </header>
-        </div>
+    <section class="section app__hub" data-ground="bone" data-accent="cyan">
+      <div class="shell">
+        <ul class="sectors" role="list">
+          {apps.map((a) => {
+            const n = sectorProducts(a.data.key).length;
+            return (
+              <li>
+                <a href={path(appRoute(a.data.key), locale)}>
+                  <span class="sectors__name">{a.data.i18n[locale].name}</span>
+                  <span class="sectors__words">{WORDS[a.data.key][locale]}</span>
+                  <span class="sectors__meta">
+                    {a.data.families.map(familyName).join(' · ')}
+                    <span class="mono"> — {n} {c.machines}</span>
+                  </span>
+                  <span class="sectors__go" aria-hidden="true">→</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-
-      <!-- HUB — 2. SECTORS ---------------------------------------------------- -->
-      <section class="section section--ruled" data-ground="paper" data-accent="cyan">
-        <div class="shell grid">
-          <div class="section__label"><p class="eyebrow">{hub.sectorsLabel}</p></div>
-          <div class="section__body">
-            <ul class="sectors" role="list" data-stagger>
-              {apps.map((a) => (
-                <li class="sectors__row">
-                  <a href={path(appRoute(a.data.key), locale)}>
-                    <span class="sectors__text">
-                      <span class="sectors__label">{a.data.i18n[locale].name}</span>
-                      <span class="sectors__kicker muted">{a.data.i18n[locale].kicker}</span>
-                    </span>
-                    <span class="sectors__count mono">
-                      {curated(a).length} {hub.machinesWord}
-                    </span>
-                    <span class="arrow" aria-hidden="true">→</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- HUB — 3. MATRIX ----------------------------------------------------- -->
-      <section class="section" data-ground="bone" data-accent="cyan">
-        <div class="shell grid">
-          <div class="section__label"><p class="eyebrow">{hub.matrixLabel}</p></div>
-          <div class="section__body">
-            <h2 class="reveal">{hub.matrixH}</h2>
-            <p class="lead muted reveal">{hub.matrixP}</p>
-
-            <div class="table-wrap reveal">
-              <table class="spec-table matrix">
-                <caption class="visually-hidden">{t('machineMatrix', locale)}</caption>
-                <thead>
-                  <tr>
-                    <td class="matrix__corner"></td>
-                    {FAMILIES.map((f) => (
-                      <th scope="col">
-                        <a class="link" href={path(FAMILY_ROUTE_KEY(f), locale)}>{FAMILY_SHORT[f]?.[locale] ?? f}</a>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {apps.map((a) => {
-                    return (
-                      <tr>
-                        <th scope="row">
-                          <a class="link" href={path(appRoute(a.data.key), locale)}>
-                            {a.data.i18n[locale].name}
-                          </a>
-                        </th>
-                        {FAMILIES.map((f) => (
-                          covers(a, f)
-                            ? (
-                              <td class="matrix__cell is-on">
-                                <span aria-hidden="true">✓</span>
-                                <span class="visually-hidden">{t('suitable', locale)}</span>
-                              </td>
-                            )
-                            : (
-                              <td class="matrix__cell">
-                                <span aria-hidden="true">·</span>
-                                <span class="visually-hidden">{t('notSuitable', locale)}</span>
-                              </td>
-                            )
-                        ))}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            <p class="muted reveal app__note">{hub.hop}</p>
-          </div>
-        </div>
-      </section>
-    </>
+    </section>
   )}
 
-  <!-- CTA BAND — shared by both modes -------------------------------------- -->
-  <section class="cta" data-ground="ink" data-accent="cyan">
+  <!-- CLOSE ---------------------------------------------------------------- -->
+  <section class="section close" data-ground={app ? 'bone' : 'paper'} data-accent="cyan">
     <div class="shell">
-      <h2 class="cta__h">{app ? copy!.kicker + '.' : hub.ctaH}</h2>
-      <p class="lead muted">{app ? sector.ctaP : hub.ctaP}</p>
-      <div class="cluster">
-        <a class="btn btn--outline" href={path('quote', locale)}>
-          {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="link link--accent" href={`tel:${SITE.contact.phone.e164}`}>
-          {SITE.contact.phone.display[locale]}
-        </a>
-        <a class="link link--accent" href={wa} target="_blank" rel="noopener">WhatsApp</a>
+      <h2 class="close__h">{c.closeH}</h2>
+      <p class="close__b">{c.closeP}</p>
+      <div class="cluster close__actions">
+        <a class="btn" href={path('quote', locale)}>{t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">{t('askWhatsApp', locale)}</a>
+        <a class="close__tel mono" href={`tel:${SITE.contact.phone.e164}`}>{SITE.contact.phone.display[locale]}</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  /* --- shared head --- */
-  .app__crumbs {
-    padding-block: var(--sp-5) var(--sp-7);
-  }
+  /* --- head --- */
+  .app__crumbs { padding-block: var(--sp-5) var(--sp-6); }
 
-  /* `max-width` must NOT share an element with `.shell` — the shell centres
-     itself, so a narrower measure on it centres the text rather than the page
-     and the h1 walked right as the viewport grew (156px at 1024, 615px at
-     1920) while every heading below stayed on the grid. Subtracting the page
-     margin keeps the rendered line length: the old value sat on a padded
-     border-box, this one on content. */
+  /* The measure sits on an inner box, never on `.shell` — the shell centres
+     itself, so a narrower max-width there would centre the text block. */
   .app__head {
-    display: grid;
-    gap: var(--sp-5);
-    padding-block-end: var(--section-pad);
-    max-width: calc(78ch - var(--page-margin) * 2);
+    padding-block-end: clamp(var(--sp-7), 5vw, var(--sp-9));
+    max-width: 60rem;
   }
 
-  .app__head .eyebrow {
-    color: var(--on-ground-muted);
+  .app__h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
 
-  .app__note {
-    margin-block-start: var(--sp-6);
-    font-size: var(--step--1);
-  }
-
-  /* --- the sector list: rows of type, not a grid of tiles ---
-     It used to be called .tiles, which is the homepage's icon grid. Sharing the
-     name dragged it into that contract: on a wide screen the global rule split
-     it into five auto-fill columns and the label ran over the count, and below
-     767 the global rail rule turned a list of rows into a horizontal scroller
-     that overflowed by 80 px. It renders as rows at every width, and it needs a
-     name of its own to keep doing so. */
-  .sectors {
-    display: grid;
-    gap: 0;
-    border-top: var(--border) solid var(--hairline);
-  }
-
-  .sectors__row a {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: baseline;
-    gap: var(--sp-4) var(--sp-6);
-    padding: var(--sp-6) 0;
-    border-bottom: var(--border) solid var(--hairline);
-    color: inherit;
-    text-decoration: none;
-    transition: padding-inline-start var(--d-base) var(--e-out);
-  }
-
-  .sectors__row a:hover,
-  .sectors__row a:focus-visible {
-    padding-inline-start: var(--sp-4);
-  }
-
-  .sectors__row a:hover .arrow,
-  .sectors__row a:focus-visible .arrow {
-    transform: translateX(4px);
-  }
-
-  .sectors__text {
-    display: grid;
-    gap: var(--sp-2);
-  }
-
-  .sectors__label {
-    font-size: var(--step-2);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-  }
-
-  .sectors__kicker {
-    font-size: var(--step--1);
-  }
-
-  .sectors__count {
-    font-size: var(--step--2);
-    color: var(--on-ground-muted);
-    white-space: nowrap;
-  }
-
-  /* The accent is a rule, never a word: it draws under the row on hover. */
-  .sectors__row a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform var(--d-slow) var(--e-out);
-  }
-
-  .sectors__row a:hover::after,
-  .sectors__row a:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
-
-  /* --- hub matrix --- */
-  .matrix {
-    margin-block-start: var(--sp-8);
-    min-width: 720px;
-  }
-
-  .matrix th {
-    width: auto;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--on-ground);
-    white-space: nowrap;
-  }
-
-  .matrix thead th {
-    text-align: center;
-    border-bottom: 2px solid var(--accent);
-  }
-
-  .matrix tbody th {
-    font-family: var(--font-sans);
-    font-size: var(--step--1);
-    letter-spacing: 0;
-    text-transform: none;
-    white-space: normal;
-    width: 26%;
-  }
-
-  .matrix__corner {
-    border-bottom: 2px solid var(--accent);
-  }
-
-  .matrix__cell {
-    text-align: center;
-    font-family: var(--font-sans);
-    color: var(--on-ground-muted);
-  }
-
-  .matrix__cell.is-on {
-    color: var(--on-ground);
-    font-size: var(--step-0);
-  }
-
-  /* --- sector: machine list --- */
-  .mlist {
-    margin-block-start: var(--sp-8);
-    padding: 0;
-    border-top: var(--border) solid var(--hairline);
-  }
-
-  .mlist__item a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    gap: var(--sp-3) var(--sp-6);
-    padding: var(--sp-6) 0;
-    border-bottom: var(--border) solid var(--hairline);
-    color: inherit;
-    text-decoration: none;
-    transition: padding-inline-start var(--d-base) var(--e-out);
-  }
-
-  .mlist__item a:hover,
-  .mlist__item a:focus-visible {
-    padding-inline-start: var(--sp-4);
-  }
-
-  .mlist__item a:hover .arrow,
-  .mlist__item a:focus-visible .arrow {
-    transform: translateX(4px);
-  }
-
-  .mlist__name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--sp-2) var(--sp-4);
-  }
-
-  .mlist__model {
+  .app__lead {
+    margin: var(--sp-5) 0 0;
+    max-width: 52ch;
     font-size: var(--step-1);
-    font-weight: 500;
-  }
-
-  .mlist__family {
-    font-size: var(--step--2);
-    font-family: var(--font-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    line-height: 1.45;
     color: var(--on-ground-muted);
+    text-wrap: pretty;
   }
 
-  .mlist__note {
-    grid-column: 1;
-    font-size: var(--step--1);
-    max-width: 62ch;
-  }
+  /* The head and "what you print" share a ground; a rule separates them. */
+  .app__print { border-top: var(--border) solid var(--hairline); }
 
-  .mlist__facts {
-    grid-column: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2) var(--sp-5);
-    font-size: var(--step--2);
-    color: var(--on-ground-muted);
-  }
-
-  .mlist__item .arrow {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-  }
-
-  @media (min-width: 1024px) {
-    .mlist__item a {
-      grid-template-columns: 34% 1fr auto;
-      align-items: baseline;
-    }
-
-    .mlist__name {
-      display: grid;
-      gap: var(--sp-2);
-    }
-
-    .mlist__note {
-      grid-column: 2;
-    }
-
-    .mlist__facts {
-      grid-column: 2;
-      grid-row: 2;
-    }
-
-    .mlist__item .arrow {
-      grid-column: 3;
-      grid-row: 1;
-      align-self: baseline;
-    }
-  }
-
-  /* --- sector: ink list --- */
-  .ilist {
-    margin-block-start: var(--sp-8);
-    padding: 0;
-    border-top: var(--border) solid var(--hairline);
-  }
-
-  .ilist__item a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: var(--sp-2) var(--sp-6);
-    padding: var(--sp-5) 0;
-    border-bottom: var(--border) solid var(--hairline);
-    color: inherit;
-    text-decoration: none;
-    transition: padding-inline-start var(--d-base) var(--e-out);
-  }
-
-  .ilist__item a:hover,
-  .ilist__item a:focus-visible {
-    padding-inline-start: var(--sp-4);
-  }
-
-  .ilist__item a:hover .arrow,
-  .ilist__item a:focus-visible .arrow {
-    transform: translateX(4px);
-  }
-
-  .ilist__series {
-    font-size: var(--step-1);
-    font-weight: 500;
-  }
-
-  .ilist__role {
-    grid-column: 1;
-    font-size: var(--step--1);
-  }
-
-  .ilist__family {
-    grid-column: 1;
-    font-size: var(--step--2);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--on-ground-muted);
-  }
-
-  .ilist__item .arrow {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-  }
-
-  @media (min-width: 1024px) {
-    .ilist__item a {
-      grid-template-columns: 34% 1fr auto;
-      align-items: baseline;
-    }
-
-    .ilist__role {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .ilist__family {
-      grid-column: 1;
-      grid-row: 2;
-    }
-
-    .ilist__item .arrow {
-      grid-column: 3;
-      grid-row: 1;
-      align-self: baseline;
-    }
-  }
-
-  .app__inkcta {
-    margin-block-start: var(--sp-7);
-    font-size: var(--step--1);
-    font-weight: 500;
-  }
-
-  /* --- sector: substrate chips --- */
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2);
-    margin-block-start: var(--sp-6);
-    padding: 0;
-  }
-
-  .chips .chip {
-    font-size: var(--step--2);
-    padding: 6px 10px;
-    border: var(--border) solid var(--hairline);
-    color: var(--on-ground-muted);
-  }
-
-  /* --- sector: job list --- */
+  /* --- what you can print: short product words in a ruled grid --- */
   .jobs {
     display: grid;
-    gap: 0;
-    margin-block: var(--sp-8) 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
     padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
   }
 
-  .job {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--sp-5);
-    padding-block: var(--sp-5);
-    border-top: var(--border) solid var(--hairline);
+  @media (min-width: 1024px) {
+    .jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
-  .job:last-child {
-    border-bottom: var(--border) solid var(--hairline);
-  }
-
-  .job__n {
-    font-size: var(--step--2);
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    padding-block-start: 0.35em;
-  }
-
-  .job__t {
-    font-size: var(--step-1);
-    letter-spacing: -0.01em;
-    max-width: 56ch;
-  }
-
-  /* --- sector: FAQ --- */
-  .faq {
-    margin-block-start: var(--sp-7);
-    border-top: var(--border) solid var(--hairline);
-  }
-
-  .faq details {
-    border-bottom: var(--border) solid var(--hairline);
-  }
-
-  .faq summary {
+  .jobs li {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--sp-5);
-    padding-block: var(--sp-5);
+    align-items: flex-start;
+    min-height: 4.5rem;
+    padding: var(--sp-4) var(--sp-4) var(--sp-5) 0;
+    border-bottom: var(--border) solid var(--hairline);
     font-size: var(--step-1);
-    font-weight: 500;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
-  .faq p {
-    padding-block-end: var(--sp-6);
+  .jobs li:nth-child(2n) { padding-inline-start: var(--sp-4); border-inline-start: var(--border) solid var(--hairline); }
+
+  @media (min-width: 1024px) {
+    .jobs li { min-height: 6rem; }
+    .jobs li:nth-child(2n) { padding-inline-start: 0; border-inline-start: 0; }
+    .jobs li:not(:nth-child(4n + 1)) { padding-inline-start: var(--sp-4); border-inline-start: var(--border) solid var(--hairline); }
+  }
+
+  .mats { margin-block-start: var(--sp-7); }
+
+  .mats__h {
+    margin: 0 0 var(--sp-3);
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+
+  .mats__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mats__list li {
+    padding: 6px 12px;
+    border: var(--border) solid var(--hairline);
+    font-size: var(--step--1);
+    color: var(--on-ground-muted);
+  }
+
+  /* --- which machine: the chooser's card language --- */
+  .mcards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) { .mcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .mcards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .mcards a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--paper);
+    border: var(--border) solid var(--hairline);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .mcards a:hover { border-color: var(--ink); }
+  }
+
+  .mcards__img { display: block; background: var(--paper); border-bottom: var(--border) solid var(--hairline); }
+
+  .mcards__model {
+    padding: var(--sp-3) var(--sp-4) 0;
+    font-size: var(--step-0);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .mcards__meta {
+    display: grid;
+    gap: 2px;
+    padding: var(--sp-1) var(--sp-4) var(--sp-4);
+    font-size: var(--step--1);
     color: var(--muted);
   }
 
+  .mcards__fig { color: var(--ink); font-size: var(--step--1); }
 
-  /* --- closing CTA --- */
-  .cta {
-    padding-block: var(--section-pad) var(--sp-9);
+  .fams { margin-block-start: var(--sp-7); }
+
+  .fams__note { margin: 0 0 var(--sp-3); color: var(--on-ground-muted); }
+
+  .fams__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .cta__h {
-    font-size: var(--step-4);
-    font-variation-settings: 'wdth' 84;
+  .fams__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 48px;
+    padding: var(--sp-2) var(--sp-4);
+    border: var(--border) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .fams__n { font-size: var(--step--1); font-weight: 400; color: var(--muted); }
+
+  @media (hover: hover) {
+    .fams__list a:hover { background: var(--ink); color: var(--paper); }
+    .fams__list a:hover .fams__n { color: var(--paper); }
+  }
+
+  /* --- which ink: one row per ink process --- */
+  .inks {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    .inks { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .inks li + li { border-inline-start: var(--border) solid var(--hairline); }
+    .inks li + li a { padding-inline-start: var(--sp-4); }
+  }
+
+  .inks a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-4);
+    min-height: 64px;
+    padding: var(--sp-4) var(--sp-4) var(--sp-4) 0;
+    border-bottom: var(--border) solid var(--hairline);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .inks__name { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; }
+  .inks__n { grid-column: 1; color: var(--on-ground-muted); font-size: var(--step--1); }
+  .inks__go { grid-column: 2; grid-row: 1; color: var(--accent-text); transition: transform var(--d-fast) var(--e-out); }
+
+  @media (hover: hover) {
+    .inks a:hover { background: var(--bone); }
+    .inks a:hover .inks__go { transform: translateX(4px); }
+  }
+
+  /* --- good to know: short points on the dark band --- */
+  .tips {
+    display: grid;
+    gap: var(--sp-7) var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) { .tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .tip { padding-top: var(--sp-4); border-top: 2px solid var(--yellow); }
+
+  .tip__q {
+    margin: 0 0 var(--sp-3);
+    font-size: var(--step-1);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .tip__a { margin: 0; max-width: 60ch; color: var(--muted-dark); text-wrap: pretty; }
+
+  /* --- hub: six wide rows --- */
+  .sectors {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+
+  @media (min-width: 1024px) {
+    .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-8); }
+  }
+
+  .sectors a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-6) 0;
+    border-bottom: var(--border) solid var(--hairline);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sectors__name {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .sectors__words {
+    grid-column: 1;
+    font-size: var(--step-1);
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  .sectors__meta {
+    grid-column: 1;
+    font-size: var(--step--1);
+    color: var(--on-ground-muted);
+  }
+
+  .sectors__go {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    font-size: var(--step-2);
+    color: var(--accent-text);
+    transition: transform var(--d-fast) var(--e-out);
+  }
+
+  @media (hover: hover) {
+    .sectors a:hover .sectors__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; text-decoration-color: var(--accent); }
+    .sectors a:hover .sectors__go { transform: translateX(4px); }
+  }
+
+  /* --- close --- */
+  .close__h {
+    margin: 0;
     max-width: 18ch;
-    margin-block-end: var(--sp-5);
+    font-size: var(--step-4);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
-  .cta .lead {
-    margin-block-end: var(--sp-7);
-    max-width: 56ch;
-  }
+  .close__b { margin: var(--sp-5) 0 0; max-width: 54ch; font-size: var(--step-1); color: var(--on-ground-muted); text-wrap: pretty; }
+
+  .close__actions { margin-top: var(--sp-7); align-items: center; }
+
+  .close__tel { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: var(--step-1); }
 </style>

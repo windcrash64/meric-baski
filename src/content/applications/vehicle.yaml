@@ -51,120 +51,79 @@ i18n:
     name: Araç Giydirme
     kicker: Filoyu yolda çalıştırın
     intro: >-
-      Araç giydirme, baskıdan çok uygulama disiplinidir. İş; tam kaplama, kısmi
-      kaplama, yazı-logo uygulaması, cam üstü delikli folyo ve dorse brandası
-      olarak beş ayrı üretim akışına ayrılır. Bunların üçü rulodan ruloya baskı ve
-      kontur kesim ister; biri yalnızca kesim, biri ise ağır branda baskısıdır.
-      Makine seçimi de buradan çıkar: eko solvent rulo makinesi hacmi taşır,
-      baskı-kesim modeli kısa işlerde tek makinede bitirir, kesim tablası basılı
-      panelleri ve manyetik levhaları temiz kenarla ayırır.
-
-      Sonucu belirleyen asıl karar folyo ve laminasyondur. Derin bükümlü yüzeyler,
-      kapı çıtaları ve bagaj girintileri döküm (cast) folyo ister; kalenderlenmiş
-      folyo bu yüzeylerde birkaç ay içinde geri çeker ve kenardan kalkar. Baskı
-      çıktısı laminasyondan önce gazını atmalıdır — bu adımı atlayan işler
-      araçtayken kabarır. Cam üstü delikli folyoda ise arka cam rezistans hatları
-      ve silecek süpürme alanı ayrı planlanır. Biz makineyi konuşmadan önce filo
-      büyüklüğünü, aracın geometrisini ve kaç yıl kalacağını konuşuruz.
+      Araç kaplaması eko solvent rulo makinesinde basılır; sonucu makine kadar
+      folyo ve laminasyon belirler.
     jobs:
-      - Ticari araç ve filo tam kaplama
-      - Kısmi kaplama, yazı ve logo uygulaması
-      - Cam üstü one way vision (delikli folyo) uygulamaları
-      - Tır, kamyon ve dorse brandası giydirme
-      - Manyetik levha ve sökülebilir araç tabelaları
-      - Toplu taşıma araçları için kampanya kaplamaları
-      - Karavan, tekne ve iş makinesi grafikleri
+      - Filo ve ticari araç kaplama
+      - Kısmi kaplama, yazı ve logo
+      - Delikli cam folyosu
+      - Tır ve dorse brandası
+      - Manyetik araç tabelası
+      - Toplu taşıma kampanya kaplaması
+      - Karavan, tekne ve iş makinesi
     faq:
-      - q: UV baskı ile araç folyosu basılabilir mi?
+      - q: Hangi folyo, hangi mürekkep?
         a: >-
-          Sınırlı olarak. Düz panellerde ve kısa ömürlü kampanya işlerinde UV
-          baskılı folyo iş görür. Ancak derin bükümlü yüzeylerde ve ısıyla
-          şekillendirilen uygulamalarda UV mürekkep filmi folyo kadar uzayamaz;
-          çıtalarda ve girintilerde çatlar. Kalıcı araç kaplamasının doğru yolu
-          döküm folyo, eko solvent baskı ve laminasyondur.
-      - q: "Araç kaplaması ne kadar dayanır?"
-        a: >-
-          Süreyi baskı makinesi değil folyo, mürekkep ve laminasyon üçlüsü
-          belirler; makine föylerinde bir dayanım süresi yazmıyor, o yüzden
-          süre vaat etmiyoruz. Folyo üreticisinin döküm folyo için verdiği
-          ömür laminasyonlu ve dikey yüzey içindir. Kaput ve tavan gibi yatay
-          yüzeylerde belirgin biçimde kısalır; Türkiye'nin güney sahilinde
-          yıllık UV dozu daha yüksektir.
+          Derin bükümlü yüzey, kapı çıtası ve bagaj girintisi döküm (cast) folyo
+          ister; kalenderlenmiş folyo bu yüzeylerde birkaç ay içinde geri çeker.
+          UV mürekkep de bu bükümlerde çatlar, kalıcı kaplamada eko solvent ve
+          laminasyon kullanılır.
       - q: Baskıdan hemen sonra laminasyon yapabilir miyim?
         a: >-
-          Hayır. Eko solvent ve solvent baskı, laminasyondan önce en az bir gün
-          gazını atmalıdır; ağır mürekkep seren işlerde bu süre uzar. Erken
-          laminasyon çözücüyü film altında hapseder ve sorun atölyede değil,
-          haftalar sonra araç üzerinde kabarcık ve kenar kalkması olarak ortaya
-          çıkar. Şartlandırma için sıcak ve havalandırılmış bir alan ayırın.
+          Hayır; eko solvent baskı laminasyondan önce en az bir gün gazını atmalı,
+          ağır mürekkepli işte daha uzun. Erken laminasyon haftalar sonra araç
+          üstünde kabarcık ve kenar kalkması yapar.
+      - q: "Araç kaplaması ne kadar dayanır?"
+        a: >-
+          Süreyi folyo, mürekkep ve laminasyon birlikte belirler; makine
+          föylerinde süre yazmıyor, biz de vermiyoruz. Kaput ve tavan gibi yatay
+          yüzeylerde ömür belirgin biçimde kısalır.
       - q: "Kontur kesimi baskı makinesi mi yapmalı, ayrı kesici mi?"
         a: >-
-          Hacme bağlı. Baskı-kesim modeli kısa işlerde tek dosyada bitirir,
-          ama kesim sürerken makine baskı yapamaz; hacim arttıkça bu darboğaz
-          olur. Ayrı kesim masası baskı ile kesimi paralelleştirir ve manyetik
-          levha, reflektif folyo gibi kalın malzemelerde daha rahattır.
-          Katalogdaki GK-3225 kameralı, iki kafalı bir kesim masasıdır (3200 ×
-          2500 mm); karşılığında register işaretlerinin baskıda doğru
-          yerleştirilmesi gerekir.
+          Baskı-kesim modeli kısa işi tek dosyada bitirir ama kesim sürerken baskı
+          yapamaz. Ayrı kesim masası ikisini paralel yürütür; katalogdaki GK-3225
+          kameralı ve iki kafalı, çalışma alanı 3200 × 2500 mm.
+      - q: Delikli cam folyosunda neye bakılır?
+        a: >-
+          Arka camdaki rezistans hatlarını ve silecek süpürme alanını tasarımdan
+          önce ölçün.
   en:
     name: Vehicle Graphics
     kicker: Put the fleet to work on the road
     intro: >-
-      Vehicle graphics is an installation discipline more than a printing one. The
-      work splits into five production flows: full wraps, partial wraps, lettering
-      and logos, perforated window film, and curtain-side tarpaulin. Three of them
-      need roll-to-roll printing plus contour cutting, one needs cutting only, and
-      one is heavy banner printing. Machine choice follows from that: an
-      eco-solvent roll printer carries the volume, a print-and-cut model finishes
-      short jobs on one machine, and a cutting table separates printed panels and
-      magnetic sheet with a clean edge.
-
-      The decision that really sets the outcome is film and lamination. Deeply
-      curved panels, door mouldings and tailgate recesses need cast film;
-      calendered film shrinks back and lifts at the edges within months on those
-      surfaces. Prints must outgas before lamination — jobs that skip that step
-      blister once they are on the vehicle. On perforated window film, rear-screen
-      heater lines and the wiper sweep are planned separately. So we talk about
-      fleet size, vehicle geometry and expected years on the road before we talk
-      about a machine.
+      Vehicle wraps are printed on an eco-solvent roll printer; the film and the
+      laminate decide the result as much as the machine.
     jobs:
-      - Full wraps for commercial vehicles and fleets
-      - Partial wraps, lettering and logo application
-      - One-way vision perforated window film
-      - Truck, trailer and curtain-side tarpaulin graphics
-      - Magnetic panels and removable vehicle signs
-      - Campaign wraps for public-transport vehicles
-      - Motorhome, boat and plant-machinery graphics
+      - Fleet and commercial vehicle wraps
+      - Partial wraps, lettering and logos
+      - One-way vision window film
+      - Truck and trailer tarpaulins
+      - Magnetic vehicle signs
+      - Public-transport campaign wraps
+      - Motorhomes, boats and plant machinery
     faq:
-      - q: Can vehicle film be printed with UV ink?
+      - q: Which film, which ink?
         a: >-
-          Within limits. On flat panels and short-life campaign work, UV-printed
-          film does the job. But on deeply curved surfaces and heat-formed
-          applications the UV ink film cannot stretch as far as the vinyl, and it
-          cracks over mouldings and in recesses. The right route for a permanent
-          wrap is cast film, eco-solvent printing and lamination.
-      - q: "How long does a vehicle wrap last?"
-        a: >-
-          Film, ink and laminate set the life, not the printer, and the
-          machine sheets give no service life, so we do not promise one. The
-          life a film maker quotes for cast film is for laminated, vertical
-          surfaces. On horizontal surfaces such as the bonnet and roof it is
-          markedly shorter, and the annual UV dose on the southern Turkish
-          coast is higher.
+          Deep recesses, door trims and boot lids need cast film; calendered film
+          pulls back on these within a few months. UV ink also cracks on these
+          curves, so permanent wraps use eco-solvent and a laminate.
       - q: Can I laminate straight after printing?
         a: >-
-          No. Eco-solvent and solvent prints need at least a day to outgas before
-          lamination, longer where ink lay-down is heavy. Laminating early traps
-          solvent under the film, and the problem shows up not in the shop but
-          weeks later on the vehicle as blisters and lifting edges. Set aside a
-          warm, ventilated area for conditioning.
+          No; an eco-solvent print has to outgas for at least a day before
+          laminating, longer on heavy-ink jobs. Early lamination shows up weeks
+          later as bubbles and lifting edges on the vehicle.
+      - q: "How long does a vehicle wrap last?"
+        a: >-
+          Film, ink and laminate decide it together; the machine sheets give no
+          figure and neither do we. On horizontal surfaces such as the bonnet and
+          roof the life is noticeably shorter.
       - q: "Should the printer do contour cutting, or a separate cutter?"
         a: >-
-          It depends on volume. A print-and-cut model finishes short jobs from
-          one file, but the machine cannot print while it cuts, and that
-          becomes the bottleneck as volume rises. A separate cutting table
-          runs print and cut in parallel and copes better with thick material
-          such as magnetic sheet and reflective film. The GK-3225 in the
-          catalogue is a cutting table with a camera and two heads (3200 ×
-          2500 mm); the price is that the registration marks have to be placed
-          correctly in the print.
+          A print-and-cut model finishes short jobs from one file but cannot print
+          while it cuts. A separate cutting table runs both in parallel; the
+          GK-3225 in the catalogue has a camera, two heads and a 3200 × 2500 mm
+          working size.
+      - q: What do I check for one-way vision film?
+        a: >-
+          Measure the rear-window heater lines and the wiper sweep before you
+          design.

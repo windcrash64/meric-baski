@@ -38,13 +38,10 @@ const BLOCKS: Locale[] = ['tr', 'en'];
   noindex
 >
   <section class="section nf" data-ground="ink" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label">
-        <p class="eyebrow">HTTP 404</p>
-        <p class="nf__code mono" aria-hidden="true">404</p>
-      </div>
+    <div class="shell nf__inner">
+      <p class="nf__code mono" aria-hidden="true">404</p>
 
-      <div class="section__body">
+      <div class="nf__blocks">
         {BLOCKS.map((locale) => (
           <div class="nf__block" lang={locale}>
             {locale === 'tr'
@@ -79,8 +76,17 @@ const BLOCKS: Locale[] = ['tr', 'en'];
 <style>
   /* The only piece of display type on the page: the status code itself,
      set in the mono face at marquee scale and read as an instrument label. */
+  @media (min-width: 1024px) {
+    .nf__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gutter);
+      align-items: start;
+    }
+  }
+
   .nf__code {
-    margin-block-start: var(--sp-4);
+    margin: 0 0 var(--sp-7);
     font-size: var(--step-6);
     font-weight: 500;
     line-height: 0.9;
@@ -132,8 +138,9 @@ const BLOCKS: Locale[] = ['tr', 'en'];
     transition: padding-inline-start var(--d-base) var(--e-out);
   }
 
-  .nf__nav a:hover,
-  .nf__nav a:focus-visible {
-    padding-inline-start: var(--sp-4);
+  .nf__nav a { min-height: 48px; }
+
+  @media (hover: hover) {
+    .nf__nav a:hover { padding-inline-start: var(--sp-4); }
   }
 </style>

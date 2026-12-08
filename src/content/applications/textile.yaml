@@ -51,146 +51,84 @@ i18n:
     name: Tekstil ve Promosyon
     kicker: Tek tişörtten seri üretime geçin
     intro: >-
-      Tekstilde makineyi kumaş seçer. Süblimasyon yalnızca polyester ve yalnızca
-      açık renk kumaşta çalışır; boya lifin içine girdiği için elde iz bırakmaz,
-      ama pamuklu bir tişörtte hiç çalışmaz — yavaş değil, imkânsızdır. DTF,
-      filme basılıp preslendiği için pamuklu, karışım ve koyu kumaşta iş görür;
-      karşılığında her işte beyaz alt katman vardır. İki yol da aynı işi yapmaz; hangi kumaştan
-      ayda kaç adet çıktığı sorusu, makine sorusundan önce gelir.
-
-      Promosyon tarafı bambaşka bir üretimdir. Termos, bardak, plaket ve telefon
-      kılıfı gibi rijit ürünler UV flatbed tablasına dizilip doğrudan basılır;
-      kavisli ve düzensiz gövdeler ise tablaya oturmaz, onlara UV DTF kristal
-      etiket uygulanır. Her iki tarafta da maliyeti belirleyen şey baskı hızı
-      değildir: DTF adet başına maliyeti değil kurulum süresini sıfırlar,
-      süblimasyon hattının gerçek kapasitesini yazıcı değil kalender belirler ve
-      beyaz mürekkep hem en pahalı hem raf ömrü en kısa kalemdir. Kapasite
-      planını bu üç gerçeğin üzerine kurun.
+      Tekstilde makineyi kumaş seçer: pamuklu ve koyu kumaşa DTF, açık renk
+      polyestere süblimasyon.
     jobs:
-      - Pamuklu ve karışım tişörtlere DTF transfer baskı
-      - Koyu kumaşlarda beyaz alt katmanlı film transfer
-      - Polyester forma, eşofman ve sporcu kıyafeti süblimasyonu
-      - Bayrak, flama ve gergi kumaş (fabric frame) baskısı
-      - Kurumsal iş kıyafeti, önlük ve şapka baskısı
-      - Termos, bardak, telefon kılıfı ve plaket gibi promosyon ürünleri
-      - Çanta, deri aksesuar ve tekstil etiketi baskısı
-      - Kavisli promosyon ürünleri için UV DTF kristal etiket
+      - Pamuklu tişörte DTF transfer
+      - Koyu kumaşa beyaz alt katlı transfer
+      - Polyester forma ve eşofman
+      - Bayrak, flama ve gergi kumaş
+      - İş kıyafeti, önlük ve şapka
+      - Termos, bardak, telefon kılıfı
+      - Çanta, deri ve tekstil etiketi
+      - Kavisli ürüne kristal etiket
     faq:
       - q: DTF mi süblimasyon mu?
         a: >-
-          Cevabı kumaş veriyor, makine değil. Süblimasyon dispers boyayı
-          polyester lifinin içine sokar; genellikle %65 üzeri polyester ve açık
-          renk kumaş gerekir. Pamuklu bir tişörtte süblimasyon yavaş kalmaz, hiç
-          çalışmaz. DTF ise filme basılıp preslendiği için pamuklu, karışım ve
-          koyu kumaşta çalışır ve her işte beyaz alt katman taşır — bunun bedeli
-          süblimasyondaki kadar yumuşak olmayan bir tuşedir. İşinizin çoğu
-          pamuklu tişörtse DTF; çoğu polyester forma, bayrak ve gergi kumaşsa
-          süblimasyon.
+          Süblimasyon boyayı polyester lifine sokar; genellikle %65 üzeri
+          polyester ve açık renk kumaş ister, pamukta hiç çalışmaz. DTF pamuklu,
+          karışım ve koyu kumaşta çalışır, her işte beyaz alt kat taşır ve tuşesi
+          daha serttir.
       - q: "Hangi DTF ölçüsü, kaç kafa?"
         a: >-
-          Genişlik film boyunu, kafa sayısı hızı belirler. Katalogda 300, 420,
-          600 ve 800 mm baskı genişlikli DTF makineleri var: A301DTF tek
-          kafalı (F1080), 808 DTF MAX sekiz i3200-A1 kafalı. Toz serpme ve
-          fırın ayrı ünitedir; DTF Super föyü yazıcıyı toz serpme ve fiksaj
-          makinesiyle tek hat olarak veriyor. Günde kaç transfer
-          çıkaracağınızı yazın, ölçüyü ve kafa sayısını ona göre ayıralım.
+          Katalogda 300, 420, 600 ve 800 mm baskı genişlikli DTF var; A301DTF tek
+          kafalı (F1080), 808 DTF MAX sekiz i3200-A1 kafalı. Toz serpme ve fırın
+          ayrı ünitedir; günlük transfer sayınızı yazın, ölçüyü ona göre seçelim.
       - q: "Süblimasyon hattının kapasitesini ne belirler?"
         a: >-
-          Yazıcı değil, kalender. Yazıcının m²/sa değeri kâğıdın basılma
-          hızıdır; boya kumaşa kalenderde geçer ve kalın polyesterde bekleme
-          süresi uzar. Kalender ayrı bir makinedir ve bu katalogda yer
-          almıyor; yazıcıyla birlikte, tambur genişliği ve ısıtma yöntemiyle
-          konuşulur. Süblimasyon yazıcılarının föylerinde ortam ve güç bilgisi
-          var; kalenderin elektrik yükünü pano ve kablo kesitiyle birlikte
-          makineden önce planlayın.
-      - q: "DTF fırın dumanı ve havalandırma için ne gerekir?"
+          Yazıcı değil kalender: boya kumaşa kalenderde geçer. Kalender bu
+          katalogda yok; yazıcıyla birlikte konuşulur ve elektrik yükü önceden
+          planlanır.
+      - q: "DTF dumanı ve havalandırma için ne gerekir?"
         a: >-
-          Katalogda iki yağ dumanı filtresi var: AS50 (60 cm veya A3 toz
-          serpme için, 240 m³/sa, 0,13 kW) ve AS100 (toz serpme ve fiksaj
-          makineleri için, 660 m³/sa, 0,44 kW). Filtre kokuyu azaltır;
-          atölyenin havalandırması ayrı bir konudur ve kurulumdan önce yerinde
-          bakılır. Penceresiz kapalı bir alana DTF hattı kurmayın.
-      - q: "Promosyon ürünlerine baskı hangi makineyle yapılır?"
+          Katalogda iki duman filtresi var: AS50 (240 m³/sa, 0,13 kW) ve AS100
+          (660 m³/sa, 0,44 kW). Filtre kokuyu azaltır ama havalandırmanın yerini
+          tutmaz; penceresiz kapalı bir alana DTF hattı kurmayın.
+      - q: "Promosyon ürünlerine hangi makineyle basılır?"
         a: >-
-          Düz ve rijit ürünler (plaket, telefon kılıfı, ahşap kutu, cam levha)
-          UV düz tablaya dizilip doğrudan basılır; küçük tablalı modeller 900
-          × 600 mm civarındadır ve AJ-9060X serisi 180 mm yüksekliğe kadar
-          parça alır. Kavisli gövdeler (termos, bardak, şişe) tablaya oturmaz:
-          şişe ve silindir için AJ-360C silindir yazıcı var, ya da UV DTF ile
-          etiket basıp ürüne uygulanır. İkincisi tek adet için bile
-          mantıklıdır, çünkü etiket stoklanabilir.
+          Plaket, kılıf ve ahşap kutu gibi düz ürünler UV düz tablada basılır;
+          AJ-9060X serisi 180 mm yüksekliğe kadar parça alır. Termos, bardak ve
+          şişe için AJ-360C silindir yazıcı ya da UV DTF etiket kullanılır.
   en:
     name: "Textile & Promotional"
     kicker: Go from a single t-shirt to a production run
     intro: >-
-      In textiles the fabric picks the machine. Sublimation works only on
-      polyester and only on light colours; the dye enters the fibre, so there is
-      nothing to feel on the surface — but on a cotton t-shirt it does not work
-      at all, not slower but impossible. DTF is printed onto film and pressed,
-      so it handles cotton, blends and dark garments, at the cost of a white
-      underbase on every job. Neither does the other's work, and how many pieces of
-      which fabric you ship a month comes before which machine you buy.
-
-      Promotional work is a different production entirely. Rigid goods — flasks,
-      mugs, awards, phone cases — are laid out on a UV flatbed and printed
-      directly, while curved and irregular bodies never sit flat on a bed and
-      take a UV DTF crystal label instead. On both sides, what sets cost is not
-      print speed: DTF removes setup time rather than unit cost, the real
-      capacity of a sublimation line is set by the calender and not the printer,
-      and white is both the most expensive ink and the one with the shortest
-      shelf life. Build the capacity plan on those three facts.
+      In textiles the fabric picks the machine: DTF for cotton and dark
+      garments, sublimation for light polyester.
     jobs:
-      - DTF transfers onto cotton and blended t-shirts
-      - White-underbase film transfers for dark garments
-      - Sublimated polyester jerseys, tracksuits and sportswear
-      - Fabric flags, banners and tension-frame fabric graphics
-      - Corporate workwear, aprons and caps
-      - Promotional goods such as flasks, mugs, phone cases and awards
-      - Bags, leather accessories and textile labels
-      - UV DTF crystal labels for curved promotional items
+      - DTF transfers on cotton t-shirts
+      - White-underbase transfers for dark garments
+      - Polyester jerseys and tracksuits
+      - Flags, banners and tension-frame fabric
+      - Workwear, aprons and caps
+      - Flasks, mugs and phone cases
+      - Bags, leather and textile labels
+      - Crystal labels for curved items
     faq:
       - q: DTF or sublimation?
         a: >-
-          The fabric answers that, not the machine. Sublimation drives disperse
-          dye into the polyester fibre and generally needs at least 65 % polyester
-          and a light-coloured garment. On a cotton t-shirt sublimation is not
-          slow, it simply does not work. DTF is printed onto film and pressed, so
-          it runs on cotton, blends and dark fabric, and it carries a white
-          underbase on every job — the price of which is a hand feel that is never
-          as soft as sublimation. If most of your work is cotton t-shirts, DTF; if
-          most of it is polyester jerseys, flags and tension fabric, sublimation.
+          Sublimation puts dye into the polyester fibre; it generally needs over
+          65% polyester and a light fabric, and does not work on cotton at all.
+          DTF works on cotton, blends and dark fabric, carries a white underbase
+          on every job and feels stiffer.
       - q: "Which DTF width, and how many heads?"
         a: >-
-          Width sets the film size, head count sets the speed. The catalogue
-          has DTF printers at 300, 420, 600 and 800 mm print width: the
-          A301DTF has a single head (F1080), the 808 DTF MAX has eight
-          i3200-A1 heads. The powder shaker and oven are separate units; the
-          DTF Super sheet presents the printer as one line with the powder
-          shaker and fixing machine. Tell us how many transfers a day you need
-          and we will narrow the width and head count.
+          The catalogue has DTF printers at 300, 420, 600 and 800 mm print width;
+          the A301DTF has one head (F1080), the 808 DTF MAX eight i3200-A1 heads.
+          Powder shaker and oven are separate units; tell us your daily
+          transfers and we will pick the size with you.
       - q: "What sets the capacity of a sublimation line?"
         a: >-
-          The calender, not the printer. The printer's m²/h is how fast the
-          paper is printed; the dye moves into the fabric in the calender, and
-          thick polyester needs longer dwell time. A calender is a separate
-          machine and is not in this catalogue; it is discussed together with
-          the printer, by drum width and heating method. The printer sheets
-          give power and operating environment; plan the calender's electrical
-          load, panel and cable section before the machine arrives.
+          The calender, not the printer: the dye moves into the fabric in the
+          calender. The calender is not in this catalogue; it is discussed with
+          the printer and its electrical load planned in advance.
       - q: "What do DTF fumes and ventilation need?"
         a: >-
-          The catalogue has two oil-fume filters: the AS50 (for 60 cm or A3
-          powder shakers, 240 m³/h, 0.13 kW) and the AS100 (for powder shakers
-          and colour fixing machines, 660 m³/h, 0.44 kW). A filter reduces the
-          smell; the workshop's ventilation is a separate matter and is
-          checked on site before installation. Do not set up a DTF line in a
-          closed room without a window.
+          The catalogue has two fume filters: AS50 (240 m³/h, 0.13 kW) and AS100
+          (660 m³/h, 0.44 kW). A filter cuts the smell but does not replace
+          ventilation; do not set up a DTF line in a closed room with no window.
       - q: "Which machine prints promotional goods?"
         a: >-
-          Flat, rigid goods (plaques, phone cases, wooden boxes, glass sheet)
-          are laid out on a UV flatbed and printed directly; the small beds
-          are around 900 × 600 mm and the AJ-9060X series takes parts up to
-          180 mm high. Curved bodies (flasks, mugs, bottles) do not sit flat:
-          for bottles and cylinders there is the AJ-360C cylinder printer, or
-          you print a UV DTF label and apply it to the product. The second
-          makes sense even for a single piece, because a label can be stocked.
+          Flat items such as plaques, cases and wooden boxes go on a UV flatbed;
+          the AJ-9060X series takes parts up to 180 mm high. For flasks, mugs and
+          bottles there is the AJ-360C cylinder printer, or a UV DTF label.

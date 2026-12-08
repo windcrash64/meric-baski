@@ -63,7 +63,7 @@ const cards = products
 const cm = (w: number) => (w / 10).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 0 });
 ---
 
-<div class="chooser" data-chooser>
+<div class="chooser" data-chooser data-pagefind-ignore="all">
   <form class="chooser__q" data-chooser-form>
     <fieldset>
       <legend><span class="chooser__n mono">1</span>{tr ? 'Ne basacaksınız?' : 'What will you print?'}</legend>

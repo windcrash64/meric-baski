@@ -175,8 +175,8 @@ export const UI = {
   email: { tr: 'E-posta', en: 'E-mail' },
   allRightsReserved: { tr: 'Tüm hakları saklıdır.', en: 'All rights reserved.' },
   imageCredits: {
-    tr: 'Görseller: Pexels ve Unsplash katkıda bulunanları. Makine fotoğrafları üreticilerin ürün föylerinden alınmıştır.',
-    en: 'Photography: Pexels and Unsplash contributors. Machine photos are taken from the makers’ product sheets.',
+    tr: 'Makine fotoğrafları üreticilerin ürün föylerinden alınmıştır. Boyut çizimleri föydeki ölçülerden çizilmiştir.',
+    en: 'Machine photos are taken from the makers’ product sheets. Size drawings are drawn from the sheets’ dimensions.',
   },
   quickLinks: { tr: 'Hızlı Erişim', en: 'Quick links' },
   support: { tr: 'Destek', en: 'Support' },

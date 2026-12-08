@@ -3,8 +3,8 @@
  * Legal document template — KVKK aydınlatma metni, çerez politikası,
  * kullanım koşulları.
  *
- * One column at the reading measure, one revision date hanging in the label
- * column, numbered sections, nothing else. A legal text is read for what it
+ * One column at the reading measure, the revision date under the title,
+ * numbered sections, nothing else. A legal text is read for what it
  * says; every ornament on the page competes with that.
  *
  * These three documents sit outside the cyan/magenta/yellow wayfinding
@@ -62,17 +62,12 @@ const revised = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', {
       <Breadcrumb locale={locale} crumbs={[{ label: title }]} />
     </div>
 
-    <div class="shell grid legal">
-      <div class="section__label">
-        <p class="eyebrow">{tr ? 'YASAL' : 'LEGAL'}</p>
-        <p class="legal__revision mono">
-          <span>{t('lastUpdated', locale)}</span>
-          <time datetime={updated}>{revised}</time>
-        </p>
-      </div>
-
-      <div class="section__body legal__doc">
+    <div class="shell legal">
+      <div class="legal__doc">
         <h1>{title}</h1>
+        <p class="legal__revision">
+          {t('lastUpdated', locale)}: <time datetime={updated}>{revised}</time>
+        </p>
         <div class="rule rule--accent legal__mark reveal" aria-hidden="true"></div>
         {lede && <p class="lead">{lede}</p>}
         <div class="prose"><slot /></div>
@@ -81,16 +76,15 @@ const revised = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', {
   </div>
 
   <section class="section section--tight" data-ground="ink" data-accent="cyan">
-    <div class="shell grid">
-      <div class="section__label">
-        <p class="eyebrow">{tr ? 'İLETİŞİM' : 'CONTACT'}</p>
-      </div>
-      <div class="section__body">
-        <h2 class="legal__foot-h">
-          {tr
-            ? 'Bu metinle ilgili bir sorunuz varsa yazın; aynı iş günü içinde dönüyoruz.'
-            : 'If you have a question about this document, write to us — we answer the same business day.'}
-        </h2>
+    <div class="shell">
+      <div>
+        <header class="sh">
+          <h2 class="sh__title legal__foot-h">
+            {tr
+              ? 'Bu metinle ilgili bir sorunuz varsa bize yazın.'
+              : 'If you have a question about this document, write to us.'}
+          </h2>
+        </header>
         <div class="cluster legal__contact">
           <a class="link link--accent" href={`mailto:${SITE.contact.email.general}`}>
             {SITE.contact.email.general}
@@ -122,26 +116,23 @@ const revised = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', {
     padding-block-end: var(--section-pad);
   }
 
-  .legal__revision {
-    display: grid;
-    gap: var(--sp-1);
-    margin-block-start: var(--sp-5);
-    font-size: var(--step--2);
-    line-height: 1.4;
-    color: var(--on-ground-muted);
-  }
-
-  .legal__revision span {
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .legal__revision time {
-    color: var(--on-ground);
+  .legal__doc {
+    max-width: var(--measure);
   }
 
   .legal__doc h1 {
     max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .legal__revision {
+    margin-block-start: var(--sp-4);
+    font-size: var(--step--1);
+    color: var(--on-ground-muted);
+  }
+
+  .legal__revision time {
+    color: var(--on-ground);
   }
 
   /* The single accent on a light ground: 64 px of cyan, drawn in on reveal. */
@@ -288,14 +279,12 @@ const revised = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', {
      -------------------------------------------------------------------- */
 
   .legal__foot-h {
-    font-size: var(--step-2);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    max-width: 30ch;
+    font-size: var(--step-3);
+    max-width: 24ch;
   }
 
   .legal__contact {
-    margin-block-start: var(--sp-6);
+    margin-block-start: 0;
     --cluster-gap: var(--sp-6);
     font-size: var(--step--1);
     font-weight: 500;
