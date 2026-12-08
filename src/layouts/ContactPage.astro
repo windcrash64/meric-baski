@@ -100,8 +100,8 @@ const DEPARTMENTS = [
     role: tr ? 'Satış' : 'Sales',
     mail: SITE.contact.email.sales,
     note: tr
-      ? 'Makine seçimi, fiyat teklifi, demo randevusu, ikinci el takas.'
-      : 'Machine selection, pricing, demo appointments, trade-ins.',
+      ? 'Makine seçimi ve fiyat teklifi.'
+      : 'Machine selection and quotes.',
   },
   {
     role: tr ? 'Teknik Servis' : 'Technical Service',
@@ -114,8 +114,8 @@ const DEPARTMENTS = [
     role: tr ? 'Sarf Sipariş' : 'Supplies',
     mail: SITE.contact.email.supplies,
     note: tr
-      ? 'Mürekkep, transfer filmi, sıcak eriyik toz, temizlik kimyasalları ve Türkçe GBF talepleri.'
-      : 'Ink, transfer film, hot-melt powder, cleaning chemicals and Turkish safety data sheets.',
+      ? 'Mürekkep, film, toz ve diğer sarf siparişleri.'
+      : 'Ink, film, powder and other consumables orders.',
   },
   {
     role: tr ? 'Muhasebe' : 'Accounts',
@@ -188,12 +188,12 @@ const NEXT_STEPS = tr
   ? [
       { n: '01', b: 'Talebinizi okuyup satışla mı servisle mi ilgili olduğuna bakıyoruz.' },
       { n: '02', b: 'Sizi telefonla arıyoruz. Yazdığınız malzemeye ve hacme önceden bakmış oluyoruz.' },
-      { n: '03', b: 'Teklif e-postayla, kalem kalem gelir. Makineyi çalışırken görmek isterseniz aynı görüşmede randevu konuşuruz.' },
+      { n: '03', b: 'Teklif e-postayla, kalem kalem gelir.' },
     ]
   : [
       { n: '01', b: 'We read your request and see whether it is for sales or for service.' },
       { n: '02', b: 'We call you, having already looked at the material and volume you described.' },
-      { n: '03', b: 'The quote comes by e-mail, line by line. If you want to see the machine running, we arrange a visit on the same call.' },
+      { n: '03', b: 'The quote comes by e-mail, line by line.' },
     ];
 
 const FAMILY_KEYS = Object.keys(FAMILY_ROUTE) as Array<keyof typeof FAMILY_ROUTE>;
@@ -233,8 +233,8 @@ const META = {
       ? 'Teklif Al — Dijital Baskı Makinesi Fiyat Teklifi | Maven'
       : 'Request a Quote — Digital Printing Machine Pricing | Maven',
     description: tr
-      ? 'Teklif; makine, mürekkep başlangıç seti, kurulum ve eğitim ayrı satırlar hâlinde hazırlanır. Bastığınız malzeme ve günlük hacim bilgisi, yapılandırmanın belirlenmesi için gereklidir.'
-      : 'A quote itemises the machine, starter ink set, installation and training on separate lines. The material printed and the daily volume are what determine the configuration.',
+      ? 'Teklifte makine, mürekkep başlangıç seti, kurulum ve eğitim ayrı satırlarda yazılır. Ne bastığınızı ve günlük hacminizi yazın.'
+      : 'A quote lists the machine, starter ink set, installation and training on separate lines. Tell us what you print and your daily volume.',
   },
   thanks: {
     routeKey: 'thanks' as RouteKey,
@@ -420,8 +420,8 @@ const schema = variant === 'contact'
               <p class="loc__geo mono">{address.geo.lat}, {address.geo.lng}</p>
               <p class="loc__note muted">
                 {tr
-                  ? 'Gelmeden önce arayın. Kendi dosyanızla ve kendi malzemenizle deneme baskısı için randevu alıyoruz.'
-                  : 'Call before you come. A test print with your own file and your own material needs an appointment.'}
+                  ? 'Gelmeden önce arayın.'
+                  : 'Call before you come.'}
               </p>
               <p>
                 <a class="btn btn--outline" href={address.mapsUrl} target="_blank" rel="noopener">

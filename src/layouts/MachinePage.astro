@@ -87,8 +87,8 @@ const title = `${name} — ${familyName} | Maven`;
 const description = (() => {
   const facts = metrics.slice(0, 3).map((m) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`).join(', ');
   return tr
-    ? `${p.model}${facts ? `: ${facts}` : ''}. Teknik özellikler, neye bastığı ve teklif için iletişim.`
-    : `${p.model}${facts ? `: ${facts}` : ''}. Specifications, what it prints on, and how to ask for a quote.`;
+    ? `${p.model}${facts ? `: ${facts}` : ''}. Ölçüler, teknik özellikler ve basılan malzemeler; teklif için yazın.`
+    : `${p.model}${facts ? `: ${facts}` : ''}. Sizes, specifications and materials; write to us for a quote.`;
 })();
 
 const productSchema = {

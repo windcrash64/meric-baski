@@ -18,7 +18,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 import { SITE, type Locale } from '../config/site';
-import { live, path, type RouteKey } from '../i18n/routes';
+import { path, type RouteKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { SUBSTRATES, type SubstrateKey } from '../i18n/specs';
 import { FAMILY_SHORT } from '../i18n/families';
@@ -112,7 +112,7 @@ const COPY = {
     tipsH: 'Bilmeniz gerekenler',
     closeH: 'Ne bastığınızı yazın, makineyi birlikte seçelim.',
     closeP: 'Ürününüzü, aylık adedinizi ve malzemenizi yazın; size uyan makineyi ve mürekkebi birlikte konuşalım.',
-    sample: 'Numune isteyin',
+    sample: 'Teklif isteyin',
   },
   en: {
     hubH1: 'Applications',
@@ -128,7 +128,7 @@ const COPY = {
     tipsH: 'Good to know',
     closeH: 'Tell us what you print and we will choose the machine together.',
     closeP: 'Write your product, monthly volume and material, and we will talk through the machine and ink that fit.',
-    sample: 'Ask for a sample',
+    sample: 'Request a quote',
   },
 } as const;
 
@@ -171,8 +171,8 @@ const title = app
 
 const description = app
   ? (tr
-      ? `${heading} işleri: ${appMachines.length} makine, ${appInks.length} mürekkep türü, ${appSubstrates.length} malzeme. Hangi işin hangi makineyle basıldığı.`
-      : `${heading}: ${appMachines.length} machines, ${appInks.length} ink types, ${appSubstrates.length} materials. Which job runs on which machine.`)
+      ? `${heading}: ${appMachines.length} makine, ${appInks.length} mürekkep türü, ${appSubstrates.length} malzeme. Hangi işin hangi makineyle basıldığı, üreticinin föyünden.`
+      : `${heading}: ${appMachines.length} machines, ${appInks.length} ink types, ${appSubstrates.length} materials. Which job runs on which machine, from the maker's sheets.`)
   : (tr
       ? 'Reklam ve tabela, ambalaj ve etiket, mobilya, cam ve metal, tekstil, araç giydirme. Altı sektör; her biri için makine, mürekkep ve malzeme eşleşmesi.'
       : 'Signage, packaging and labels, furniture, glass and metal, textile, vehicle graphics. Six sectors, each matched to machines, inks and materials.');
@@ -327,7 +327,7 @@ const schema = app
         <div class="shell">
           <header class="sh">
             <h2 class="sh__title" id="bilgi">{c.tipsH}</h2>
-            <a class="sh__more" href={path(live('samples') ?? 'quote', locale)}>{c.sample} <span aria-hidden="true">→</span></a>
+            <a class="sh__more" href={path('quote', locale)}>{c.sample} <span aria-hidden="true">→</span></a>
           </header>
           <ul class="tips" role="list">
             {copy!.faq.slice(0, 5).map((f) => (

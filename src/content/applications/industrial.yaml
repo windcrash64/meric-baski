@@ -2,54 +2,12 @@ key: industrial
 order: 40
 accent: cyan
 
-hero:
-  src: /img/applications/industrial/hero.jpg
-  kind: application
-  alt:
-    tr: Vakumlu tabla üzerindeki büyük cam panelin üzerinden geçen baskı arabası
-    en: Printhead carriage travelling over a large glass panel held on a vacuum bed
-
-gallery:
-  - src: /img/applications/industrial/mimari-cam.jpg
-    kind: application
-    alt: { tr: Ofis bölmesi olarak kurulmuş buzlu desenli cam panelin arkasında toplantı masası, en: Frosted patterned glass partition in an office with a meeting table behind it }
-    caption: { tr: UV Cam Bölme Baskı, en: UV printed glass partition }
-  - src: /img/applications/industrial/makine-etiketi.jpg
-    kind: application
-    alt: { tr: Makine gövdesine vidalanmış alüminyum tip levhasında seri numarası ve uyarı simgeleri, en: Aluminium nameplate screwed to a machine body showing a serial number and warning symbols }
-    caption: { tr: Metal Etiket UV Baskı, en: UV printed metal nameplate }
-  - src: /img/applications/industrial/kontrol-paneli.jpg
-    kind: application
-    alt: { tr: Polikarbon membran ön panelde tuş alanları ve simgeler ters yüzden basılmış, en: Polycarbonate membrane fascia with key areas and icons printed on the reverse face }
-    caption: { tr: UV Kontrol Paneli Baskı, en: UV printed control panel overlay }
-  - src: /img/applications/industrial/anodize-plaket.jpg
-    kind: application
-    alt: { tr: Tezgâhta sıralanmış anodize alüminyum künyelerden biri eldivenli elle kaldırılıyor, en: One of a row of anodised aluminium tags being lifted from the bench with a gloved hand }
-    caption: { tr: Anodize Alüminyum UV Baskı, en: UV printed anodised aluminium }
-  - src: /img/applications/industrial/seramik-karo.jpg
-    kind: application
-    alt: { tr: Duvara dizilmiş desenli seramik karoların yanında henüz basılmamış bir karo duruyor, en: Patterned ceramic tiles set on a wall next to one tile still unprinted }
-    caption: { tr: UV Seramik Karo Baskı, en: UV printed ceramic tile }
-  - src: /img/applications/industrial/pano-etiket.jpg
-    kind: application
-    alt: { tr: Elektrik panosunun iç kapağına yapıştırılmış bağlantı şeması ve ikaz etiketleri, en: Wiring diagram and hazard labels applied to the inner door of an electrical panel }
-    caption: { tr: UV Uyarı Etiketi Baskı, en: UV printed warning label }
-  - src: /img/applications/industrial/yapisma-testi.jpg
-    kind: detail
-    alt: { tr: Basılı cam numune üzerinde çapraz kesilmiş alandan yapışkan bandın kaldırılması, en: Adhesive tape being lifted from a cross-hatched area on a printed glass sample }
-    caption: { tr: ISO 2409 Çapraz Kesme Testi, en: ISO 2409 cross-cut test }
-  - src: /img/applications/industrial/uvdtf-parca.jpg
-    kind: application
-    alt: { tr: Kavisli metal bir gövdeye elle bastırılan kabartmalı kristal etiket, en: Raised crystal label being pressed by hand onto a curved metal body }
-    caption: { tr: UV DTF Kristal Etiket, en: UV DTF crystal label }
-
 families: [uv-flatbed, uv-dtf, specialty]
 substrates: [glass, metal, ceramic, acrylic, polycarb, alucomp, wood, mdf, pvc, film]
 
 i18n:
   tr:
     name: Cam, Metal ve Endüstriyel
-    kicker: Sert yüzeye doğrudan basın
     intro: >-
       Cam, metal ve seramikte asıl sorun baskı değil yapışmadır; düz parça UV
       düz tablada, kavisli parça UV DTF etiketle basılır.
@@ -71,10 +29,10 @@ i18n:
           saat bekleyin ve ISO 2409 çapraz kesme testi yapın.
       - q: "Bu işler için hangi makine gerekir?"
         a: >-
-          Düz parça için UV düz tabla: föylerde malzeme kalınlığı 1–100 mm
-          (AJ-2513 UV, AJ-3220, IF ve FG serileri) ya da 180 mm'ye kadar (A-6090
-          UV, AJ-9060X serisi). Şişe ve silindirik parça için AJ-360C silindir
-          yazıcı var, ya da UV DTF ile etiket basıp ürüne uygularsınız.
+          Düz parça için UV düz tabla: föylerde malzeme kalınlığı 100 mm'ye
+          kadar (AJ-2513 UV, AJ-3220, IF ve FG serileri), A-6090 UV ve AJ-9060X
+          serisinde 180 mm'ye kadar. Şişe ve silindirik parça için AJ-360C
+          silindirik baskı makinesi var, ya da UV DTF ile etiket basıp ürüne uygularsınız.
       - q: Mimari camda baskı hangi yüze yapılır?
         a: >-
           Genelde arka yüze, önce renk sonra kapatıcı beyaz olarak. Temperleme
@@ -91,7 +49,6 @@ i18n:
           ölçüm olmadan tutmaz. Mürekkep partisi değiştiğinde yeniden ölçün.
   en:
     name: "Glass, Metal & Industrial"
-    kicker: Print straight onto the hard surface
     intro: >-
       On glass, metal and ceramic the real problem is adhesion, not printing;
       flat parts go on a UV flatbed, curved parts get a UV DTF label.
@@ -113,9 +70,9 @@ i18n:
           wait 24 hours and run an ISO 2409 cross-hatch test.
       - q: "Which machine do these jobs need?"
         a: >-
-          For flat parts a UV flatbed: the sheets give media thickness as 1–100
-          mm (AJ-2513 UV, AJ-3220, IF and FG series) or up to 180 mm (A-6090 UV,
-          AJ-9060X series). For bottles and cylinders there is the AJ-360C
+          For flat parts a UV flatbed: the sheets give media thickness up to 100
+          mm (AJ-2513 UV, AJ-3220, IF and FG series) and up to 180 mm on the
+          A-6090 UV and AJ-9060X series. For bottles and cylinders there is the AJ-360C
           cylinder printer, or you print a UV DTF label and apply it.
       - q: Which face of architectural glass is printed?
         a: >-

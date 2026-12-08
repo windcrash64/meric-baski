@@ -59,8 +59,8 @@ const skipped = families.flatMap((f) => f.products).filter((p) => p.scope !== 'p
 const heading = tr ? 'Makine karşılaştırması' : 'Machine comparison';
 const title = tr ? 'Makine Karşılaştırma Tablosu | Maven' : 'Machine Comparison Table | Maven';
 const description = tr
-  ? 'Aynı ailedeki makineler yan yana: baskı boyutu, kafa, renk, hız, mürekkep. Değerler üreticinin teknik föyünden.'
-  : 'Machines of the same family side by side: print size, heads, colours, speed, ink. Values from the maker\'s technical sheet.';
+  ? 'Aynı ailedeki makineler yan yana: baskı boyutu, baskı kafası, renk sayısı, hız ve mürekkep. Değerler üreticinin teknik föyünden; teklif için yazın.'
+  : 'Machines of the same family side by side: print size, printhead, colour count, speed and ink. Values come from the maker\'s technical sheet; ask us for a quote.';
 ---
 
 <Base locale={locale} title={title} description={description} routeKey="machines.compare">

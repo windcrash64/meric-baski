@@ -2,54 +2,12 @@ key: interior
 order: 30
 accent: cyan
 
-hero:
-  src: /img/applications/interior/hero.jpg
-  kind: application
-  alt:
-    tr: Baskılı panel kaplamalı bir otel lobisi duvarı ve önündeki oturma grubu
-    en: Hotel lobby wall clad in printed panels with a seating group in front of it
-
-gallery:
-  - src: /img/applications/interior/mdf-dolap-kapagi.jpg
-    kind: application
-    alt: { tr: Baskılı MDF dolap kapakları montaj öncesi sehpada dizili, en: Printed MDF cabinet doors stacked on a trestle before assembly }
-    caption: { tr: UV MDF Dolap Kapağı Baskı, en: UV printed MDF cabinet door }
-  - src: /img/applications/interior/cam-tezgah-arasi.jpg
-    kind: application
-    alt: { tr: Mutfakta ocak arkasına monte edilmiş baskılı cam panel, en: Printed glass panel installed behind a kitchen hob }
-    caption: { tr: UV Cam Tezgah Arası Baskı, en: UV printed glass splashback }
-  - src: /img/applications/interior/duvar-kaplamasi.jpg
-    kind: application
-    alt: { tr: Otel koridorunda duvara uygulanan baskılı kaplama şeritleri, en: Printed wallcovering drops being hung along a hotel corridor }
-    caption: { tr: Duvar Kaplaması Eko Solvent Baskı, en: Eco-solvent printed wallcovering }
-  - src: /img/applications/interior/akustik-panel.jpg
-    kind: application
-    alt: { tr: Toplantı odası duvarındaki baskılı akustik paneller, en: Printed acoustic panels on a meeting-room wall }
-    caption: { tr: Akustik Panel UV Baskı, en: UV printed acoustic panel }
-  - src: /img/applications/interior/pleksi-panel.jpg
-    kind: application
-    alt: { tr: Arkadan aydınlatmalı pleksi dekoratif bölme paneli, en: Backlit acrylic decorative screen }
-    caption: { tr: Pleksi Dekoratif Panel UV Baskı, en: UV printed acrylic panel }
-  - src: /img/applications/interior/kanvas-tablo.jpg
-    kind: application
-    alt: { tr: Şasiye gerilmiş kanvas baskılar atölye duvarında asılı, en: Canvas prints stretched over frames and hung on a workshop wall }
-    caption: { tr: Kanvas Tablo Eko Solvent Baskı, en: Eco-solvent printed stretched canvas }
-  - src: /img/applications/interior/kapi-paneli.jpg
-    kind: application
-    alt: { tr: Ahşap doku basılmış iç kapı kanadı menteşelenirken, en: Interior door leaf with printed wood grain being hung on its hinges }
-    caption: { tr: UV Kapı Paneli Baskı, en: UV printed door panel }
-  - src: /img/applications/interior/magaza-dekor-paneli.jpg
-    kind: application
-    alt: { tr: Mağaza içi duvarı kaplayan baskılı alüminyum kompozit paneller, en: Printed aluminium composite panels lining a retail interior wall }
-    caption: { tr: Alüminyum Kompozit İç Mekân Paneli UV Baskı, en: UV printed aluminium composite interior panel }
-
 families: [uv-flatbed, uv-hybrid, specialty]
 substrates: [mdf, wood, glass, acrylic, polycarb, alucomp, pvc, metal, wallpaper, canvas]
 
 i18n:
   tr:
     name: Mobilya ve Dekorasyon
-    kicker: Mekânı yüzeyden kurun
     intro: >-
       Dolap kapağı, cam ve panel UV düz tablada, duvar kaplaması ve kanvas
       rulo makinesinde basılır.
@@ -93,7 +51,6 @@ i18n:
           akustik hesabı yapan kişiye onaylatın.
   en:
     name: Furniture & Interiors
-    kicker: Build the room from its surfaces
     intro: >-
       Cabinet doors, glass and panels are printed on a UV flatbed;
       wallcovering and canvas on a roll printer.

@@ -48,7 +48,7 @@ const DOES: Array<{ h: string; b: string }> = tr
       },
       {
         h: 'Bakım',
-        b: 'Bakımı makinenin ne kadar çalıştığına göre birlikte planlıyoruz. Kafa, kayış, encoder ve filtreler kontrol edilir.',
+        b: 'Bakımı makinenin ne kadar çalıştığına göre birlikte planlıyoruz. Kafaya, kayışa, encoder\'a ve filtrelere bakıyoruz.',
       },
       {
         h: 'Yedek parça',
@@ -70,7 +70,7 @@ const DOES: Array<{ h: string; b: string }> = tr
       },
       {
         h: 'Maintenance',
-        b: 'We plan maintenance with you around how hard the machine runs. Heads, belts, encoder and filters are checked.',
+        b: 'We plan maintenance with you around how hard the machine runs. We check the heads, belts, encoder and filters.',
       },
       {
         h: 'Spare parts',
@@ -95,7 +95,7 @@ const FAQ: Array<{ q: string; a: string }> = tr
       },
       {
         q: 'Beyaz mürekkep dipte çöküyor, beyaz soluk basıyor.',
-        a: 'Beyaz mürekkep titanyum dioksit pigment taşır; yoğunluğu diğer renklerin yaklaşık iki katıdır ve hareketsiz kalırsa bir iki gün içinde çöker. Beyaz sirkülasyonlu makinelerde makineyi tamamen kapatmayın, sirkülasyon modunda bırakın. Sirkülasyonsuz sistemlerde her sabah beyaz kanalı 10 dakika devirdirin ve şişeyi ters çevirerek karıştırın; çalkalamak köpük yapar, ters çevirmek yapmaz. Çökelme başlamışsa filtre ile damperi değiştirin ve hattı flush ile yıkayın — sadece şişeyi karıştırmak hatta çökmüş pigmenti geri getirmez. Beyazın raf ömrü diğer renklerden kısadır; altı aydan eski beyaz kullanmayın.',
+        a: 'Beyaz mürekkep titanyum dioksit pigment taşır; yoğunluğu diğer renklerin yaklaşık iki katıdır ve hareketsiz kalırsa bir iki gün içinde çöker. Beyaz sirkülasyonlu makinelerde makineyi tamamen kapatmayın, sirkülasyon modunda bırakın. Sirkülasyonsuz sistemlerde her sabah beyaz kanalı 10 dakika devirdirin ve şişeyi ters çevirerek karıştırın; çalkalamak köpük yapar, ters çevirmek yapmaz. Çökelme başlamışsa filtre ile damperi değiştirin ve hattı flush ile yıkayın — sadece şişeyi karıştırmak hatta çökmüş pigmenti geri getirmez. Beyazın raf ömrü diğer renklerden kısadır; mürekkep üreticisinin yazdığı son kullanma tarihine uyun.',
       },
       {
         q: 'Encoder hatası veriyor, kafa arabası sarsılıyor ve konum kayıyor.',
@@ -129,7 +129,7 @@ const FAQ: Array<{ q: string; a: string }> = tr
       },
       {
         q: 'White ink settles in the bottle and prints weak.',
-        a: 'White ink carries titanium dioxide pigment at roughly twice the density of the other colours, and it settles within a day or two if it stands still. On machines with white circulation, do not switch the machine off — leave it in circulation mode. Without circulation, run the white channel for ten minutes every morning and mix the bottle by inverting it; shaking makes foam, inverting does not. Once settling has started, change the filter and damper and flush the line — mixing the bottle alone will not bring pigment back out of the line. White has a shorter shelf life than the other colours; do not use white older than six months.',
+        a: 'White ink carries titanium dioxide pigment at roughly twice the density of the other colours, and it settles within a day or two if it stands still. On machines with white circulation, do not switch the machine off — leave it in circulation mode. Without circulation, run the white channel for ten minutes every morning and mix the bottle by inverting it; shaking makes foam, inverting does not. Once settling has started, change the filter and damper and flush the line — mixing the bottle alone will not bring pigment back out of the line. White has a shorter shelf life than the other colours; follow the date on the maker\'s label.',
       },
       {
         q: 'Encoder error: the carriage judders and the position drifts.',
@@ -154,8 +154,8 @@ const FAQ: Array<{ q: string; a: string }> = tr
     ];
 
 const title = tr
-  ? 'Teknik Servis — Kurulum, Eğitim, Bakım ve Arıza Desteği | Maven'
-  : 'Technical Service — Installation, Training, Maintenance, Fault Support | Maven';
+  ? 'Teknik Servis: Kurulum, Bakım, Arıza Desteği | Maven'
+  : 'Technical Service: Installation and Fault Support | Maven';
 const description = tr
   ? 'Dijital baskı makinelerinde kurulum, ilk eğitim, bakım, yedek parça ve uzaktan arıza desteği. Sık görülen sekiz arıza için adım adım genel rehber.'
   : 'Installation, first training, maintenance, spare parts and remote fault support for digital printing machines. A step-by-step general guide to eight common faults.';

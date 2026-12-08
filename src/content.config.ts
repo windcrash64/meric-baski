@@ -39,8 +39,6 @@ const applications = defineCollection({
     key: z.enum(['signage', 'packaging', 'interior', 'industrial', 'textile', 'vehicle']),
     order: z.number(),
     accent: z.enum(['cyan', 'magenta', 'yellow']).default('cyan'),
-    hero: mediaRef,
-    gallery: z.array(mediaRef).default([]),
     /** Catalogue family ids (catalogue/families.json) that do this work. Checked at build. */
     families: z.array(z.string()).min(1),
     substrates: z.array(z.string()).default([]),
@@ -54,8 +52,6 @@ const applications = defineCollection({
 function applicationProse() {
   return z.object({
     name: z.string(),
-    /** An action phrase, not a noun: "Şehirde görün". */
-    kicker: z.string(),
     intro: z.string(),
     jobs: z.array(z.string()).min(3),
     faq: faq.min(2),

@@ -2,54 +2,12 @@ key: vehicle
 order: 60
 accent: cyan
 
-hero:
-  src: /img/applications/vehicle/hero.jpg
-  kind: application
-  alt:
-    tr: Tam kaplanmış bir ticari minibüsün yan yüzeyi atölye önünde
-    en: Side of a fully wrapped commercial van standing outside a workshop
-
-gallery:
-  - src: /img/applications/vehicle/filo-kaplama.jpg
-    kind: application
-    alt: { tr: Aynı grafikle kaplanmış üç ticari araç yan yana park etmiş, en: Three commercial vehicles wrapped in the same graphic parked side by side }
-    caption: { tr: Araç Folyosu Eko Solvent Baskı, en: Eco-solvent printed vehicle vinyl }
-  - src: /img/applications/vehicle/kaput-uygulama.jpg
-    kind: application
-    alt: { tr: Uygulamacı ısı tabancasıyla kaput üzerindeki folyoyu bastırıyor, en: Installer working printed film onto a bonnet with a heat gun }
-    caption: { tr: Döküm Folyo Kaput Uygulaması, en: Cast film applied to a bonnet }
-  - src: /img/applications/vehicle/one-way-vision.jpg
-    kind: application
-    alt: { tr: Arka cama uygulanmış delikli folyonun dışarıdan ve içeriden görünümü, en: Perforated window film on a rear window seen from outside and inside }
-    caption: { tr: One Way Vision Cam Folyo Baskı, en: One-way vision window film }
-  - src: /img/applications/vehicle/dorse-brandasi.jpg
-    kind: application
-    alt: { tr: Otoyolda ilerleyen bir tırın baskılı yan perde brandası, en: Printed curtain-side tarpaulin on a truck travelling on a motorway }
-    caption: { tr: Dorse Brandası Solvent Baskı, en: Solvent printed curtain-side tarpaulin }
-  - src: /img/applications/vehicle/kontur-kesim.jpg
-    kind: application
-    alt: { tr: Basılı folyodan kesilmiş logo ve yazıların atık folyosu alınıyor, en: Waste vinyl being weeded from contour-cut logos and lettering }
-    caption: { tr: Folyo Kontur Kesim, en: Vinyl contour cutting }
-  - src: /img/applications/vehicle/manyetik-levha.jpg
-    kind: application
-    alt: { tr: Bir kapı paneline yerleştirilen sökülebilir manyetik reklam levhası, en: Removable magnetic advertising panel being placed on a vehicle door }
-    caption: { tr: Manyetik Levha Baskı, en: Printed magnetic panel }
-  - src: /img/applications/vehicle/otobus-kampanya.jpg
-    kind: application
-    alt: { tr: Şehir içi bir otobüsün tamamını kaplayan kampanya grafiği, en: Campaign graphic covering the full side of a city bus }
-    caption: { tr: Toplu Taşıma Araç Giydirme, en: Public-transport vehicle wrap }
-  - src: /img/applications/vehicle/tekne-grafik.jpg
-    kind: application
-    alt: { tr: Marinada bir teknenin bordasına uygulanmış isim ve şerit grafiği, en: Name and stripe graphics applied to a boat hull in a marina }
-    caption: { tr: Tekne Bordası Folyo Baskı, en: Printed film on a boat hull }
-
 families: [eco-solvent, cutting-table]
 substrates: [vinyl, mesh, banner]
 
 i18n:
   tr:
     name: Araç Giydirme
-    kicker: Filoyu yolda çalıştırın
     intro: >-
       Araç kaplaması eko solvent rulo makinesinde basılır; sonucu makine kadar
       folyo ve laminasyon belirler.
@@ -89,7 +47,6 @@ i18n:
           önce ölçün.
   en:
     name: Vehicle Graphics
-    kicker: Put the fleet to work on the road
     intro: >-
       Vehicle wraps are printed on an eco-solvent roll printer; the film and the
       laminate decide the result as much as the machine.

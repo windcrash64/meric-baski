@@ -2,54 +2,12 @@ key: signage
 order: 10
 accent: cyan
 
-hero:
-  src: /img/applications/signage/hero.jpg
-  kind: application
-  alt:
-    tr: Gece aydınlatılmış bir cadde cephesinde kutu harf tabela ve ışıklı pano
-    en: Illuminated channel letters and a lightbox fascia on a street frontage at night
-
-gallery:
-  - src: /img/applications/signage/pleksi-kutu-harf.jpg
-    kind: application
-    alt: { tr: Pleksi kutu harflerin ön yüzeyleri montaj öncesi tezgâhta sıralanmış, en: Acrylic channel-letter faces laid out on a bench before assembly }
-    caption: { tr: UV Pleksi Kutu Harf Baskı, en: UV printed acrylic channel letters }
-  - src: /img/applications/signage/alucomp-cephe.jpg
-    kind: application
-    alt: { tr: Bir bina cephesine monte edilmiş baskılı alüminyum kompozit panolar, en: Printed aluminium composite panels mounted across a building facade }
-    caption: { tr: Alüminyum Kompozit Levha UV Baskı, en: UV printed aluminium composite panel }
-  - src: /img/applications/signage/totem.jpg
-    kind: application
-    alt: { tr: Otopark girişinde çift yüzlü aydınlatmalı totem direği, en: Double-sided illuminated pylon sign at a car-park entrance }
-    caption: { tr: UV Totem Yüzeyi Baskı, en: UV printed pylon sign face }
-  - src: /img/applications/signage/vitrin-cam.jpg
-    kind: application
-    alt: { tr: Mağaza vitrin camına uygulanmış kumlama görünümlü kısmi grafik, en: Frosted-effect partial graphic applied to a shop window }
-    caption: { tr: UV Cam Vitrin Baskı, en: UV printed shop window graphic }
-  - src: /img/applications/signage/cephe-brandasi.jpg
-    kind: application
-    alt: { tr: İskele üzerindeki bir binayı kaplayan gergi brandası, en: Tensioned banner covering a building under scaffolding }
-    caption: { tr: Cephe Brandası Eko Solvent Baskı, en: Eco-solvent printed building banner }
-  - src: /img/applications/signage/dekota-yonlendirme.jpg
-    kind: application
-    alt: { tr: Bir ofis koridorunda duvara monte dekota yönlendirme levhaları, en: Foam PVC wayfinding plates mounted along an office corridor }
-    caption: { tr: Dekota Yönlendirme Levhası UV Baskı, en: UV printed foam PVC wayfinding plate }
-  - src: /img/applications/signage/fuar-standi.jpg
-    kind: application
-    alt: { tr: Fuar standının arka duvarını oluşturan baskılı fotoblok paneller, en: Printed foam board panels forming the back wall of an exhibition stand }
-    caption: { tr: Fotoblok Stand Paneli UV Baskı, en: UV printed foam board stand panel }
-  - src: /img/applications/signage/raket-afis.jpg
-    kind: application
-    alt: { tr: Kaldırım kenarındaki aydınlatmalı raket vitrinine yerleştirilen afiş, en: Poster being loaded into an illuminated citylight unit at the kerbside }
-    caption: { tr: Raket Afiş Eko Solvent Baskı, en: Eco-solvent printed citylight poster }
-
 families: [uv-flatbed, uv-hybrid, uv-roll, eco-solvent]
 substrates: [acrylic, alucomp, foamboard, photoblock, pvc, glass, metal, banner, mesh, vinyl]
 
 i18n:
   tr:
     name: Reklam ve Tabela
-    kicker: Şehirde görün
     intro: >-
       Levhayı UV düz tabla, brandayı ve folyoyu eko solvent rulo makinesi
       basar; tabela işinde makineyi önce malzemeniz seçer.
@@ -72,13 +30,14 @@ i18n:
       - q: "Pleksi ve alüminyum kompozit için hangi makine?"
         a: >-
           UV düz tabla. Katalogdaki tablalar yaklaşık 900 × 600 mm ile 3200 ×
-          2000 mm arasında, föylerde malzeme kalınlığı 1–100 mm ya da 180 mm'ye
-          kadar; tabla ölçüsü ve kalınlık makineyi eler, kafa sayısı hızı belirler.
+          2000 mm arasında, föylerde malzeme kalınlığı 100 mm'ye kadar, A-6090 UV ve
+          AJ-9060X serisinde 180 mm'ye kadar; tabla ölçüsü ve kalınlık makineyi
+          eler, kafa sayısı hızı belirler.
       - q: Dış mekân işinde mürekkep nasıl seçilir?
         a: >-
           UV mürekkep rijit yüzeyde çizilmeye dayanır ama derin bükümlü folyoda
-          çatlar. Eko solvent folyoya iyi oturur, laminasyonsuz bırakılırsa ilk
-          yazdan sonra solmaya başlar.
+          çatlar. Eko solvent folyoya iyi oturur, laminasyonsuz bırakılırsa
+          dış mekânda solma riski artar.
       - q: "Kesimi nasıl çözersiniz?"
         a: >-
           Az işte giyotin ve maket bıçağı yeter; kenar kalitesi ve tekrar
@@ -86,7 +45,6 @@ i18n:
           çalışma alanı 3200 × 2500 mm, iki kafalı ve CCD kameralı.
   en:
     name: Signage & Advertising
-    kicker: Be seen in the city
     intro: >-
       Sheets go on a UV flatbed, banner and vinyl on an eco-solvent roll
       printer; in a sign shop the material picks the machine first.
@@ -109,14 +67,14 @@ i18n:
       - q: "Which machine for acrylic and aluminium composite?"
         a: >-
           A UV flatbed. The beds in the catalogue run from roughly 900 × 600 mm
-          to 3200 × 2000 mm and the sheets give media thickness as 1–100 mm or up
-          to 180 mm; bed size and thickness rule machines out, head count sets
+          to 3200 × 2000 mm and the sheets give media thickness up to 100 mm, and
+          up to 180 mm on the A-6090 UV and AJ-9060X series; bed size and thickness rule machines out, head count sets
           the speed.
       - q: How do you choose ink for outdoor work?
         a: >-
           UV ink resists scuffing on a rigid face but cracks on deeply formed
-          vinyl. Eco-solvent sits well on vinyl but starts to fade after its
-          first summer if left unlaminated.
+          vinyl. Eco-solvent sits well on vinyl, but left unlaminated
+          outdoors it is at higher risk of fading.
       - q: "How do you handle cutting?"
         a: >-
           At low volume a guillotine and a knife will do; once you need clean

@@ -41,11 +41,11 @@ const heading = family ? machineFamilyName(family, locale) : t('navMachines', lo
 const INTROS: Record<string, Record<Locale, string[]>> = {
   'uv-flatbed': {
     tr: [
-      'UV düz tabla makineler malzemeyi sabit bir tablada tutar, baskı kafası üzerinde gezer. Rulo makinelerin aksine cam, ahşap, metal, seramik karo ve akrilik gibi sert malzemeye doğrudan basılır; ara transfer yoktur. Föylerde malzeme kalınlığı 100 mm ile 180 mm arasında yazıyor.',
+      'UV düz tabla makineler malzemeyi sabit bir tablada tutar, baskı kafası üzerinde gezer. Rulo makinelerin aksine cam, ahşap, metal, seramik karo ve akrilik gibi sert malzemeye doğrudan basılır; ara transfer yoktur. Föylerde malzeme kalınlığı 100 mm\'ye kadar, A-6090 UV ve AJ-9060X serisinde 180 mm\'ye kadar yazıyor.',
       'Makineyi üç şey eler: tabla ölçüsü, malzeme kalınlığı ve kafa sayısı. İlk ikisi parçanın sığıp sığmayacağını, üçüncüsü saatte kaç metrekare çıkacağını belirler. Kısa föyle gelen modellerde eksik değerler tabloda boş bırakılmaz, hiç gösterilmez.',
     ],
     en: [
-      'A UV flatbed holds the material still on a bed and moves the printhead over it. Unlike a roll machine it prints straight onto rigid material: glass, wood, metal, ceramic tile and acrylic, with no transfer step. The sheets give media thickness between 100 mm and 180 mm.',
+      'A UV flatbed holds the material still on a bed and moves the printhead over it. Unlike a roll machine it prints straight onto rigid material: glass, wood, metal, ceramic tile and acrylic, with no transfer step. The sheets give media thickness up to 100 mm, and up to 180 mm on the A-6090 UV and AJ-9060X series.',
       'Three things rule a machine in or out: bed size, material thickness and head count. The first two decide whether the part fits, the third how many square metres an hour you get. Where a model only has a short sheet, missing values are not shown as blanks; they are left out.',
     ],
   },
@@ -91,8 +91,8 @@ const INTROS: Record<string, Record<Locale, string[]>> = {
   },
   'textile-tx': {
     tr: [
-      'TX serisi süblimasyon yazıcıları transfer kâğıdına basar; ısı ve basınçla boya polyester lifin içine geçer. Baskı lifin içindedir, elde his bırakmaz ve yıkamada solmaz.',
-      'Föylerde bu yazıcılar "sublimation printer" olarak adlandırılıyor ve çoğunda hangi malzemeye basıldığı yazmıyor; yalnızca AJ-1908TX ve AJ-2008TX Plus föyü ısı transfer kâğıdını açıkça belirtiyor. Kalender ayrı bir makinedir ve bu listede yok.',
+      'TX serisi süblimasyon makineleri transfer kâğıdına basar; ısı ve basınçla boya polyester lifin içine geçer. Baskı lifin içindedir, elde his bırakmaz ve yıkamada solmaz.',
+      'Föylerde bu makineler "sublimation printer" olarak adlandırılıyor ve çoğunda hangi malzemeye basıldığı yazmıyor; yalnızca AJ-1908TX ve AJ-2008TX Plus föyü ısı transfer kâğıdını açıkça belirtiyor. Kalender ayrı bir makinedir ve bu listede yok.',
     ],
     en: [
       'The TX series are sublimation printers: they print to transfer paper, and heat and pressure move the dye into polyester fibre. The image sits inside the fibre, with no hand feel and no wash-out.',
@@ -101,7 +101,7 @@ const INTROS: Record<string, Record<Locale, string[]>> = {
   },
   'eco-solvent': {
     tr: [
-      'Eko solvent rulo yazıcılar tabela folyosu, branda ve araç giydirme işinin ana makinesidir. Listede 1,6, 1,9 ve 3,2 m modeller var; kafalar Epson i3200 serisi.',
+      'Eko solvent rulo makineler tabela folyosu, branda ve araç giydirme işinin ana makinesidir. Listede 1,6, 1,9 ve 3,2 m modeller var; kafalar Epson i3200 serisi.',
       'Kafa sayısı hızı belirler: AJ-1904S föyünde 4 kafayla CMYK, 4 geçiş, 720 × 1200 dpi\'de 89 m²/sa yazıyor.',
     ],
     en: [
@@ -155,13 +155,36 @@ const inCompare = family
   ? (getFamily(family)?.products.filter((p) => p.scope === 'primary').length ?? 0) >= 2
   : false;
 
+/** Family page titles, kept under 60 characters with the suffix. */
+const FAMILY_TITLES: Record<string, Record<Locale, string>> = {
+  'uv-flatbed': { tr: 'UV Düz Tabla Baskı Makineleri', en: 'UV Flatbed Printers' },
+  'uv-hybrid': { tr: 'UV Hibrit Baskı Makineleri', en: 'UV Hybrid Printers' },
+  'uv-roll': { tr: 'UV Rulo Baskı Makineleri', en: 'UV Roll Printers' },
+  'uv-dtf': { tr: 'UV DTF Makineleri', en: 'UV DTF Printers' },
+  dtf: { tr: 'DTF Baskı Makineleri', en: 'DTF Printers' },
+  'textile-tx': { tr: 'Süblimasyon Makineleri', en: 'Dye-Sublimation Printers' },
+  'eco-solvent': { tr: 'Eko Solvent Baskı Makineleri', en: 'Eco-Solvent Printers' },
+  label: { tr: 'Etiket Baskı Makineleri', en: 'Label Printers' },
+  specialty: { tr: 'Özel Baskı Makineleri', en: 'Specialty Printers' },
+  'dtf-accessory': { tr: 'DTF Yan Ekipman', en: 'DTF Accessories' },
+  'cutting-table': { tr: 'Kesim Masası', en: 'Cutting Table' },
+};
+
+const familyTitle = family ? FAMILY_TITLES[family]?.[locale] : undefined;
+
 const title = family
-  ? (tr ? `${heading} — Modeller ve Teknik Özellikler | Maven` : `${heading} — Models and Specifications | Maven`)
+  ? familyTitle
+    ? (tr ? `${familyTitle} — Modeller | Maven` : `${familyTitle} — Models | Maven`)
+    : (tr ? `${heading} — Modeller ve Teknik Özellikler | Maven` : `${heading} — Models and Specifications | Maven`)
   : (tr ? 'Dijital Baskı Makineleri — Tüm Modeller | Maven' : 'Digital Printing Machines — All Models | Maven');
 
-const description = tr
-  ? `${machines.length} model${family ? ` ${heading.toLowerCase()}` : ': UV, DTF, süblimasyon, eko solvent, etiket ve kesim'}. Baskı alanı, baskı kafası, renk ve hız; üreticinin föyünden. Teklif için yazın.`
-  : `${machines.length} models${family ? ` of ${heading.toLowerCase()}` : ': UV, DTF, sublimation, eco-solvent, label and cutting'}. Print area, printhead, colours and speed from the maker's sheet. Ask us for a quote.`;
+const description = family
+  ? (tr
+    ? `${heading}: ${machines.length} model. Baskı alanı, baskı kafası, renk ve hız; üreticinin föyünden. Teklif için yazın.`
+    : `${heading}: ${machines.length} ${machines.length === 1 ? 'model' : 'models'}. Print area, printhead, colours and speed from the maker's sheet. Ask us for a quote.`)
+  : (tr
+    ? `${machines.length} model: UV, DTF, süblimasyon, eko solvent, etiket ve kesim. Baskı alanı, baskı kafası, renk ve hız; üreticinin föyünden. Teklif için yazın.`
+    : `${machines.length} models: UV, DTF, sublimation, eco-solvent, label and cutting. Print area, printhead, colours and speed from the maker's sheet. Ask us for a quote.`);
 
 const compareHref = path('machines.compare', locale);
 ---

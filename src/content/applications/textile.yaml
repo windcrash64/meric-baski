@@ -2,54 +2,12 @@ key: textile
 order: 50
 accent: cyan
 
-hero:
-  src: /img/applications/textile/hero.jpg
-  kind: application
-  alt:
-    tr: Askılıkta sıralanmış yeni basılmış tişörtler ve arkalarında duran transfer presi
-    en: Freshly printed t-shirts on a rail with the heat press standing behind them
-
-gallery:
-  - src: /img/applications/textile/dtf-tisort.jpg
-    kind: application
-    alt: { tr: Pamuklu tişörte preslenmiş çok renkli transfer baskı pres açılırken görünüyor, en: Multi-colour transfer on a cotton t-shirt seen as the heat press opens }
-    caption: { tr: DTF Tekstil Transfer Baskı, en: DTF textile transfer }
-  - src: /img/applications/textile/film-soyma.jpg
-    kind: detail
-    alt: { tr: Preslenmiş tişörtten PET filmin tek hamlede soyulduğu an, en: PET film being peeled from a pressed garment in one movement }
-    caption: { tr: Sıcak Soyma, en: Hot peel }
-  - src: /img/applications/textile/sublimasyon-forma.jpg
-    kind: application
-    alt: { tr: Askıda duran süblimasyonla basılmış polyester sporcu formaları, en: Sublimated polyester sports jerseys hanging on a rail }
-    caption: { tr: Süblimasyon Forma Baskı, en: Sublimated sports jersey }
-  - src: /img/applications/textile/bayrak-flama.jpg
-    kind: application
-    alt: { tr: Fuar salonunda tavandan sarkan basılı kumaş bayraklar ve flamalar, en: Printed fabric flags and banners hanging from the ceiling of an exhibition hall }
-    caption: { tr: Süblimasyon Bayrak Baskı, en: Sublimated fabric flag }
-  - src: /img/applications/textile/kalender-cikis.jpg
-    kind: detail
-    alt: { tr: Kalenderin çıkışında transfer kâğıdının kumaştan ayrıldığı an, en: Transfer paper separating from the fabric at the calender exit }
-    caption: { tr: Kalenderde Fiksaj, en: Fixation on the calender }
-  - src: /img/applications/textile/toz-serpme.jpg
-    kind: detail
-    alt: { tr: Serpme ünitesinde basılı filmin üzerine dökülen toz ve altındaki geri kazanım eleği, en: Powder falling onto printed film inside the shaker with the recovery sieve beneath }
-    caption: { tr: PU Toz Serpme, en: Hot-melt powder application }
-  - src: /img/applications/textile/promosyon-termos.jpg
-    kind: application
-    alt: { tr: Metal termosun gövdesine basılmış kurumsal logonun yakın çekimi, en: Close-up of a corporate logo printed on the body of a metal flask }
-    caption: { tr: UV Promosyon Ürün Baskı, en: UV printed promotional item }
-  - src: /img/applications/textile/uvdtf-kupa.jpg
-    kind: application
-    alt: { tr: Kavisli seramik kupanın yüzeyine elle bastırılan kabartmalı kristal etiket, en: Raised crystal label being pressed by hand onto a curved ceramic mug }
-    caption: { tr: UV DTF Kristal Etiket, en: UV DTF crystal label }
-
 families: [textile-tx, dtf, dtf-accessory]
 substrates: [textile, film, paper, leather, acrylic, wood, metal, ceramic]
 
 i18n:
   tr:
     name: Tekstil ve Promosyon
-    kicker: Tek tişörtten seri üretime geçin
     intro: >-
       Tekstilde makineyi kumaş seçer: pamuklu ve koyu kumaşa DTF, açık renk
       polyestere süblimasyon.
@@ -77,7 +35,7 @@ i18n:
       - q: "Süblimasyon hattının kapasitesini ne belirler?"
         a: >-
           Yazıcı değil kalender: boya kumaşa kalenderde geçer. Kalender bu
-          katalogda yok; yazıcıyla birlikte konuşulur ve elektrik yükü önceden
+          katalogda yok; süblimasyon makinesiyle birlikte konuşulur ve elektrik yükü önceden
           planlanır.
       - q: "DTF dumanı ve havalandırma için ne gerekir?"
         a: >-
@@ -88,10 +46,9 @@ i18n:
         a: >-
           Plaket, kılıf ve ahşap kutu gibi düz ürünler UV düz tablada basılır;
           AJ-9060X serisi 180 mm yüksekliğe kadar parça alır. Termos, bardak ve
-          şişe için AJ-360C silindir yazıcı ya da UV DTF etiket kullanılır.
+          şişe için AJ-360C silindirik baskı makinesi ya da UV DTF etiket kullanılır.
   en:
     name: "Textile & Promotional"
-    kicker: Go from a single t-shirt to a production run
     intro: >-
       In textiles the fabric picks the machine: DTF for cotton and dark
       garments, sublimation for light polyester.

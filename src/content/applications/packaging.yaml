@@ -2,54 +2,12 @@ key: packaging
 order: 20
 accent: cyan
 
-hero:
-  src: /img/applications/packaging/hero.jpg
-  kind: application
-  alt:
-    tr: Tasarım masasında dizili numune kutular, etiketli cam kavanozlar ve katlanmamış bıçak izi provaları
-    en: Sample cartons, labelled glass jars and flat die-line proofs laid out on a design table
-
-gallery:
-  - src: /img/applications/packaging/kisa-seri-kutu.jpg
-    kind: application
-    alt: { tr: Kısa seri kutular baskı sonrası kesim tablasında sıralanmış, en: Short-run cartons lined up on the cutting table after printing }
-    caption: { tr: UV Mukavva Kutu Baskı, en: UV printed carton }
-  - src: /img/applications/packaging/kristal-etiket.jpg
-    kind: application
-    alt: { tr: Kristal etiketin kavanoz yüzeyine elle uygulanışı, en: Crystal label being applied to a jar by hand }
-    caption: { tr: Kristal Etiket UV DTF Baskı, en: UV DTF crystal label }
-  - src: /img/applications/packaging/cam-sise.jpg
-    kind: application
-    alt: { tr: Cam şişeler baskı öncesi tabla üzerindeki aparata yerleştirilmiş, en: Glass bottles seated in a jig on the print bed before printing }
-    caption: { tr: UV Cam Şişe Baskı, en: UV printed glass bottle }
-  - src: /img/applications/packaging/teshir-standi.jpg
-    kind: application
-    alt: { tr: Mağaza reyonunda duran baskılı fotoblok teşhir standı, en: Printed foam board display stand on a shop floor }
-    caption: { tr: Fotoblok Teşhir Standı UV Baskı, en: UV printed foam board display stand }
-  - src: /img/applications/packaging/mikro-oluklu.jpg
-    kind: application
-    alt: { tr: Mikro oluklu levhaya basılmış teşhir kutusu katlanmadan önce, en: Printed micro-flute display box before it is folded }
-    caption: { tr: Mikro Oluklu Teşhir Kutusu UV Baskı, en: UV printed micro-flute display box }
-  - src: /img/applications/packaging/teneke-kutu.jpg
-    kind: application
-    alt: { tr: Paketleme tezgâhında baskılı teneke kutu kapakları, en: Printed tin lids on a packing bench }
-    caption: { tr: Teneke Kutu UV Baskı, en: UV printed tin }
-  - src: /img/applications/packaging/bicak-izi-kesim.jpg
-    kind: application
-    alt: { tr: Kesim tablası basılı levhadaki register işaretlerini okuyarak bıçak izini kesiyor, en: Cutting table reading registration marks and cutting the die line on a printed sheet }
-    caption: { tr: Bıçak İzi Kontur Kesim, en: Die-line contour cutting }
-  - src: /img/applications/packaging/ahsap-hediye-kutusu.jpg
-    kind: application
-    alt: { tr: Ahşap hediye kutusunun kapağına basılmış görsel, en: Graphic printed onto the lid of a wooden gift box }
-    caption: { tr: Ahşap Hediye Kutusu UV Baskı, en: UV printed wooden gift box }
-
 families: [label, uv-dtf, cutting-table]
 substrates: [paper, photoblock, foamboard, pvc, film, acrylic, glass, metal, wood, ceramic]
 
 i18n:
   tr:
     name: Ambalaj ve Etiket
-    kicker: Kalıp beklemeden üretin
     intro: >-
       Kalıp açmanın anlamsız kaldığı kısa seri kutu, maket ve etiket işleri
       dijitalde basılır; hacimli işte ofset hâlâ daha ucuzdur.
@@ -93,7 +51,6 @@ i18n:
           makinesine girecek bir üründe önce kendi ürününüzde numune deneyin.
   en:
     name: Packaging & Labels
-    kicker: Produce without waiting for tooling
     intro: >-
       Short-run boxes, mock-ups and labels, where making a die makes no sense,
       are printed digitally; at volume, offset is still cheaper.

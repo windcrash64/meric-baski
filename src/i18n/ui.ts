@@ -27,7 +27,7 @@ export const UI = {
 
   /* --- navigation ------------------------------------------------------ */
   navMachines: { tr: 'Makineler', en: 'Machines' },
-  navInks: { tr: 'Mürekkep & Sarf', en: 'Inks & Supplies' },
+  navInks: { tr: 'Mürekkep ve Sarf', en: 'Inks and Supplies' },
   navApplications: { tr: 'Uygulamalar', en: 'Applications' },
   navService: { tr: 'Teknik Servis', en: 'Service' },
   navAbout: { tr: 'Kurumsal', en: 'Company' },
@@ -43,9 +43,7 @@ export const UI = {
   exploreMachines: { tr: 'Makineleri İncele', en: 'Explore Machines' },
   viewAll: { tr: 'Tümünü gör', en: 'View all' },
   readMore: { tr: 'Devamını oku', en: 'Read more' },
-  downloadCatalog: { tr: 'Katalog İndir', en: 'Download Catalogue' },
   requestSample: { tr: 'Numune İste', en: 'Request a Sample' },
-  requestDemo: { tr: 'Demo Talep Et', en: 'Request a Demo' },
   serviceRequest: { tr: 'Servis Talebi Oluştur', en: 'Create a Service Request' },
   compare: { tr: 'Karşılaştır', en: 'Compare' },
   showFullList: { tr: 'Tam listeyi aç', en: 'Show the full list' },
@@ -70,7 +68,6 @@ export const UI = {
   vatExcluded: { tr: 'KDV hariç', en: 'excl. VAT' },
   compatibleInks: { tr: 'Uyumlu Mürekkepler', en: 'Compatible Inks' },
   compatibleMachines: { tr: 'Bu mürekkebi kullanan makineler', en: 'Machines using this ink' },
-  validatedMachines: { tr: 'Doğrulanmış Makineler', en: 'Validated Equipment' },
   compatiblePrintheads: { tr: 'Uyumlu Baskı Kafaları', en: 'Compatible Printheads' },
   similarMachines: { tr: 'Benzer Makineler', en: 'Similar Machines' },
   installRequirements: { tr: 'Kurulum Gereksinimleri', en: 'Installation Requirements' },
@@ -86,7 +83,6 @@ export const UI = {
   channels: { tr: 'Renk Kanalları', en: 'Colour Channels' },
   packaging: { tr: 'Ambalaj', en: 'Packaging' },
   onRequest: { tr: 'talep üzerine', en: 'on request' },
-  inStock: { tr: 'stokta', en: 'in stock' },
   metric: { tr: 'Metrik', en: 'Metric' },
   imperial: { tr: 'İnç', en: 'Imperial' },
   passMode: { tr: 'geçiş', en: 'pass' },
@@ -133,8 +129,8 @@ export const UI = {
     en: 'I have read the privacy notice and consent to the processing of my personal data.',
   },
   formAfterSubmit: {
-    tr: 'Formu aldıktan sonra sizi arıyoruz. Acele bir durum varsa WhatsApp’tan da yazabilirsiniz.',
-    en: 'Once we have the form we will call you. If it is urgent, you can also write on WhatsApp.',
+    tr: 'Formu okuyup size dönüyoruz. Acele bir durum varsa WhatsApp’tan da yazabilirsiniz.',
+    en: 'We read the form and get back to you. If it is urgent, you can also write on WhatsApp.',
   },
   formError: {
     tr: 'Form gönderilemedi. Lütfen telefon veya WhatsApp ile ulaşın.',
@@ -151,7 +147,6 @@ export const UI = {
   play: { tr: 'Oynat', en: 'Play' },
 
   /* --- service & company ------------------------------------------------- */
-  serviceCoverage: { tr: 'Yerinde Servis Kapsamı', en: 'On-Site Service Coverage' },
   installTraining: { tr: 'Kurulum ve Eğitim', en: 'Installation & Training' },
   warrantyTerms: { tr: 'Garanti Koşulları', en: 'Warranty Terms' },
   brandsSupply: { tr: 'Markalar ve Tedarik', en: 'Brands & Supply' },
