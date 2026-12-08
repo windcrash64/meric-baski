@@ -5,9 +5,12 @@
  * The label is always a real <label> sitting above the control. A placeholder is
  * never a label here: it disappears at the exact moment the user needs it, it is
  * unreadable at 3.4:1 in every browser's default grey, and it leaves a screen
- * reader announcing an unnamed edit box. The required marker is a mark, not a
- * glyph in an accent colour — on a light ground the accent may be a rule or a
- * mark, never a word.
+ * reader announcing an unnamed edit box. Required fields say so in words —
+ * "(zorunlu)" — in the muted colour; a 6 px colour square was a code the
+ * visitor had to crack first.
+ *
+ * The error element is always rendered (empty and hidden) so the form script
+ * has somewhere to write a message without building DOM.
  */
 import type { Locale } from '../../config/site';
 import { t } from '../../i18n/ui';
@@ -33,6 +36,8 @@ export interface Props {
   hint?: string;
   rows?: number;
   maxlength?: number;
+  minlength?: number;
+  pattern?: string;
   /** Column span inside `.form__grid`. */
   span?: 'half' | 'full';
 }
@@ -50,25 +55,33 @@ const {
   hint,
   rows = 5,
   maxlength,
+  minlength,
+  pattern,
   span = 'half',
 } = Astro.props;
+
+/* Telephone: digits, spaces, +, parentheses and dashes, with at least 10
+   digits somewhere in it — 0532 123 45 67, +90 (532) 123-45-67, 5321234567.
+   Every punctuator in the class is escaped: browsers compile `pattern` with
+   the `v` flag, where an unescaped ( ) or - inside [] is a syntax error and
+   the whole attribute is silently ignored. */
+const TEL_PATTERN = String.raw`(?=(?:\D*\d){10})[\d\s\+\(\)\-]+`;
+const isTel = control === 'tel';
+const inputMode = inputmode ?? (isTel ? 'tel' : undefined);
+const fieldPattern = pattern ?? (isTel ? TEL_PATTERN : undefined);
+const minLength = minlength ?? (isTel ? 10 : undefined);
 
 const id = `f-${name}`;
 const hintId = hint ? `${id}-hint` : undefined;
 const hasError = Astro.slots.has('error');
-const errorId = hasError ? `${id}-error` : undefined;
-const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, hasError ? errorId : undefined].filter(Boolean).join(' ') || undefined;
 ---
 
 <div class="field" data-span={span}>
   <label class="field__label" for={id}>
     {label}
-    {required && (
-      <>
-        <span class="field__req" aria-hidden="true"></span>
-        <span class="visually-hidden">{t('formRequired', locale)}</span>
-      </>
-    )}
+    {required && <span class="field__req">({locale === 'tr' ? 'zorunlu' : 'required'})</span>}
   </label>
 
   {hint && <p class="field__hint" id={hintId}>{hint}</p>}
@@ -83,6 +96,7 @@ const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
         required={required}
         autocomplete={autocomplete}
         maxlength={maxlength}
+        minlength={minLength}
         aria-describedby={describedBy}
         aria-invalid={hasError ? 'true' : undefined}
       >{value}</textarea>
@@ -117,8 +131,10 @@ const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
         value={value}
         required={required}
         autocomplete={autocomplete}
-        inputmode={inputmode}
+        inputmode={inputMode}
         maxlength={maxlength}
+        minlength={minLength}
+        pattern={fieldPattern}
         spellcheck={control === 'email' || control === 'tel' ? 'false' : undefined}
         aria-describedby={describedBy}
         aria-invalid={hasError ? 'true' : undefined}
@@ -126,9 +142,7 @@ const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
     )}
   </span>
 
-  {hasError && (
-    <p class="field__error" id={errorId}><slot name="error" /></p>
-  )}
+  <p class="field__error" id={errorId} data-field-error hidden={!hasError}><slot name="error" /></p>
 </div>
 
 <style>
@@ -155,15 +169,15 @@ const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
     color: var(--on-ground-muted);
   }
 
-  /* The required marker: a 6 px accent square, not a red asterisk. Screen
-     readers get the words from the visually-hidden span next to it. */
+  /* The required marker is a word, in the label's own muted colour — not
+     upper-cased like the label, so it reads as the same "(zorunlu)" the legend
+     above the fields explains. */
   .field__req {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-inline-start: 0.6em;
-    vertical-align: 0.05em;
-    background: var(--accent);
+    margin-inline-start: 0.5em;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .field__hint {
@@ -212,8 +226,10 @@ const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
     transition: border-color var(--d-base) var(--e-out);
   }
 
-  .field__input:hover {
-    border-color: var(--on-ground);
+  @media (hover: hover) {
+    .field__input:hover {
+      border-color: var(--on-ground);
+    }
   }
 
   .field__input--area {
@@ -244,7 +260,11 @@ const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
     max-width: none;
   }
 
-  .field:has(.field__error) .field__input {
+  .field__error[hidden] {
+    display: none;
+  }
+
+  .field__input[aria-invalid='true'] {
     border-color: var(--danger);
   }
 </style>

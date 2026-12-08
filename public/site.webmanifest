@@ -1,0 +1,13 @@
+{
+  "name": "Maven",
+  "short_name": "Maven",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#0b0b0c",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/img/og/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

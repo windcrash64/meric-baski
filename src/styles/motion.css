@@ -36,10 +36,17 @@
   transition: transform var(--d-base) var(--e-out);
 }
 
-.link:hover::after,
 .link:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center; /* governs the ENTER */
+}
+
+/* Hover halves are gated: on touch a tap would latch them on. */
+@media (hover: hover) {
+  .link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
 }
 
 /* Accent variant — 2 px, in the section's process colour. */
@@ -111,21 +118,33 @@
   transition: transform var(--d-slow) var(--e-out);
 }
 
-.btn:hover::before,
 .btn:focus-visible::before {
   transform: scaleX(1);
   transform-origin: left center;
 }
 
-.btn:hover,
 .btn:focus-visible {
   border-color: var(--accent);
 }
 
 /* Yellow always carries ink on it, never white. */
-[data-accent='yellow'] .btn:hover,
 [data-accent='yellow'] .btn:focus-visible {
   color: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+  }
+
+  [data-accent='yellow'] .btn:hover {
+    color: var(--ink);
+  }
 }
 
 /* Outline variant — the sweep fills it. */
@@ -135,14 +154,22 @@
   border-color: var(--on-ground);
 }
 
-.btn--outline:hover,
 .btn--outline:focus-visible {
   color: var(--paper);
 }
 
-[data-accent='yellow'] .btn--outline:hover,
 [data-accent='yellow'] .btn--outline:focus-visible {
   color: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn--outline:hover {
+    color: var(--paper);
+  }
+
+  [data-accent='yellow'] .btn--outline:hover {
+    color: var(--ink);
+  }
 }
 
 .btn--ghost {
@@ -159,11 +186,16 @@
   transition: transform var(--d-base) var(--e-out);
 }
 
-.btn:hover .btn__arrow,
 .btn:focus-visible .btn__arrow,
-a:hover > .arrow,
 a:focus-visible > .arrow {
   transform: translateX(4px);
+}
+
+@media (hover: hover) {
+  .btn:hover .btn__arrow,
+  a:hover > .arrow {
+    transform: translateX(4px);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -177,8 +209,8 @@ a:focus-visible > .arrow {
   opacity: 0;
   transform: translateY(14px);
   transition:
-    opacity var(--d-slower) var(--e-out),
-    transform var(--d-slower) var(--e-out);
+    opacity var(--d-slow) var(--e-out),
+    transform var(--d-slow) var(--e-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -191,12 +223,12 @@ a:focus-visible > .arrow {
    slight overscale. Two properties, one gesture. */
 [data-reveal-armed] .reveal-media {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 900ms var(--e-out);
+  transition: clip-path var(--d-slow) var(--e-out);
 }
 
 [data-reveal-armed] .reveal-media > :is(img, picture, video) {
   transform: scale(1.06);
-  transition: transform 1200ms var(--e-out);
+  transition: transform var(--d-slow) var(--e-out);
 }
 
 [data-reveal-armed] .reveal-media.is-visible {
@@ -239,7 +271,7 @@ a:focus-visible > .arrow {
 [data-reveal-armed] .rule.reveal {
   opacity: 1;
   transform: scaleX(0);
-  transition: transform var(--d-slower) var(--e-out);
+  transition: transform var(--d-slow) var(--e-out);
 }
 
 [data-reveal-armed] .rule.reveal.is-visible {
@@ -294,17 +326,21 @@ a:focus-visible > .arrow {
   transform: translateY(-100%);
 }
 
-.site-header__logo {
+/* The mark scales, not the link: scaling the link took its 44 px tap box
+   down to 36 px with it. */
+.site-header__logo > svg {
   transition: transform var(--d-base) var(--e-standard);
   transform-origin: left center;
 }
 
-.site-header[data-condensed='true'] .site-header__logo {
+.site-header[data-condensed='true'] .site-header__logo > svg {
   transform: scale(0.82);
 }
 
 /* --------------------------------------------------------------------------
-   12. Card hover — border, thumbnail scale, accent rule sweep.
+   12. Card hover — border and accent rule sweep. No thumbnail scale: card
+   media is mostly machine cut-outs, and scaling inside overflow:hidden crops
+   them (cut-outs are never cropped).
    -------------------------------------------------------------------------- */
 
 .card {
@@ -314,7 +350,6 @@ a:focus-visible > .arrow {
   transition: border-color var(--d-base) var(--e-out);
 }
 
-.card:hover,
 .card:focus-within {
   border-color: var(--on-ground);
 }
@@ -324,12 +359,7 @@ a:focus-visible > .arrow {
 }
 
 .card__media > :is(img, picture) {
-  transition: transform var(--d-slow) var(--e-out), filter 500ms var(--e-out);
-}
-
-.card:hover .card__media > :is(img, picture),
-.card:focus-within .card__media > :is(img, picture) {
-  transform: scale(1.03);
+  transition: filter 500ms var(--e-out);
 }
 
 .card::after {
@@ -345,10 +375,20 @@ a:focus-visible > .arrow {
   transition: transform var(--d-slow) var(--e-out);
 }
 
-.card:hover::after,
 .card:focus-within::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--on-ground);
+  }
+
+  .card:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
 }
 
 /* --------------------------------------------------------------------------

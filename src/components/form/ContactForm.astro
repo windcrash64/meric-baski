@@ -115,6 +115,45 @@ const consentLink = t('formKvkkLink', locale);
 const cut = consent.indexOf(consentLink);
 const consentBefore = cut >= 0 ? consent.slice(0, cut) : `${consent} `;
 const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
+
+/* --- failure message ------------------------------------------------------
+   "telefon" and "WhatsApp" in the sentence become the two ways out, as links.
+   Same cut-at-build-time approach as the consent line; if the wording ever
+   changes so a word is not found, that link is appended instead of lost. */
+const failText = t('formError', locale);
+const phoneWord = tr ? 'telefon' : 'phone';
+const waWord = 'WhatsApp';
+const iPhone = failText.indexOf(phoneWord);
+const iWa = failText.indexOf(waWord);
+const failParts = iPhone >= 0 && iWa > iPhone
+  ? {
+      before: failText.slice(0, iPhone),
+      middle: failText.slice(iPhone + phoneWord.length, iWa),
+      after: failText.slice(iWa + waWord.length),
+    }
+  : null;
+
+/* --- inline validation messages --------------------------------------------
+   Written once here, per locale, and handed to the script as data attributes:
+   the browser's own bubbles are in the browser's language, vanish after a
+   second and cannot be styled or read twice. */
+const MSG = tr
+  ? {
+      required: 'Bu alanı doldurun.',
+      select: 'Listeden birini seçin.',
+      tel: 'Telefon numaranızı yazın (en az 10 rakam).',
+      email: 'E-posta adresini kontrol edin (ad@firma.com gibi).',
+      short: 'En az {n} karakter yazın.',
+      consent: 'Göndermek için onay kutusunu işaretleyin.',
+    }
+  : {
+      required: 'Fill in this field.',
+      select: 'Choose one from the list.',
+      tel: 'Enter your phone number (at least 10 digits).',
+      email: 'Check the e-mail address (like name@company.com).',
+      short: 'Type at least {n} characters.',
+      consent: 'Tick the box to send the form.',
+    };
 ---
 
 <form
@@ -122,9 +161,15 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
   action="https://api.web3forms.com/submit"
   method="POST"
   data-contact-form
+  data-maven-form
   data-redirect={redirect}
   data-sending={t('formSending', locale)}
-  data-error={t('formError', locale)}
+  data-msg-required={MSG.required}
+  data-msg-select={MSG.select}
+  data-msg-tel={MSG.tel}
+  data-msg-email={MSG.email}
+  data-msg-short={MSG.short}
+  data-msg-consent={MSG.consent}
 >
   <input type="hidden" name="access_key" value={SITE.forms.accessKey} />
   <input type="hidden" name="redirect" value={redirect} />
@@ -144,10 +189,12 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
     aria-hidden="true"
   />
 
+  <p class="form__legend">{tr ? '(zorunlu) yazan alanları doldurun.' : 'Fill in the fields marked (required).'}</p>
+
   <div class="form__grid">
     {variant === 'quote' && (
       <>
-        <Field locale={locale} name="name" label={t('formName', locale)} required autocomplete="name" />
+        <Field locale={locale} name="name" label={t('formName', locale)} required minlength={2} autocomplete="name" />
         <Field locale={locale} name="company" label={t('formCompany', locale)} autocomplete="organization" />
         <Field locale={locale} name="phone" label={t('formPhone', locale)} control="tel" required
                autocomplete="tel" inputmode="tel" />
@@ -169,7 +216,7 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
     {variant === 'service' && (
       <>
         <Field locale={locale} name="company" label={t('formCompany', locale)} required autocomplete="organization" />
-        <Field locale={locale} name="name" label={t('formContactPerson', locale)} required autocomplete="name" />
+        <Field locale={locale} name="name" label={t('formContactPerson', locale)} required minlength={2} autocomplete="name" />
         <Field locale={locale} name="phone" label={t('formPhone', locale)} control="tel" required
                autocomplete="tel" inputmode="tel" />
         <Field locale={locale} name="email" label={t('formEmail', locale)} control="email"
@@ -189,7 +236,7 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
 
     {variant === 'sample' && (
       <>
-        <Field locale={locale} name="name" label={t('formName', locale)} required autocomplete="name" />
+        <Field locale={locale} name="name" label={t('formName', locale)} required minlength={2} autocomplete="name" />
         <Field locale={locale} name="company" label={t('formCompany', locale)} required autocomplete="organization" />
         <Field locale={locale} name="phone" label={t('formPhone', locale)} control="tel" required
                autocomplete="tel" inputmode="tel" />
@@ -210,7 +257,7 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
 
     {variant === 'general' && (
       <>
-        <Field locale={locale} name="name" label={t('formName', locale)} required autocomplete="name" />
+        <Field locale={locale} name="name" label={t('formName', locale)} required minlength={2} autocomplete="name" />
         <Field locale={locale} name="company" label={t('formCompany', locale)} autocomplete="organization" />
         <Field locale={locale} name="phone" label={t('formPhone', locale)} control="tel" required
                autocomplete="tel" inputmode="tel" />
@@ -223,12 +270,15 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
     )}
   </div>
 
-  <label class="form__consent">
-    <input type="checkbox" name="kvkk" value={tr ? 'onay' : 'consent'} required />
-    <span>
-      {consentBefore}<a class="link link--inline" href={path('privacy', locale)}>{consentLink}</a>{consentAfter}
-    </span>
-  </label>
+  <div class="form__consent-wrap">
+    <label class="form__consent">
+      <input type="checkbox" id="f-kvkk" name="kvkk" value={tr ? 'onay' : 'consent'} required />
+      <span>
+        {consentBefore}<a class="link link--inline" href={path('privacy', locale)}>{consentLink}</a>{consentAfter}
+      </span>
+    </label>
+    <p class="form__error" id="f-kvkk-error" data-field-error hidden></p>
+  </div>
 
   <div class="form__foot">
     <button class="btn" type="submit">
@@ -244,7 +294,19 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
     </p>
   </div>
 
-  <p class="form__status" data-form-status role="status" hidden></p>
+  <!-- Pre-rendered so the phone and WhatsApp links are real links; the script
+       only un-hides it when the request fails. -->
+  <p class="form__status" data-form-status role="alert" hidden>
+    {failParts ? (
+      <>
+        {failParts.before}<a href={`tel:${SITE.contact.phone.e164}`}>{phoneWord}</a>{failParts.middle}<a href={wa} target="_blank" rel="noopener">{waWord}</a>{failParts.after}
+      </>
+    ) : (
+      <>
+        {failText}{' '}<a href={`tel:${SITE.contact.phone.e164}`}>{SITE.contact.phone.display[locale]}</a>{' · '}<a href={wa} target="_blank" rel="noopener">WhatsApp</a>
+      </>
+    )}
+  </p>
 </form>
 
 <style>
@@ -274,13 +336,27 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
     pointer-events: none;
   }
 
+  .form__legend {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--on-ground-muted);
+    max-width: none;
+  }
+
+  .form__consent-wrap {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  /* 14 px floor: --step--1 starts at 13.3 px on a phone, and this is the line
+     that carries the legal consent. */
   .form__consent {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--sp-4);
     align-items: start;
     padding-block-start: var(--sp-2);
-    font-size: var(--step--1);
+    font-size: max(0.875rem, var(--step--1));
     line-height: 1.5;
     max-width: 68ch;
     cursor: pointer;
@@ -318,6 +394,23 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
     max-width: 52ch;
   }
 
+  .form__error {
+    margin: 0;
+    padding-inline-start: calc(20px + var(--sp-4));
+    font-size: var(--step--1);
+    color: var(--danger);
+    max-width: none;
+  }
+
+  .form__error[hidden] {
+    display: none;
+  }
+
+  .form__consent input[aria-invalid='true'] {
+    outline: 2px solid var(--danger);
+    outline-offset: 2px;
+  }
+
   /* Only ever shown by the script below, and only when the request failed. */
   .form__status {
     padding: var(--sp-4);
@@ -326,27 +419,137 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
     font-size: var(--step--1);
     max-width: none;
   }
+
+  .form__status a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
 </style>
 
 <script>
   /**
-   * Removes the full page reload — nothing else. The form is a working HTML
-   * POST before this file loads and stays one if it never loads.
+   * Two jobs, both progressive. Without this file the form is a plain HTML POST
+   * with the browser's own required/pattern checks, and it still works.
    *
-   * The listener is delegated to `document` and registered exactly once: with
+   * 1. Inline validation. `novalidate` is set here, by script, never in the
+   *    markup — set in HTML it would switch the browser's checks off for the
+   *    visitor whose script never loaded. On submit every invalid control gets
+   *    its message written into its own `.field__error`, aria-invalid and
+   *    aria-describedby, and focus goes to the first one. After that first
+   *    submit, each field re-checks on blur, and clears as soon as it is fixed.
+   * 2. Removing the full page reload on a valid submit.
+   *
+   * Listeners are delegated to `document` and registered exactly once: with
    * <ClientRouter /> the document survives navigation, so re-binding per page
    * would stack duplicate handlers and fire one request per navigation made.
    */
+  type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
   const flag = '__mavenContactForm';
+  const FORM = 'form[data-maven-form]';
+  const CONTROLS = 'input:not([type="hidden"]):not([name="botcheck"]), select, textarea';
+
+  const messageFor = (form: HTMLFormElement, el: Control): string => {
+    const v = el.validity;
+    const d = form.dataset;
+    if (v.valid) return '';
+    if (el instanceof HTMLInputElement && el.type === 'checkbox') return d.msgConsent ?? '';
+    if (el instanceof HTMLInputElement && el.type === 'tel') return d.msgTel ?? '';
+    if (el instanceof HTMLInputElement && el.type === 'email' && !v.valueMissing) return d.msgEmail ?? '';
+    if (v.valueMissing) return (el instanceof HTMLSelectElement ? d.msgSelect : d.msgRequired) ?? '';
+    if (v.tooShort) return (d.msgShort ?? '').replace('{n}', String((el as HTMLInputElement).minLength));
+    return el.validationMessage;
+  };
+
+  const errorEl = (el: Control) =>
+    el.id ? document.getElementById(`${el.id}-error`) : null;
+
+  /** Writes or clears one control's error. Returns true when it is valid. */
+  const show = (form: HTMLFormElement, el: Control): boolean => {
+    const box = errorEl(el);
+    const msg = messageFor(form, el);
+    const ids = (el.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
+    const errId = box?.id;
+    const rest = ids.filter((id) => id !== errId);
+
+    if (msg) {
+      el.setAttribute('aria-invalid', 'true');
+      if (box && errId) {
+        box.textContent = msg;
+        box.hidden = false;
+        el.setAttribute('aria-describedby', [...rest, errId].join(' '));
+      }
+      return false;
+    }
+
+    el.removeAttribute('aria-invalid');
+    if (box) {
+      box.textContent = '';
+      box.hidden = true;
+    }
+    if (rest.length) el.setAttribute('aria-describedby', rest.join(' '));
+    else el.removeAttribute('aria-describedby');
+    return true;
+  };
+
+  const controls = (form: HTMLFormElement) =>
+    Array.from(form.querySelectorAll<Control>(CONTROLS));
+
+  /** Novalidate + ?urun= pre-fill. Idempotent; runs on first load and on every
+      client-side navigation. */
+  const init = () => {
+    const forms = document.querySelectorAll<HTMLFormElement>(FORM);
+    if (!forms.length) return;
+    const urun = (new URLSearchParams(window.location.search).get('urun') ?? '').trim().slice(0, 120);
+
+    forms.forEach((form) => {
+      form.noValidate = true;
+      if (!urun) return;
+      const target = form.querySelector<HTMLInputElement>('input[name="product"], input[name="interest"]');
+      if (target && !target.value.trim()) target.value = urun;
+    });
+  };
 
   if (!(window as unknown as Record<string, boolean>)[flag]) {
     (window as unknown as Record<string, boolean>)[flag] = true;
 
+    init();
+    document.addEventListener('astro:page-load', init);
+
+    // After the first submit: re-check on blur, clear as soon as it is fixed.
+    document.addEventListener('focusout', (event) => {
+      const el = event.target as Control | null;
+      const form = el?.closest?.<HTMLFormElement>(FORM);
+      if (!form || form.dataset.submitted !== 'true' || !el?.matches(CONTROLS)) return;
+      show(form, el);
+    });
+
+    const recheck = (event: Event) => {
+      const el = event.target as Control | null;
+      const form = el?.closest?.<HTMLFormElement>(FORM);
+      if (!form || !el?.matches(CONTROLS) || el.getAttribute('aria-invalid') !== 'true') return;
+      if (el.validity.valid) show(form, el);
+    };
+    document.addEventListener('input', recheck);
+    document.addEventListener('change', recheck);
+
     document.addEventListener('submit', (event) => {
-      const form = (event.target as HTMLElement | null)?.closest?.<HTMLFormElement>(
-        'form[data-contact-form]',
-      );
-      if (!form || typeof fetch !== 'function') return;
+      const form = (event.target as HTMLElement | null)?.closest?.<HTMLFormElement>(FORM);
+      if (!form) return;
+
+      form.dataset.submitted = 'true';
+      const invalid = controls(form).filter((el) => !show(form, el));
+      if (invalid.length) {
+        event.preventDefault();
+        invalid[0].focus();
+        return;
+      }
+
+      // A failed fetch takes `data-contact-form` off, so the next press is a
+      // plain browser POST — the path that always works.
+      if (!form.hasAttribute('data-contact-form') || typeof fetch !== 'function') return;
 
       event.preventDefault();
 
@@ -371,15 +574,10 @@ const consentAfter = cut >= 0 ? consent.slice(cut + consentLink.length) : '';
           window.location.assign(form.dataset.redirect || form.action);
         })
         .catch(() => {
-          // The enhancement failed, so it takes itself out of the way: the next
-          // press is a plain browser POST, which is the path that always works.
           form.removeAttribute('data-contact-form');
           if (button) button.disabled = false;
           if (label) label.textContent = idle;
-          if (status && form.dataset.error) {
-            status.textContent = form.dataset.error;
-            status.hidden = false;
-          }
+          if (status) status.hidden = false;
         });
     });
   }

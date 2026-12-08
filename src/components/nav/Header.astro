@@ -194,9 +194,16 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
             <span class="arrow" aria-hidden="true">→</span>
           </a>
           {item.key === 'machines' && (
-            <ul class="mobile-nav__fams" role="list">
-              {PANEL_FAMILIES.map((f) => <li><a href={f.href}>{f.name}</a></li>)}
-            </ul>
+            <>
+              <p class="mobile-nav__h">{locale === 'tr' ? 'Ne basmak istiyorsunuz?' : 'What do you want to print?'}</p>
+              <ul class="mobile-nav__fams" role="list">
+                {PANEL_APPS.map((a) => <li><a href={path(a.key, locale)}>{a[locale]}</a></li>)}
+              </ul>
+              <p class="mobile-nav__h">{locale === 'tr' ? 'Makine türleri' : 'Machine types'}</p>
+              <ul class="mobile-nav__fams" role="list">
+                {PANEL_FAMILIES.map((f) => <li><a href={f.href}>{f.name}</a></li>)}
+              </ul>
+            </>
           )}
         </li>
       ))}
@@ -338,6 +345,14 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 
   .mobile-nav .mobile-nav__fams li { border: 0; }
 
+  .mobile-nav__h {
+    margin: 0;
+    padding-top: var(--sp-2);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--paper);
+  }
+
   .mobile-nav .mobile-nav__fams a {
     min-height: 44px;
     padding: var(--sp-2) 0;
@@ -459,8 +474,14 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     font-weight: 400;
   }
 
-  .site-header__lang:hover .site-header__lang-other {
+  .site-header__lang:focus-visible .site-header__lang-other {
     color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    .site-header__lang:hover .site-header__lang-other {
+      color: var(--ink);
+    }
   }
 
   .site-header__burger {
@@ -593,8 +614,10 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     font-weight: 500;
   }
 
-  .mobile-nav a:hover .arrow {
-    transform: translateX(4px);
+  @media (hover: hover) {
+    .mobile-nav a:hover .arrow {
+      transform: translateX(4px);
+    }
   }
 
   .mobile-nav__foot {

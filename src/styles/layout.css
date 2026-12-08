@@ -528,10 +528,15 @@
   transition: filter 500ms var(--e-out);
 }
 
-.graded:hover > img,
-.graded:focus-within > img,
-.card:hover .graded > img {
+.graded:focus-within > img {
   filter: grayscale(0) contrast(1.02) brightness(1);
+}
+
+@media (hover: hover) {
+  .graded:hover > img,
+  .card:hover .graded > img {
+    filter: grayscale(0) contrast(1.02) brightness(1);
+  }
 }
 
 /* --------------------------------------------------------------------------
