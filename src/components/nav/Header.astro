@@ -548,6 +548,14 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     }
   }
 
+  /* Smallest phones (360): logo + search + WhatsApp + language + menu need
+     every pixel, so the gaps close up. */
+  @media (max-width: 400px) {
+    .site-header__inner { gap: var(--sp-3); }
+    .site-header__actions { gap: 0; }
+    .site-header__lang { padding-inline: var(--sp-1); }
+  }
+
   /* --- mobile panel --- */
   .mobile-nav {
     position: fixed;
