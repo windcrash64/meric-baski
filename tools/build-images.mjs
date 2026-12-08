@@ -79,7 +79,8 @@ async function normalise(file, role, crop) {
   } else if (role === 'stage') {
     if (crop) img = sharp(await img.extract(crop).toBuffer());
     img = sharp(await fadeFloor(await img.toBuffer()));
-  } else if (role === 'catalogue') {
+  } else if (role === 'catalogue' && !file.includes(`${path.sep}studio${path.sep}`)) {
+    // Studio redos are already a clean full frame; only brochure cut-outs need cleaning.
     img = sharp(await cleanVendorPicture(file));
   }
   return img;
@@ -306,8 +307,11 @@ async function main() {
   if (existsSync(catDir)) {
     for (const entry of await readdir(catDir, { withFileTypes: true })) {
       if (!entry.isFile() || !/.(webp|png|jpe?g)$/i.test(entry.name)) continue;
+      // A studio redo (tools/photos: checked side by side against this
+      // original and accepted by hand) replaces the brochure cut-out.
+      const studio = path.join(ROOT, 'catalogue', 'studio', entry.name.replace(/\.[^.]+$/, '.jpg'));
       jobs.push({
-        file: path.join(catDir, entry.name),
+        file: existsSync(studio) ? studio : path.join(catDir, entry.name),
         role: 'catalogue',
         dest: path.posix.join('catalogue', entry.name.replace(/.[^.]+$/, '')),
       });

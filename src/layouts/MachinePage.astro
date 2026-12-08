@@ -14,7 +14,7 @@ import {
   fullName, text as clean, speedLabel, type Product,
 } from '../lib/catalogue';
 import { machineHref, machineRouteExtra } from '../lib/product';
-import { productImage } from '../lib/media';
+import { productImage, isStudio } from '../lib/media';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import Picture from '../components/media/Picture.astro';
@@ -139,7 +139,7 @@ const productSchema = {
     <!-- HERO SPLIT -------------------------------------------------------- -->
     <section class="shell pdp__hero">
       <div class="pdp__media">
-        <figure class="pdp__figure" data-flat={p.image.transparent ? undefined : ''}>
+        <figure class="pdp__figure" data-flat={p.image.transparent ? undefined : ''} data-studio={isStudio(p.id) ? '' : undefined}>
           {image
             ? <Picture src={image} alt={clean(p.image.alt[locale])} ratio="card" graded={false}
                        fit="contain" priority sizes="(min-width: 1024px) 50vw, 100vw" />
@@ -479,6 +479,12 @@ const productSchema = {
 
   .pdp__figure[data-flat] {
     background: #f4f4f2;
+  }
+
+  /* A studio redo carries its own backdrop: no panel around it. */
+  .pdp__figure[data-studio] {
+    padding: 0;
+    background: #e9e7e3;
   }
 
   .pdp__noimg {

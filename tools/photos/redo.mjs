@@ -15,6 +15,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import os from 'node:os';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const OUT = path.join(ROOT, 'tools/photos/out');
@@ -34,7 +35,7 @@ Rules, in order of importance:
 3. Remove the background and any brochure text or graphics around the machine.
 4. Put the machine on a seamless light warm-grey studio background (#ECEAE6 wall rolling into a slightly darker floor) with a soft, natural contact shadow under it. Even, soft studio light.
 5. Landscape 3:2, the machine filling about 80% of the width, centred.
-Save the final image as PNG to: ${fwd(path.join(OUT, `${id}.png`))}`;
+Do not try to save or move the file; just generate it.`;
 
 const SCENES = {
   textile: 'A neat stack of folded cotton t-shirts with a colourful printed graphic on the top one, on a clean workshop table, a heat press partly visible behind, daylight.',
@@ -46,7 +47,7 @@ const SCENES = {
 };
 const SCENE = (id) => `$imagegen Documentary-style photograph for a printing-machine dealer's website. ${SCENES[id]}
 No readable text, no brand names or logos, no faces. Natural colours, realistic textures, slight depth of field, 3:2 landscape.
-Save the final image as PNG to: ${fwd(path.join(OUT, `scene-${id}.png`))}`;
+Do not try to save or move the file; just generate it.`;
 
 for (const id of ids) {
   let prompt, images = [];
@@ -62,7 +63,27 @@ for (const id of ids) {
   } else { console.error('usage: redo.mjs machine|scene <ids…>'); process.exit(1); }
 
   console.log(`→ ${kind} ${id}`);
-  const r = spawnSync('codex', ['exec', '--skip-git-repo-check', '-s', 'workspace-write', '-C', OUT, ...images, '--', prompt],
-    { stdio: 'inherit', shell: process.platform === 'win32' });
-  console.log(r.status === 0 ? `  done ${id}` : `  FAILED ${id} (exit ${r.status})`);
+  const started = Date.now();
+  // The prompt goes in on stdin ("-"): on Windows codex is a .cmd shim that
+  // needs a shell, and a shell splits a long prompt into separate arguments.
+  // Per-run only (nothing saved to ~/.codex): writes are confined to OUT, and a
+  // non-interactive run cannot answer approval prompts, so it asks none.
+  const r = spawnSync('codex', ['exec', '--skip-git-repo-check',
+    '-c', 'approval_policy=never', '-c', 'sandbox_mode=workspace-write',
+    '-C', fwd(OUT), ...images.map(fwd), '-'],
+    { input: prompt, stdio: ['pipe', 'inherit', 'inherit'], shell: process.platform === 'win32' });
+  // Codex's sandbox is read-only on this machine, so the image stays in its
+  // own folder. Take the newest PNG written there since this run started.
+  const GEN = path.join(os.homedir(), '.codex', 'generated_images');
+  const fresh = [];
+  const walk = (d) => { for (const e of fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p);
+    else if (e.name.endsWith('.png') && fs.statSync(p).mtimeMs >= started) fresh.push(p);
+  } };
+  walk(GEN);
+  fresh.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+  const dest = path.join(OUT, kind === 'scene' ? `scene-${id}.png` : `${id}.png`);
+  if (fresh[0]) { fs.copyFileSync(fresh[0], dest); console.log(`  saved ${dest}`); }
+  else console.log(`  FAILED ${id}: no image (exit ${r.status})`);
 }

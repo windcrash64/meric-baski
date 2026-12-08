@@ -87,6 +87,61 @@
       768
     ]
   },
+  "photo/scenes/label": {
+    "intrinsic": {
+      "w": 1536,
+      "h": 1024
+    },
+    "widths": [
+      400,
+      640,
+      960
+    ]
+  },
+  "photo/scenes/rigid": {
+    "intrinsic": {
+      "w": 1536,
+      "h": 1024
+    },
+    "widths": [
+      400,
+      640,
+      960
+    ]
+  },
+  "photo/scenes/roll": {
+    "intrinsic": {
+      "w": 1536,
+      "h": 1024
+    },
+    "widths": [
+      400,
+      640,
+      960
+    ]
+  },
+  "photo/scenes/small": {
+    "intrinsic": {
+      "w": 1536,
+      "h": 1024
+    },
+    "widths": [
+      400,
+      640,
+      960
+    ]
+  },
+  "photo/scenes/textile": {
+    "intrinsic": {
+      "w": 1536,
+      "h": 1024
+    },
+    "widths": [
+      400,
+      640,
+      960
+    ]
+  },
   "catalogue/6090ct": {
     "intrinsic": {
       "w": 607,
@@ -177,12 +232,14 @@
   },
   "catalogue/a-6090-uv": {
     "intrinsic": {
-      "w": 826,
-      "h": 590
+      "w": 1536,
+      "h": 1024
     },
     "widths": [
       400,
-      640
+      640,
+      960,
+      1400
     ]
   },
   "catalogue/a2-dtf-max": {
@@ -233,8 +290,8 @@
   },
   "catalogue/aj-1602-uv": {
     "intrinsic": {
-      "w": 1395,
-      "h": 861
+      "w": 1536,
+      "h": 1024
     },
     "widths": [
       400,
@@ -478,8 +535,8 @@
   },
   "catalogue/aj-2513-uv": {
     "intrinsic": {
-      "w": 1600,
-      "h": 594
+      "w": 1536,
+      "h": 1024
     },
     "widths": [
       400,

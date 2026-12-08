@@ -12,7 +12,7 @@ import { FAMILY_ROUTE, path } from '../i18n/routes';
 import { FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import { families, products } from '../lib/catalogue';
-import { productImage } from '../lib/media';
+import { productImage, exists } from '../lib/media';
 import Base from './Base.astro';
 import Picture from '../components/media/Picture.astro';
 import Chooser from '../components/product/Chooser.astro';
@@ -36,13 +36,16 @@ const FAMILIES = families.map((f) => {
 });
 
 /* The hero's answers. Each one sets the first question of the chooser below. */
+/* Pictures are illustrative scenes (footer credit says so), shown only once
+   an accepted file exists under assets/photos/scenes/. */
 const ANSWERS = [
   { pick: 'textile', tr: 'Tişört ve tekstil', en: 'T-shirts and textiles' },
   { pick: 'small', tr: 'Kupa, kalem, kılıf', en: 'Mugs, pens, cases' },
   { pick: 'rigid', tr: 'Cam, ahşap, levha', en: 'Glass, wood, sheets' },
   { pick: 'roll', tr: 'Branda, folyo, vinil', en: 'Banner, film, vinyl' },
   { pick: 'label', tr: 'Etiket ve ambalaj', en: 'Labels and packaging' },
-] as const;
+].map((a) => ({ ...a, img: exists(`photo/scenes/${a.pick}`) ? `photo/scenes/${a.pick}` : null }));
+const withPhotos = ANSWERS.every((a) => a.img);
 
 /* How buying from us goes. Plain verbs, no hours, no guarantees. */
 const STEPS = tr
@@ -84,8 +87,9 @@ const description = tr
   }]}
 >
   <!-- HERO: the question ------------------------------------------------- -->
-  <section class="hero" data-ground="paper" data-accent="cyan">
-    <div class="shell">
+  <section class="hero" data-ground="paper" data-accent="cyan" data-photos={withPhotos ? '' : undefined}>
+    <div class="shell hero__grid">
+      <div class="hero__text">
       <p class="hero__kicker">
         {tr ? 'Maven · Dijital baskı makineleri, mürekkep ve servis' : 'Maven · Digital printing machines, inks and service'}
       </p>
@@ -95,12 +99,18 @@ const description = tr
           ? `UV, DTF, süblimasyon ve eko solvent makineleri. Katalogda ${products.length} model var; işinize uyanı birlikte seçelim.`
           : `UV, DTF, dye-sublimation and eco-solvent machines. There are ${products.length} models in the catalogue; let's pick the one that fits your work.`}
       </p>
+      </div>
 
       <ul class="answers" role="list">
-        {ANSWERS.map((a) => (
+        {ANSWERS.map((a, i) => (
           <li>
             <a href="#makine-bul" data-pick={a.pick}>
-              <span>{a[locale]}</span>
+              {withPhotos && a.img && (
+                <span class="answers__img">
+                  <Picture src={a.img} alt="" ratio="none" graded={false} sizes="(min-width: 1024px) 16vw, (min-width: 768px) 19vw, 64px" priority={i === 0} />
+                </span>
+              )}
+              <span class="answers__label">{a[locale]}</span>
               <span class="answers__go" aria-hidden="true">→</span>
             </a>
           </li>
@@ -311,6 +321,49 @@ const description = tr
     .hero__search:hover { box-shadow: inset 0 -2px 0 var(--ink); }
   }
 
+  /* --- photo answers (once the scenes exist) ---
+     Phone: a 56 px thumbnail at the start of each row. Tablet and up: five
+     picture tiles in a row, label under the picture. */
+  .answers__img { display: none; }
+
+  [data-photos] .answers__img {
+    display: block;
+    flex: none;
+    width: 56px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--bone);
+  }
+
+  [data-photos] .answers__img :global(picture) { display: block; width: 100%; height: 100%; }
+  [data-photos] .answers__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  [data-photos] .answers a { justify-content: flex-start; gap: var(--sp-4); padding-block: var(--sp-2); }
+  [data-photos] .answers__label { flex: 1; }
+
+  @media (min-width: 768px) {
+    [data-photos] .answers a {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      align-content: start;
+      gap: var(--sp-3) var(--sp-2);
+      padding: 0 0 var(--sp-4);
+    }
+    [data-photos] .answers { column-gap: var(--gutter); }
+    [data-photos] .answers li a, [data-photos] .answers li:first-child a { padding-inline: 0; }
+    [data-photos] .answers__img { grid-column: 1 / -1; width: 100%; aspect-ratio: 4 / 3; }
+    [data-photos] .answers { border-top: 0; }
+    [data-photos] .answers li + li { border-inline-start: 0; }
+  }
+
+  @media (hover: hover) {
+    [data-photos] .answers a:hover { background: none; }
+    [data-photos] .answers a:hover .answers__label { text-decoration: underline; text-underline-offset: 0.2em; }
+    [data-photos] .answers__img :global(img) { transition: transform var(--d-slow) var(--e-out); }
+    [data-photos] .answers a:hover .answers__img :global(img) { transform: scale(1.04); }
+  }
+
   /* Phones: the header already says "Maven"; the kicker line goes, and on a
      short screen the lead goes too, so the five answers stay on screen. */
   @media (max-width: 767px) {
@@ -320,6 +373,20 @@ const description = tr
 
   @media (max-width: 767px) and (max-height: 760px) {
     .hero__lead { display: none; }
+  }
+
+  /* Small phones (iPhone SE): the header has a search button already. */
+  @media (max-width: 767px) and (max-height: 700px) {
+    .hero__search { display: none; }
+  }
+
+  /* Short laptops (1366×768): a smaller heading and flatter pictures keep the
+     five answers above the fold. */
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .hero__kicker { display: none; }
+    .hero__h { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem); }
+    .hero__lead { margin-top: var(--sp-3); }
+    [data-photos] .answers__img { aspect-ratio: 16 / 9; }
   }
 
   /* --- family tiles --- */
