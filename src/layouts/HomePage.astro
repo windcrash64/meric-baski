@@ -12,7 +12,7 @@ import { FAMILY_ROUTE, path } from '../i18n/routes';
 import { FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import { families, products } from '../lib/catalogue';
-import { productImage, exists } from '../lib/media';
+import { productImage, exists, isStudio } from '../lib/media';
 import Base from './Base.astro';
 import Picture from '../components/media/Picture.astro';
 import Chooser from '../components/product/Chooser.astro';
@@ -26,7 +26,7 @@ const tr = locale === 'tr';
 
 const FAMILIES = families.map((f) => {
   const shown = f.products.filter((p) => productImage(p.id));
-  const rep = shown.find((p) => p.image.transparent) ?? shown[0];
+  const rep = shown.find((p) => isStudio(p.id)) ?? shown.find((p) => p.image.transparent) ?? shown[0];
   return {
     key: f.id,
     name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale],
