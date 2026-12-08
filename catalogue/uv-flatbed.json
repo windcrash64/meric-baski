@@ -14,8 +14,8 @@
       "family": "uv-flatbed",
       "scope": "primary",
       "summary": {
-        "tr": "Beyaz, CMYK ve vernik basan 600 x 900 mm UV düz tabla yazıcı; 180 mm yüksekliğe kadar ürüne basar. Aynı broşür UV DTF ile DTF yöntemini yan yana anlatıyor.",
-        "en": "UV flatbed printer for white, CMYK and varnish with a 600 x 900 mm print area; prints products up to 180 mm high. The same brochure compares UV DTF with DTF."
+        "tr": "Beyaz, CMYK ve vernik basan 600 x 900 mm UV düz tabla yazıcı; 180 mm yüksekliğe kadar ürüne basar.",
+        "en": "UV flatbed printer for white, CMYK and varnish with a 600 x 900 mm print area; prints products up to 180 mm high."
       },
       "printsOn": {
         "tr": "Plastik, cam, seramik, metal, deri, ahşap, cam sticker, ambalaj kutusu ve diğer yumuşak veya sert malzemeler.",
@@ -61,8 +61,8 @@
           "value": "600 x 900",
           "unit": "mm",
           "text": {
-            "tr": "Baskı alanı 600 x 900 mm (tabloda \"Printing Width\" satırı)",
-            "en": "Print area 600 x 900 mm (the table row is labelled \"Printing Width\")"
+            "tr": "Baskı alanı 600 x 900 mm",
+            "en": "Print area 600 x 900 mm"
           },
           "raw": "600*900(mm)",
           "source": {
@@ -277,8 +277,8 @@
       "speeds": [
         {
           "mode": {
-            "tr": "720x900 dpi, A2 sayfa 10 dakikada (hız satırındaki ilk sütun)",
-            "en": "720x900 dpi, A2 sheet in 10 minutes (first column of the speed row)"
+            "tr": "720x900 dpi, A2 sayfa 10 dakikada",
+            "en": "720x900 dpi, A2 sheet in 10 minutes"
           },
           "colors": null,
           "passes": null,
@@ -294,8 +294,8 @@
         },
         {
           "mode": {
-            "tr": "720x900 dpi, A2 sayfa 5 dakikada (hız satırındaki ikinci sütun)",
-            "en": "720x900 dpi, A2 sheet in 5 minutes (second column of the speed row)"
+            "tr": "720x900 dpi, A2 sayfa 5 dakikada",
+            "en": "720x900 dpi, A2 sheet in 5 minutes"
           },
           "colors": null,
           "passes": null,
@@ -2538,8 +2538,8 @@
           "value": "2250 x 1550 x 1122",
           "unit": "mm",
           "text": {
-            "tr": "Ambalaj ölçüleri 2250 x 1550 x 1122 (kağıtta \"Rack Weight\" satırında verilmiş)",
-            "en": "Packing dimensions 2250 x 1550 x 1122 (printed on the \"Rack Weight\" line)"
+            "tr": "Ambalaj ölçüleri 2250 x 1550 x 1122",
+            "en": "Packing dimensions 2250 x 1550 x 1122"
           },
           "raw": "Rack Weight : 2250*1550*1122",
           "source": {
@@ -3134,8 +3134,8 @@
           "value": "2250 x 1550 x 1122",
           "unit": "mm",
           "text": {
-            "tr": "Ambalaj ölçüleri 2250 x 1550 x 1122 (kağıtta \"Rack Weight\" satırında verilmiş)",
-            "en": "Packing dimensions 2250 x 1550 x 1122 (printed on the \"Rack Weight\" line)"
+            "tr": "Ambalaj ölçüleri 2250 x 1550 x 1122",
+            "en": "Packing dimensions 2250 x 1550 x 1122"
           },
           "raw": "Rack Weight : 2250*1550*1122",
           "source": {
@@ -3614,7 +3614,7 @@
           "value": "Color, W, color, V are all available",
           "unit": null,
           "text": {
-            "tr": "Tabloda \"Color, W, color, V\" olarak yazılı",
+            "tr": "Beyaz, renkli ve vernik mürekkep kullanılabilir",
             "en": "Color, W, color, V are all available"
           },
           "raw": "Color, W, color, V are all available",
@@ -3730,8 +3730,8 @@
           "value": "2250 x 1550 x 1122",
           "unit": "mm",
           "text": {
-            "tr": "Ambalaj ölçüleri 2250 x 1550 x 1122 (kağıtta \"Rack Weight\" satırında verilmiş)",
-            "en": "Packing dimensions 2250 x 1550 x 1122 (printed on the \"Rack Weight\" line)"
+            "tr": "Ambalaj ölçüleri 2250 x 1550 x 1122",
+            "en": "Packing dimensions 2250 x 1550 x 1122"
           },
           "raw": "Rack Weight : 2250*1550*1122",
           "source": {
@@ -4077,8 +4077,8 @@
       ],
       "slug": "aj-9060x4-uv-pr",
       "variant": {
-        "tr": "4 kafa, Pr kafalı liste",
-        "en": "4 heads, list with a Pr head"
+        "tr": "4 kafa, biri primer (Pr)",
+        "en": "4 heads, one for primer (Pr)"
       },
       "image": {
         "web": "images/aj-9060x4-uv-pr.webp",
@@ -4127,8 +4127,8 @@
           "value": "3200 x 2000",
           "unit": "mm",
           "text": {
-            "tr": "\"Printing Width\" satırında 3200*2000mm yazıyor, yani baskı alanı 3200 x 2000 mm",
-            "en": "The \"Printing Width\" row reads 3200*2000mm, i.e. a print area of 3200 x 2000 mm"
+            "tr": "Baskı alanı 3200 x 2000 mm",
+            "en": "Print area 3200 x 2000 mm"
           },
           "raw": "3200*2000mm",
           "source": {
@@ -4623,8 +4623,8 @@
             "en": "AI visual positioning"
           },
           "text": {
-            "tr": "HD tarama kamerası tabla üzerine rastgele konan ürünlerin dış hattını tanır ve baskı dosyasını eşleştirir; kalıp veya elle hizalama gerekmez; sayfada 1200 dpi'ye kadar baskı hassasiyeti belirtiliyor",
-            "en": "HD scanning camera recognises the outline of products placed randomly on the table and matches the print file to them; no mold or manual positioning; the sheet states printing accuracy up to 1200 dpi"
+            "tr": "HD tarama kamerası tabla üzerine rastgele konan ürünlerin dış hattını tanır ve baskı dosyasını eşleştirir; kalıp veya elle hizalama gerekmez; baskı hassasiyeti 1200 dpi'ye kadar",
+            "en": "HD scanning camera recognises the outline of products placed randomly on the table and matches the print file to them; no mold or manual positioning; printing accuracy up to 1200 dpi"
           },
           "raw": "Intelligent scanning, recognition and positioning, eliminating the need for molds / The UV printer starts printing with an accuracy of up to 1200dpi.",
           "source": {
@@ -4937,8 +4937,8 @@
           "value": "1300 x 1200",
           "unit": "mm",
           "text": {
-            "tr": "\"Printing Width\" satırında 1300*1200mm yazıyor, yani baskı alanı 1300 x 1200 mm",
-            "en": "The \"Printing Width\" row reads 1300*1200mm, i.e. a print area of 1300 x 1200 mm"
+            "tr": "Baskı alanı 1300 x 1200 mm",
+            "en": "Print area 1300 x 1200 mm"
           },
           "raw": "1300*1200mm",
           "source": {
@@ -5433,8 +5433,8 @@
             "en": "AI visual positioning"
           },
           "text": {
-            "tr": "HD tarama kamerası tabla üzerine rastgele konan ürünlerin dış hattını tanır ve baskı dosyasını eşleştirir; kalıp veya elle hizalama gerekmez; sayfada 1200 dpi'ye kadar baskı hassasiyeti belirtiliyor",
-            "en": "HD scanning camera recognises the outline of products placed randomly on the table and matches the print file to them; no mold or manual positioning; the sheet states printing accuracy up to 1200 dpi"
+            "tr": "HD tarama kamerası tabla üzerine rastgele konan ürünlerin dış hattını tanır ve baskı dosyasını eşleştirir; kalıp veya elle hizalama gerekmez; baskı hassasiyeti 1200 dpi'ye kadar",
+            "en": "HD scanning camera recognises the outline of products placed randomly on the table and matches the print file to them; no mold or manual positioning; printing accuracy up to 1200 dpi"
           },
           "raw": "Intelligent scanning, recognition and positioning, eliminating the need for molds / The UV printer starts printing with an accuracy of up to 1200dpi.",
           "source": {
@@ -5747,8 +5747,8 @@
           "value": "2500 x 1300",
           "unit": "mm",
           "text": {
-            "tr": "\"Printing Width\" satırında 2500*1300mm yazıyor, yani baskı alanı 2500 x 1300 mm",
-            "en": "The \"Printing Width\" row reads 2500*1300mm, i.e. a print area of 2500 x 1300 mm"
+            "tr": "Baskı alanı 2500 x 1300 mm",
+            "en": "Print area 2500 x 1300 mm"
           },
           "raw": "2500*1300mm",
           "source": {
@@ -6243,8 +6243,8 @@
             "en": "AI visual positioning"
           },
           "text": {
-            "tr": "HD tarama kamerası tabla üzerine rastgele konan ürünlerin dış hattını tanır ve baskı dosyasını eşleştirir; kalıp veya elle hizalama gerekmez; sayfada 1200 dpi'ye kadar baskı hassasiyeti belirtiliyor",
-            "en": "HD scanning camera recognises the outline of products placed randomly on the table and matches the print file to them; no mold or manual positioning; the sheet states printing accuracy up to 1200 dpi"
+            "tr": "HD tarama kamerası tabla üzerine rastgele konan ürünlerin dış hattını tanır ve baskı dosyasını eşleştirir; kalıp veya elle hizalama gerekmez; baskı hassasiyeti 1200 dpi'ye kadar",
+            "en": "HD scanning camera recognises the outline of products placed randomly on the table and matches the print file to them; no mold or manual positioning; printing accuracy up to 1200 dpi"
           },
           "raw": "Intelligent scanning, recognition and positioning, eliminating the need for molds / The UV printer starts printing with an accuracy of up to 1200dpi.",
           "source": {
@@ -6549,8 +6549,8 @@
         "tr": "RUIYIN MF-9060E, 900 x 600 mm tablalı, Epson I3200-U1 kafalı (3 sıra) küçük bir düz tabla UV yazıcıdır. Düz tabla baskının yanında UV DTF film için kauçuk silindir istasyonu, silindirik ürünler için bir silindir istasyonu ve AI görsel konumlandırma sunar."
       },
       "printsOn": {
-        "en": "Substrate type as printed: Flatbed + UV DTF + cylinder device + AI scanning.",
-        "tr": "Sayfada yazan malzeme türü: Düz tabla + UV DTF + silindir aparatı + AI tarama.",
+        "en": "Flatbed, UV DTF, cylinder device and AI scanning.",
+        "tr": "Düz tabla, UV DTF, silindir aparatı ve AI tarama.",
         "source": {
           "file": "RUIYIN MF9060E.pdf",
           "page": 1
@@ -6563,8 +6563,8 @@
           "value": "900 x 600",
           "unit": "mm",
           "text": {
-            "tr": "\"Printing Width\" satırında 900*600mm yazıyor, yani baskı alanı 900 x 600 mm",
-            "en": "The \"Printing Width\" row reads 900*600mm, i.e. a print area of 900 x 600 mm"
+            "tr": "Baskı alanı 900 x 600 mm",
+            "en": "Print area 900 x 600 mm"
           },
           "raw": "900*600mm",
           "source": {
@@ -7034,8 +7034,8 @@
       "family": "uv-flatbed",
       "scope": "series-catalogue",
       "summary": {
-        "en": "A multifunctional UV flatbed printer with 2 or 3 Epson print heads, running UV soft ink for silicone heat-transfer UV DTF. Colour channels printed: C, M, Y, K, W and V.",
-        "tr": "2 veya 3 Epson baskı kafalı, çok amaçlı UV düz tabla yazıcı. Silikon ısı transferli UV DTF için yumuşak (soft) UV mürekkeple çalışır. Katalogdaki kanallar: C, M, Y, K, W ve V."
+        "en": "A multifunctional UV flatbed printer with 2 or 3 Epson print heads, running UV soft ink for silicone heat-transfer UV DTF. Colour channels: C, M, Y, K, W and V.",
+        "tr": "2 veya 3 Epson baskı kafalı, çok amaçlı UV düz tabla yazıcı. Silikon ısı transferli UV DTF için yumuşak (soft) UV mürekkeple çalışır. Renk kanalları: C, M, Y, K, W ve V."
       },
       "printsOn": null,
       "applications": {
@@ -7241,8 +7241,8 @@
           "value": "CMYKW / CMYKWV / CMYKLcLmW / CMYKLcLmLkLLk",
           "unit": null,
           "text": {
-            "tr": "Basılı dört set: CMYK+W; CMYK+W+V; CMYK+Lc+Lm+W; CMYK+Lc+Lm+Lk+LLk",
-            "en": "Four ink sets as printed: CMYK+W; CMYK+W+V; CMYK+Lc+Lm+W; CMYK+Lc+Lm+Lk+LLk"
+            "tr": "Dört mürekkep seti: CMYK+W; CMYK+W+V; CMYK+Lc+Lm+W; CMYK+Lc+Lm+Lk+LLk",
+            "en": "Four ink sets: CMYK+W; CMYK+W+V; CMYK+Lc+Lm+W; CMYK+Lc+Lm+Lk+LLk"
           },
           "raw": "C M Y K W / C M Y K W V ; C M Y K Lc Lm W / C M Y K Lc Lm Lk LLk (colour chips)",
           "source": {

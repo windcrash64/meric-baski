@@ -8,11 +8,11 @@ import type { Locale } from '../config/site';
 export const FAMILY_ROLE: Record<string, Record<Locale, string>> = {
   'uv-flatbed': {
     tr: 'Sabit tablada levha ve parçaya doğrudan UV baskı: cam, ahşap, metal, plastik.',
-    en: 'Direct UV printing onto sheet and parts on a fixed bed: glass, wood, metal, plastic.',
+    en: 'Direct UV printing onto boards and parts on a fixed bed: glass, wood, metal, plastic.',
   },
   'uv-hybrid': {
     tr: 'Tek şasede rulo ve levha. Levha tarafında kalınlık sınırı düz tablalardan düşük.',
-    en: 'Roll and rigid sheet on one chassis. The sheet side takes less thickness than a flatbed.',
+    en: 'Roll and rigid board on one chassis. The board side takes less thickness than a flatbed.',
   },
   'uv-roll': {
     tr: 'Esnek malzemeye UV baskı, rulodan ruloya: branda, folyo, duvar kaplaması.',
@@ -52,7 +52,10 @@ export const FAMILY_ROLE: Record<string, Record<Locale, string>> = {
   },
 };
 
-/** Short names for narrow headers (the sector matrix). */
+/**
+ * Short names: the family's name everywhere a reader sees it as a label (home
+ * tiles, header panel, /makineler/ headings, sector matrix, cards).
+ */
 export const FAMILY_SHORT: Record<string, Record<Locale, string>> = {
   'uv-flatbed': { tr: 'UV Düz Tabla', en: 'UV Flatbed' },
   'uv-hybrid': { tr: 'UV Hibrit', en: 'UV Hybrid' },
@@ -65,4 +68,23 @@ export const FAMILY_SHORT: Record<string, Record<Locale, string>> = {
   specialty: { tr: 'Özel', en: 'Specialty' },
   'dtf-accessory': { tr: 'DTF Yan Ekipman', en: 'DTF Accessories' },
   'cutting-table': { tr: 'Kesim', en: 'Cutting' },
+};
+
+/**
+ * What the short name stands for, in a few words. Shown as the line under the
+ * family heading on /makineler/, where the short name alone ("UV Hibrit")
+ * does not say what the machine takes.
+ */
+export const FAMILY_KIND: Record<string, Record<Locale, string>> = {
+  'uv-flatbed': { tr: 'Sert malzeme, sabit tabla', en: 'Rigid material on a fixed bed' },
+  'uv-hybrid': { tr: 'Rulo ve tabla', en: 'Roll and board' },
+  'uv-roll': { tr: 'Rulodan ruloya', en: 'Roll to roll' },
+  'uv-dtf': { tr: 'Film üstüne kristal etiket', en: 'Crystal labels on film' },
+  dtf: { tr: 'Film transfer, kumaş için', en: 'Film transfer for fabric' },
+  'textile-tx': { tr: 'Tekstil, transfer kâğıdı', en: 'Textile, transfer paper' },
+  'eco-solvent': { tr: 'Rulo malzeme, tabela ve branda', en: 'Roll media for signs and banners' },
+  label: { tr: 'Bas, lamine et, kes, sar', en: 'Print, laminate, cut, wind' },
+  specialty: { tr: 'Silindir ve 3D doku', en: 'Cylinders and 3D texture' },
+  'dtf-accessory': { tr: 'Toz, pres, filtre, kesim', en: 'Powder, press, filter, cutter' },
+  'cutting-table': { tr: 'Basılı malzemeyi keser', en: 'Cuts printed material' },
 };

@@ -30,9 +30,13 @@ export interface Props {
 const { locale } = Astro.props;
 const tr = locale === 'tr';
 
-const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
-  encodeURIComponent(SITE.contact.whatsapp.prefill[locale])
-}`;
+/* The service prefill opens with the fault and leaves the model for the sender
+   to finish, so the first message already says which machine it is. */
+const WA_PREFILL: Record<Locale, string> = {
+  tr: 'Merhaba, makinemde arıza var. Model: ',
+  en: 'Hello, my machine has a fault. Model: ',
+};
+const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponent(WA_PREFILL[locale])}`;
 const requestHref = path(live('service.request') ?? 'contact', locale);
 
 /* --- what we do: five items, two sentences at most each ------------------ */
@@ -83,75 +87,86 @@ const DOES: Array<{ h: string; b: string }> = tr
     ];
 
 /* --- troubleshooting: general guidance, not a promise -------------------- */
-const FAQ: Array<{ q: string; a: string }> = tr
+/* Questions are written the way an owner describes the fault on the phone; the
+   trade term follows once in brackets where it helps a search. Each id is a
+   stable slug, the same in both languages, so search results and links can
+   land on one answer. */
+const FAQ_IDS = [
+  'kafa-tikandi', 'yatay-cizgiler', 'beyaz-murekkep', 'konum-kaymasi',
+  'kurumuyor-erimiyor', 'renk-degisiyor', 'murekkep-sislenmesi', 'kafa-mi-kart-mi',
+] as const;
+
+const FAQ_TEXT: Array<{ q: string; a: string }> = tr
   ? [
       {
-        q: 'Nozzle check’te eksik kanallar var — kafa tıkandı mı?',
+        q: 'Kafa tıkandı, bazı renkler çıkmıyor',
         a: 'Önce tıkanmanın türünü ayırın: eksik çizgiler tek bir blokta toplanmışsa damper veya hava kaçağı, dağınık ve rastgele ise kuruma kaynaklı tıkanmadır. Sırayla: (1) üç normal temizlik, aralarında iki dakika bekleyerek — arka arkaya on temizlik kafayı kurtarmaz, mürekkep harcar ve pompayı yorar. (2) Düzelmezse kafa yüzeyini tüy bırakmayan bez ve uygun flush ile silin. (3) Hâlâ eksikse kafa altına flush emdirilmiş bez koyup 30–60 dakika bekletin; UV kafalarda su, alkol veya aseton kullanmayın. (4) Bundan sonra da kanal dönmüyorsa sorun genellikle kafa değil, damper veya negatif basınç ayarıdır. Ortam bağıl nemi %40’ın altındaysa tıkanma tekrar eder — nemlendirici, tekrarlayan temizlikten ucuza gelir.',
       },
       {
-        q: 'Baskıda yatay bantlar (banding) çıkıyor. Nereden başlamalıyım?',
+        q: 'Baskıda yatay çizgiler var (banding)',
         a: 'Banding’in üç ayrı sebebi vardır ve testleri farklıdır. Düzenli aralıklı, bant aralığı geçiş yüksekliğine eşit olan bantlar besleme (step) kalibrasyonudur: bir metrelik referans basıp gerçek ilerlemeyi ölçün ve step değerini düzeltin. Beyaz veya soluk ince çizgiler eksik nozzle’dır; nozzle check ile doğrulanır. Düzensiz, yer yer koyulaşan bantlar kafa yüksekliği veya malzeme dalgalanmasıdır; medya gerginliğini, vakumu ve rulo geriliminde kaymayı kontrol edin. UV makinelerde lamba çıkış gücü düştüğünde ıslak üstüne ıslak birikme de bant gibi görünür. Geçiş sayısını artırmak bandingi gizler, sebebini çözmez ve üretim hızınızı yarıya düşürür.',
       },
       {
-        q: 'Beyaz mürekkep dipte çöküyor, beyaz soluk basıyor.',
+        q: 'Beyaz soluk basıyor, mürekkep dibe çöküyor',
         a: 'Beyaz mürekkep titanyum dioksit pigment taşır; yoğunluğu diğer renklerin yaklaşık iki katıdır ve hareketsiz kalırsa bir iki gün içinde çöker. Beyaz sirkülasyonlu makinelerde makineyi tamamen kapatmayın, sirkülasyon modunda bırakın. Sirkülasyonsuz sistemlerde her sabah beyaz kanalı 10 dakika devirdirin ve şişeyi ters çevirerek karıştırın; çalkalamak köpük yapar, ters çevirmek yapmaz. Çökelme başlamışsa filtre ile damperi değiştirin ve hattı flush ile yıkayın — sadece şişeyi karıştırmak hatta çökmüş pigmenti geri getirmez. Beyazın raf ömrü diğer renklerden kısadır; mürekkep üreticisinin yazdığı son kullanma tarihine uyun.',
       },
       {
-        q: 'Encoder hatası veriyor, kafa arabası sarsılıyor ve konum kayıyor.',
+        q: 'Kafa arabası sarsılıyor, baskı yerinden kayıyor (encoder hatası)',
         a: 'Encoder şeridi optik bir cetveldir; üzerindeki her mürekkep zerresi okuyucuya yanlış konum bildirir. Sırayla: (1) şeridi kuru ve tüy bırakmayan bezle baştan sona silin, üzerine temizleyici sıkmayın — tortu ve çizik bırakır. (2) Şeridin gergin ve bükülmemiş olduğunu kontrol edin; kıvrılmış şerit genellikle aynı noktada hata verir. (3) Okuyucu ağzını düşük basınçlı hava ile temizleyin. (4) Hata hep aynı X koordinatında tekrarlıyorsa şerit fiziksel olarak hasarlıdır ve değişmesi gerekir; rastgele noktalarda çıkıyorsa kablo, soket veya sürücü kartına bakılır. Şeridi çıplak elle tutmayın: parmak izinin yağı da aynı hatayı üretir.',
       },
       {
-        q: 'UV baskı tam kurumuyor / DTF tozu tam erimiyor.',
+        q: 'UV baskı kurumuyor, DTF tozu erimiyor',
         a: 'UV tarafında iki ayrı arızayı karıştırmayın: tırnakla çizince iz kalıyorsa kürleme yetersizdir, iz kalmıyor ama bant testinde kalkıyorsa yüzey enerjisi sorunudur ve primer gerekir. Kürleme düşükse önce LED camını mürekkep dumanından temizleyin, sonra çıkış gücünü ölçün — LED modülleri zamanla sessizce zayıflar. İkinci sebep kafa–malzeme mesafesinin fazla olmasıdır. DTF tarafında fırın sıcaklığını hava değil bant üzerinden ölçün: 110–130 °C ve 2–3 dakika kalış süresi gerekir. Toz eriyip parlıyor ama yüzey pürüzlüyse süre kısa, film sararıyor veya buruşuyorsa sıcaklık yüksektir.',
       },
       {
-        q: 'Aynı dosya dün farklı, bugün farklı renk basıyor.',
+        q: 'Aynı dosya her gün farklı renk basıyor',
         a: 'Renk kayması neredeyse hiçbir zaman “makine bozuldu” değildir; sırayla eleyin. (1) Aynı ICC profili ve aynı geçiş modu mu? Profil, geçiş sayısı veya çözünürlük değiştiğinde renk de değişir. (2) Malzeme partisi değişti mi? Aynı marka brandanın farklı lotu, aynı profille %5–8 farklı basar. (3) Nozzle check temiz mi? Bir kanaldaki eksik nozzle önce çizgi olarak değil, renk dengesi kayması olarak görünür. (4) Ortam sıcaklığı 18 °C’nin altına indi mi? Viskozite artar, damla hacmi düşer ve renk açılır. Kalıcı çözüm her malzeme grubu için ayrı profil çıkarmak ve ayda bir doğrulama baskısı almaktır.',
       },
       {
-        q: 'Baskıda toz gibi kirlilik, mürekkep sislenmesi (misting) var.',
+        q: 'Baskının üstünde toz gibi lekeler var (misting)',
         a: 'Misting’in birinci sebebi kafa–malzeme mesafesidir: 1,5 mm yerine 3 mm çalışmak damlacığın uçuşması için yeterlidir. İkinci sebep statiktir — kuru ortamda film ve folyo yüklenir, havadaki mürekkep zerresini kendine çeker; iyonizasyon çubuğu veya düzgün topraklama ile azalır. Üçüncüsü negatif basınç (vakum) ayarının düşük olmasıdır; menisküs kararsızlaşır ve kafa altında birikme başlar. Kafa yüksekliğini malzemenin izin verdiği en düşük değere indirin; kirlilik çoğu durumda bununla azalır.',
       },
       {
-        q: 'Arıza kafada mı, kartta mı? Kafayı değiştirmeden nasıl anlarım?',
+        q: 'Arıza kafada mı, kartta mı? Kafa almadan nasıl anlarım',
         a: 'Kafa pahalı, kart ucuzdur; bu yüzden test sırası önemlidir. Aynı modelde iki kafa varsa kafaların yerini değiştirin: hata kafayla birlikte yer değiştirdiyse arıza kafadadır, aynı kanalda kaldıysa sürücü kartı veya kablodadır. Tek kafalı makinede aynı testi veri kablosunu ve kart üzerindeki kanalı değiştirerek yaparsınız. Servis menüsünden kafa voltajını ve sıcaklığını okuyun; sıcaklık hiç okunamıyorsa sorun büyük olasılıkla kablo veya karttır, çünkü ölü bir kafa bile sıcaklık bildirir. İsterseniz bu testleri telefonda veya uzaktan bağlanarak birlikte yapabiliriz.',
       },
     ]
   : [
       {
-        q: 'The nozzle check shows missing channels — is the head blocked?',
+        q: 'Printhead clogged, some colours missing',
         a: 'First separate the two failure types: if the missing lines sit in one block it is a damper or an air leak; if they are scattered and random it is drying. In order: (1) three normal cleans with two minutes between them — ten cleans back to back will not recover a head, it just wastes ink and stresses the pump. (2) If that fails, wipe the nozzle plate with a lint-free cloth and the correct flush. (3) Still missing, park a flush-soaked cloth under the head for 30–60 minutes; do not use water, alcohol or acetone on a UV head. (4) If a channel still will not return, the fault is usually not the head but the damper or the negative-pressure setting. Below 40% relative humidity the blockage comes back — a humidifier is cheaper than repeat cleaning.',
       },
       {
-        q: 'I am getting horizontal banding. Where do I start?',
+        q: 'Horizontal lines across the print (banding)',
         a: 'Banding has three distinct causes and three distinct tests. Evenly spaced bands whose pitch equals the pass height are a media-feed (step) calibration problem: print a one-metre reference, measure the real advance and correct the step value. Fine white or pale lines are missing nozzles; confirm with a nozzle check. Irregular bands that darken in places are head height or media flutter; check media tension, vacuum and roll-tension drift. On UV machines, a lamp that has lost output produces wet-on-wet build-up that also reads as banding. Raising the pass count hides banding without fixing it, and halves your output.',
       },
       {
-        q: 'White ink settles in the bottle and prints weak.',
+        q: 'White prints weak, the ink settles in the bottle',
         a: 'White ink carries titanium dioxide pigment at roughly twice the density of the other colours, and it settles within a day or two if it stands still. On machines with white circulation, do not switch the machine off — leave it in circulation mode. Without circulation, run the white channel for ten minutes every morning and mix the bottle by inverting it; shaking makes foam, inverting does not. Once settling has started, change the filter and damper and flush the line — mixing the bottle alone will not bring pigment back out of the line. White has a shorter shelf life than the other colours; follow the date on the maker\'s label.',
       },
       {
-        q: 'Encoder error: the carriage judders and the position drifts.',
+        q: 'The carriage judders and the print shifts (encoder error)',
         a: 'The encoder strip is an optical ruler, and every speck of ink on it reports a false position. In order: (1) wipe the strip end to end with a dry lint-free cloth; do not spray cleaner onto it, which leaves residue and scratches. (2) Check that the strip is taut and untwisted — a kinked strip usually fails at the same point. (3) Blow out the reader slot with low-pressure air. (4) If the error repeats at the same X coordinate the strip is physically damaged and must be replaced; if it appears at random points, look at the cable, the connector and the driver board. Do not handle the strip bare-handed: the oil from a fingerprint produces the same fault.',
       },
       {
-        q: 'UV prints are not fully cured / DTF powder is not melting properly.',
+        q: 'UV print stays tacky, DTF powder does not melt',
         a: 'On UV, do not confuse two different faults: if a fingernail marks the print, cure is short; if it does not mark but lifts in a tape test, it is a surface-energy problem and needs primer. For low cure, clean the LED glass of ink mist first, then measure output — LED modules weaken quietly over time. The second cause is excessive head-to-material distance. On DTF, measure oven temperature at the belt rather than in the air: 110–130 °C with 2–3 minutes dwell. If the powder melts glossy but the surface is rough the dwell is short; if the film yellows or curls the temperature is too high.',
       },
       {
-        q: 'The same file printed a different colour yesterday and today.',
+        q: 'The same file prints a different colour each day',
         a: 'Colour drift is almost never a broken machine. Eliminate in order. (1) Same ICC profile and same pass mode? Change the profile, the pass count or the resolution and the colour changes with it. (2) Did the material batch change? A different lot of the same branded banner prints 5–8% off on the same profile. (3) Is the nozzle check clean? A missing nozzle in one channel shows up as a colour-balance shift long before it shows up as a line. (4) Did the room drop below 18 °C? Viscosity rises, drop volume falls and the print goes light. The permanent fix is a profile per material group plus a monthly verification print.',
       },
       {
-        q: 'There is a dusty contamination on the print — ink misting.',
+        q: 'Dust-like specks on the print (misting)',
         a: 'The first cause of misting is head-to-material distance: running at 3 mm instead of 1.5 mm is enough for the droplet to stray. The second is static — in a dry room film and vinyl charge up and pull airborne ink onto themselves; an ionising bar or proper earthing reduces it. The third is a low negative-pressure (vacuum) setting, which destabilises the meniscus and starts build-up under the head. Drop the head to the lowest height the material allows; in most cases that alone reduces the contamination.',
       },
       {
-        q: 'Is the fault the head or the board? How do I tell without buying a head?',
+        q: 'Is it the head or the board? How to tell without buying a head',
         a: 'Heads are expensive and boards are not, so test order matters. On a machine with two identical heads, swap them: if the fault moves with the head, it is the head; if it stays on the same channel, it is the driver board or the cable. On a single-head machine you run the same test by swapping the data cable and the channel on the board. Read head voltage and temperature from the service menu — if temperature reads nothing at all the problem is most likely the cable or the board, because even a dead head still reports temperature. If you like, we can run these tests with you by phone or over a remote connection.',
       },
     ];
+
+const FAQ = FAQ_TEXT.map((f, i) => ({ ...f, id: FAQ_IDS[i] }));
 
 const title = tr
   ? 'Teknik Servis: Kurulum, Bakım, Arıza Desteği | Maven'
@@ -177,6 +192,7 @@ const description = tr
       '@type': 'FAQPage',
       mainEntity: FAQ.map((f) => ({
         '@type': 'Question',
+        '@id': `${SITE.url}${path('service', locale)}#${f.id}`,
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
       })),
@@ -250,7 +266,7 @@ const description = tr
         {FAQ.map((item, i) => (
           <details name="svc-faq" open={i === 0}>
             <summary>
-              <span>{item.q}</span>
+              <h3 class="faq__q" id={item.id}>{item.q}</h3>
               <Chevron />
             </summary>
             <div class="accordion__panel"><div><p>{item.a}</p></div></div>
@@ -429,6 +445,15 @@ const description = tr
     text-wrap: balance;
   }
 
+  /* A heading inside the summary so the question carries the id that search
+     and links land on; it keeps the summary's own type. */
+  .faq__q {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-wrap: balance;
+  }
+
   .faq p {
     padding-block-end: var(--sp-6);
     color: var(--muted);
@@ -466,3 +491,17 @@ const description = tr
     min-height: 44px;
   }
 </style>
+
+<script>
+  // A link to #kafa-tikandi lands on the question; open its answer too. The
+  // id sits in the summary, which the browser does not expand on its own.
+  function openFaqFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const q = document.getElementById(id);
+    const d = q?.closest<HTMLDetailsElement>('.faq details');
+    if (d && !d.open) d.open = true;
+  }
+  document.addEventListener('astro:page-load', openFaqFromHash);
+  window.addEventListener('hashchange', openFaqFromHash);
+</script>

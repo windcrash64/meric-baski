@@ -15,11 +15,11 @@
       "scope": "primary",
       "summary": {
         "tr": "3,2 m rulodan ruloya UV baskı makinesi, 2 Epson I3200-U1 kafalı model. 3.220 mm genişliğe ve 1 mm kalınlığa kadar medya alır.",
-        "en": "A 3.2 m roll-to-roll UV printer, the 2-head I3200-U1 model of a three-model sheet. It takes media up to 3,220 mm wide and 1 mm thick."
+        "en": "A 3.2 m roll-to-roll UV printer, the 2-head I3200-U1 model of a three-model series. It takes media up to 3,220 mm wide and 1 mm thick."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, kazıma kumaş, vinil, ışık filmi, inkjet bez, 3p bez, duvar kağıdı, duvar kumaşı, kanvas, şeffaf sticker ve diğer reklam malzemeleri (broşürdeki uygulama listesi).",
-        "en": "Light box posters, car stickers, advertising hoardings, scraping fabric, vinyl, light film, inkjet cloth, 3p cloth, wallpaper, wall fabric, canvas, transparent stickers and other advertising media (the sheet's applications list).",
+        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, kazıma kumaş, vinil, ışık filmi, inkjet bez, 3p bez, duvar kağıdı, duvar kumaşı, kanvas, şeffaf sticker ve diğer reklam malzemeleri.",
+        "en": "Light box posters, car stickers, advertising hoardings, scraping fabric, vinyl, light film, inkjet cloth, 3p cloth, wallpaper, wall fabric, canvas, transparent stickers and other advertising media.",
         "source": {
           "file": "AIN-3202 3203 3204UV .pdf",
           "page": 2
@@ -121,8 +121,8 @@
           "value": "Double / Three / Four i3200-U1 Heads",
           "unit": null,
           "text": {
-            "tr": "2 adet Epson I3200-U1 kafa (tabloda 'iki / üç / dört' olarak model sırasıyla verilmiş)",
-            "en": "2 Epson I3200-U1 heads (the table lists 'Double / Three / Four' in model order)"
+            "tr": "2 adet Epson I3200-U1 kafa",
+            "en": "2 Epson I3200-U1 heads"
           },
           "raw": "Double / Three / Four i3200-U1 Heads",
           "source": {
@@ -497,11 +497,11 @@
       "scope": "primary",
       "summary": {
         "tr": "3,2 m rulodan ruloya UV baskı makinesi, 3 Epson I3200-U1 kafalı model. 3.220 mm genişliğe ve 1 mm kalınlığa kadar medya alır.",
-        "en": "A 3.2 m roll-to-roll UV printer, the 3-head I3200-U1 model of a three-model sheet. It takes media up to 3,220 mm wide and 1 mm thick."
+        "en": "A 3.2 m roll-to-roll UV printer, the 3-head I3200-U1 model of a three-model series. It takes media up to 3,220 mm wide and 1 mm thick."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, kazıma kumaş, vinil, ışık filmi, inkjet bez, 3p bez, duvar kağıdı, duvar kumaşı, kanvas, şeffaf sticker ve diğer reklam malzemeleri (broşürdeki uygulama listesi).",
-        "en": "Light box posters, car stickers, advertising hoardings, scraping fabric, vinyl, light film, inkjet cloth, 3p cloth, wallpaper, wall fabric, canvas, transparent stickers and other advertising media (the sheet's applications list).",
+        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, kazıma kumaş, vinil, ışık filmi, inkjet bez, 3p bez, duvar kağıdı, duvar kumaşı, kanvas, şeffaf sticker ve diğer reklam malzemeleri.",
+        "en": "Light box posters, car stickers, advertising hoardings, scraping fabric, vinyl, light film, inkjet cloth, 3p cloth, wallpaper, wall fabric, canvas, transparent stickers and other advertising media.",
         "source": {
           "file": "AIN-3202 3203 3204UV .pdf",
           "page": 2
@@ -603,8 +603,8 @@
           "value": "Double / Three / Four i3200-U1 Heads",
           "unit": null,
           "text": {
-            "tr": "3 adet Epson I3200-U1 kafa (tabloda 'iki / üç / dört' olarak model sırasıyla verilmiş)",
-            "en": "3 Epson I3200-U1 heads (the table lists 'Double / Three / Four' in model order)"
+            "tr": "3 adet Epson I3200-U1 kafa",
+            "en": "3 Epson I3200-U1 heads"
           },
           "raw": "Double / Three / Four i3200-U1 Heads",
           "source": {
@@ -962,11 +962,11 @@
       "scope": "primary",
       "summary": {
         "tr": "3,2 m rulodan ruloya UV baskı makinesi, 4 Epson I3200-U1 kafalı model. 3.220 mm genişliğe ve 1 mm kalınlığa kadar medya alır.",
-        "en": "A 3.2 m roll-to-roll UV printer, the 4-head I3200-U1 model of a three-model sheet. It takes media up to 3,220 mm wide and 1 mm thick."
+        "en": "A 3.2 m roll-to-roll UV printer, the 4-head I3200-U1 model of a three-model series. It takes media up to 3,220 mm wide and 1 mm thick."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, kazıma kumaş, vinil, ışık filmi, inkjet bez, 3p bez, duvar kağıdı, duvar kumaşı, kanvas, şeffaf sticker ve diğer reklam malzemeleri (broşürdeki uygulama listesi).",
-        "en": "Light box posters, car stickers, advertising hoardings, scraping fabric, vinyl, light film, inkjet cloth, 3p cloth, wallpaper, wall fabric, canvas, transparent stickers and other advertising media (the sheet's applications list).",
+        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, kazıma kumaş, vinil, ışık filmi, inkjet bez, 3p bez, duvar kağıdı, duvar kumaşı, kanvas, şeffaf sticker ve diğer reklam malzemeleri.",
+        "en": "Light box posters, car stickers, advertising hoardings, scraping fabric, vinyl, light film, inkjet cloth, 3p cloth, wallpaper, wall fabric, canvas, transparent stickers and other advertising media.",
         "source": {
           "file": "AIN-3202 3203 3204UV .pdf",
           "page": 2
@@ -1068,8 +1068,8 @@
           "value": "Double / Three / Four i3200-U1 Heads",
           "unit": null,
           "text": {
-            "tr": "4 adet Epson I3200-U1 kafa (tabloda 'iki / üç / dört' olarak model sırasıyla verilmiş)",
-            "en": "4 Epson I3200-U1 heads (the table lists 'Double / Three / Four' in model order)"
+            "tr": "4 adet Epson I3200-U1 kafa",
+            "en": "4 Epson I3200-U1 heads"
           },
           "raw": "Double / Three / Four i3200-U1 Heads",
           "source": {
@@ -2029,8 +2029,8 @@
         "en": "A 1.9 m roll-to-roll UV printer with two Epson heads. It prints CMYK or white plus CMYK on media up to 1,920 mm wide and 1.5 mm thick."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, altın ve gümüş kağıt, deri, hediye kutuları, gıda ambalajı, etiket, kumanda paneli ve anahtar baskısı (broşürdeki uygulama listesi).",
-        "en": "Light box posters, car stickers, advertising hoardings, gold and silver paper, leather, gift boxes, food packaging, labels, operation panels and switches (the sheet's applications list).",
+        "tr": "Işıklı kutu posterleri, araç sticker'ları, reklam panoları, altın ve gümüş kağıt, deri, hediye kutuları, gıda ambalajı, etiket, kumanda paneli ve anahtar baskısı.",
+        "en": "Light box posters, car stickers, advertising hoardings, gold and silver paper, leather, gift boxes, food packaging, labels, operation panels and switches.",
         "source": {
           "file": "AJ-1902UV.pdf",
           "page": 2
@@ -2536,8 +2536,8 @@
         "en": "A 1.9 m multi-layer roll-to-roll UV printer with four Epson I3200-U1 heads. It can print white, matte varnish and bronzing layers on top of CMYK."
       },
       "printsOn": {
-        "tr": "Cam sticker, PVC hediye kutusu ambalajı, ışıklı kutu posterleri, araç sticker'ları, duvar kaplaması, altın ve gümüş kağıt, deri, gıda ambalajı ve etiket baskısı (broşürdeki uygulama listesi).",
-        "en": "Glass stickers, PVC gift box packaging, light box posters, car stickers, background wall cloth, gold and silver paper, leather, food packaging and labels (the sheet's applications list).",
+        "tr": "Cam sticker, PVC hediye kutusu ambalajı, ışıklı kutu posterleri, araç sticker'ları, duvar kaplaması, altın ve gümüş kağıt, deri, gıda ambalajı ve etiket baskısı.",
+        "en": "Glass stickers, PVC gift box packaging, light box posters, car stickers, background wall cloth, gold and silver paper, leather, food packaging and labels.",
         "source": {
           "file": "AJ-1904E UV.pdf",
           "page": 2

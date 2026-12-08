@@ -533,8 +533,8 @@
           "value": "CMYKW + V",
           "unit": null,
           "text": {
-            "tr": "CMYK, W ve V (katalogdaki gibi vernik kanalı)",
-            "en": "CMYK, W and V (varnish channel as printed)"
+            "tr": "CMYK, W ve V (vernik)",
+            "en": "CMYK, W and V (varnish)"
           },
           "raw": "Colors : CMYKW + V",
           "source": {

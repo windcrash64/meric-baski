@@ -18,8 +18,8 @@
         "en": "A 600 mm DTF printer that prints on transfer film, with white ink and a choice of 2, 3 or 4 i3200-A1 heads. It runs as one line with the powder shaker and fixing machine."
       },
       "printsOn": {
-        "tr": "Transfer filmi (tabloda \"Applicable Medium\"); sonra tişört, denim, hoodie, kanvas, sırt çantası, ayakkabı gibi ürünlere transfer ediliyor.",
-        "en": "Transfer film (spec table, \"Applicable Medium\"), which is then transferred onto T-shirts, denim, hoodies, canvas, backpacks, shoes and similar items.",
+        "tr": "Transfer filmi; sonra tişört, denim, hoodie, kanvas, sırt çantası, ayakkabı gibi ürünlere transfer ediliyor.",
+        "en": "Transfer film, which is then transferred onto T-shirts, denim, hoodies, canvas, backpacks, shoes and similar items.",
         "source": {
           "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
           "page": 3
@@ -194,8 +194,8 @@
           "value": "Main top",
           "unit": null,
           "text": {
-            "tr": "Main top (tabloda basıldığı gibi)",
-            "en": "Main top (as printed)"
+            "tr": "Main top",
+            "en": "Main top"
           },
           "raw": "Main top",
           "source": {
@@ -731,8 +731,8 @@
           "value": "2*F1080 / 2*i1600-A1 / 2*i3200-A1 / i3200(8)-A1HD + i1600-A1",
           "unit": null,
           "text": {
-            "tr": "Basılı dört kafa konfigürasyonu: 2 × F1080, 2 × i1600-A1, 2 × i3200-A1 veya i3200(8)-A1HD + i1600-A1",
-            "en": "Four head configurations as printed: 2 × F1080, 2 × i1600-A1, 2 × i3200-A1, or i3200(8)-A1HD + i1600-A1"
+            "tr": "Dört kafa seçeneği: 2 × F1080, 2 × i1600-A1, 2 × i3200-A1 veya i3200(8)-A1HD + i1600-A1",
+            "en": "Four head options: 2 × F1080, 2 × i1600-A1, 2 × i3200-A1, or i3200(8)-A1HD + i1600-A1"
           },
           "raw": "Print Head: 2*F1080 / 2*i1600-A1 / 2*i3200-A1 / i3200(8)-A1HD + i1600-A1",
           "source": {
@@ -1185,8 +1185,8 @@
           "value": "2/3/4/5/6 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "2, 3, 4, 5 veya 6 adet Epson I3200-A1 kafa; I3200(8)-A1HD + I3200-A1 kombinasyonu da yazıyor",
-            "en": "2, 3, 4, 5 or 6 Epson I3200-A1 heads; also lists I3200(8)-A1HD + I3200-A1"
+            "tr": "2, 3, 4, 5 veya 6 adet Epson I3200-A1 kafa; I3200(8)-A1HD + I3200-A1 kombinasyonu da var",
+            "en": "2, 3, 4, 5 or 6 Epson I3200-A1 heads; an I3200(8)-A1HD + I3200-A1 combination is also available"
           },
           "raw": "T-shirt Digital Heat Transfer System (2/3/4/5/6 i3200-A1); EPSON i3200(8)-A1HD + I3200-A1",
           "source": {

@@ -680,8 +680,8 @@
           "value": "726X900dpi , 726X1200dpi",
           "unit": "dpi",
           "text": {
-            "tr": "726x900 dpi ve 726x1200 dpi (sayfada '726' yazıyor)",
-            "en": "726x900 dpi and 726x1200 dpi (printed '726')"
+            "tr": "726x900 dpi ve 726x1200 dpi",
+            "en": "726x900 dpi and 726x1200 dpi"
           },
           "raw": "726X900dpi , 726X1200dpi",
           "source": {

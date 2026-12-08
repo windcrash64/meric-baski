@@ -9,6 +9,7 @@
  */
 import type { Locale } from '../config/site';
 import { path } from '../i18n/routes';
+import { FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import {
   families, compact, bestSpeed, speedUnit, specLabel, brandName, variant, text as clean,
@@ -53,14 +54,26 @@ const blocks = families
     return { ...b, cells, cols };
   });
 
+const famShort = (id: string, fallback: string) => FAMILY_SHORT[id]?.[locale] ?? fallback;
+
+/* Turkish possessive + genitive after a numeral: 11'inin, 2'sinin, 9'unun.
+   The suffix follows how the number is spoken, so it is read off the last
+   non-zero word (units, else tens, else "yüz"/"bin"). */
+function trOfThe(n: number): string {
+  const units = ['', 'inin', 'sinin', 'ünün', 'ünün', 'inin', 'sının', 'sinin', 'inin', 'unun'];
+  const tens = ['', 'unun', 'sinin', 'unun', 'ının', 'sinin', 'ının', 'inin', 'inin', 'ının'];
+  const suffix = n % 10 ? units[n % 10] : n % 100 ? tens[(n % 100) / 10] : n % 1000 ? 'ünün' : 'inin';
+  return `${n}'${suffix}`;
+}
+
 const single = families.filter((f) => !blocks.some((b) => b.family.id === f.id) && f.products.some((p) => p.scope === 'primary'));
 const skipped = families.flatMap((f) => f.products).filter((p) => p.scope !== 'primary').length;
 
 const heading = tr ? 'Makine karşılaştırması' : 'Machine comparison';
 const title = tr ? 'Makine Karşılaştırma Tablosu | Maven' : 'Machine Comparison Table | Maven';
 const description = tr
-  ? 'Aynı ailedeki makineler yan yana: baskı boyutu, baskı kafası, renk sayısı, hız ve mürekkep. Değerler üreticinin teknik föyünden; teklif için yazın.'
-  : 'Machines of the same family side by side: print size, printhead, colour count, speed and ink. Values come from the maker\'s technical sheet; ask us for a quote.';
+  ? 'Aynı ailedeki makineler yan yana: baskı boyutu, baskı kafası, renk sayısı, hız ve mürekkep. Değerler üretici kataloğundan; teklif için yazın.'
+  : 'Machines of the same family side by side: print size, printhead, colour count, speed and ink. Values come from the maker\'s catalogue; ask us for a quote.';
 ---
 
 <Base locale={locale} title={title} description={description} routeKey="machines.compare">
@@ -77,13 +90,13 @@ const description = tr
         <h1>{heading}</h1>
         <p class="lead">
           {tr
-            ? 'Her tabloda aynı ailenin kendi teknik föyü olan modelleri var. Değer föyde yazıyorsa gösterilir, yazmıyorsa çizgi çıkar; hiçbir değer tahmin edilmez.'
-            : 'Each table holds the models of one family that have their own technical sheet. A value shows if the sheet gives it and a dash if not; nothing is estimated.'}
+            ? 'Her tabloda aynı aileden, üretici kataloğunda kendi teknik bilgileri olan modeller var. Değer katalogda yazıyorsa gösterilir, yazmıyorsa çizgi çıkar; hiçbir değer tahmin edilmez.'
+            : 'Each table holds the models of one family that have their own technical data in the maker\'s catalogue. A value shows if the catalogue gives it and a dash if not; nothing is estimated.'}
         </p>
         <nav aria-label={tr ? 'Tablolar' : 'Tables'}>
           <ul class="cmp__nav" role="list">
             {blocks.map((b) => (
-              <li><a class="cmp__jump" href={`#cmp-${b.family.id}`}>{b.family.label[locale]} <span class="mono cmp__n">{b.rows.length}</span></a></li>
+              <li><a class="cmp__jump" href={`#cmp-${b.family.id}`}>{famShort(b.family.id, b.family.label[locale])} <span class="mono cmp__n">{b.rows.length}</span></a></li>
             ))}
           </ul>
         </nav>
@@ -95,12 +108,22 @@ const description = tr
         <section class="cmp__block" id={`cmp-${b.family.id}`} aria-labelledby={`cmp-${b.family.id}-h`}>
           <header class="sh cmp__sh">
             <h2 class="sh__title cmp__title" id={`cmp-${b.family.id}-h`}>
-              {b.family.label[locale]} <span class="cmp__count mono">{b.rows.length} {t('models', locale)}</span>
+              {famShort(b.family.id, b.family.label[locale])} <span class="cmp__count mono">{b.rows.length} {t('models', locale)}</span>
             </h2>
             <a class="sh__more" href={path(machineFamilyRoute(b.family.id), locale)}>
-              {tr ? 'Aile sayfası' : 'Family page'}<span class="visually-hidden">: {b.family.label[locale]}</span> <span aria-hidden="true">→</span>
+              {tr
+                ? `Tüm ${famShort(b.family.id, b.family.label[locale])} modelleri`
+                : `All ${famShort(b.family.id, b.family.label[locale])} models`}
+              <span aria-hidden="true">→</span>
             </a>
           </header>
+          {b.rows.length < b.family.products.length && (
+            <p class="cmp__partial">
+              {tr
+                ? `${b.family.products.length} modelden ${trOfThe(b.rows.length)} katalog verisi var.`
+                : `${b.rows.length} of ${b.family.products.length} models have catalogue data.`}
+            </p>
+          )}
           <p class="cmp__hint" data-cmp-hint hidden>
             {tr ? 'Tablo yana kayıyor; model adı solda sabit kalır.' : 'The table scrolls sideways; the model name stays put on the left.'} <span aria-hidden="true">→</span>
           </p>
@@ -116,7 +139,8 @@ const description = tr
                 {b.rows.map((p, r) => (
                   <tr>
                     <th scope="row">
-                      <a class="link code" lang="en" href={machineHref(p, locale)}>{p.model}</a>
+                      <a class="link code cmp__model" lang="en" href={machineHref(p, locale)}>{p.model}</a>
+                      {/* Two rows share the name AJ-9060X4 UV; the variant tells them apart. */}
                       {variant(p, locale) && <span class="cmp__variant mono">{variant(p, locale)}</span>}
                       {brandName(p) && <span class="cmp__variant mono">{brandName(p)}</span>}
                     </th>
@@ -131,8 +155,8 @@ const description = tr
 
       <p class="muted cmp__foot">
         {tr
-          ? `Kısa seri kataloğundan gelen ${skipped} model ve yan ekipman bu tabloda yok; her biri kendi sayfasında ve kategori listesinde. Tek föyü olan aileler (${single.map((f) => f.label[locale]).join(', ')}) kendi kategori sayfalarında.`
-          : `The ${skipped} models and accessories that come from the short series catalogue are not in these tables; each has its own page and category listing. Families with a single sheet (${single.map((f) => f.label[locale]).join(', ')}) are on their category pages.`}
+          ? `Kısa seri kataloğundan gelen ${skipped} model ve yan ekipman bu tabloda yok; her biri kendi sayfasında ve kategori listesinde. Kendi teknik bilgisi olan tek modeli bulunan aileler (${single.map((f) => f.label[locale]).join(', ')}) kendi kategori sayfalarında.`
+          : `The ${skipped} models and accessories that come from the short series catalogue are not in these tables; each has its own page and category listing. Families with only one such model (${single.map((f) => f.label[locale]).join(', ')}) are on their category pages.`}
       </p>
     </div>
   </div>
@@ -251,6 +275,16 @@ const description = tr
   }
 
   .cmp__table td { font-family: var(--font-sans); font-variant-numeric: tabular-nums; min-width: 8rem; }
+
+  /* The code is ~20 px of text on a phone; an invisible ::before makes the
+     tap target 44 px tall without moving the row. */
+  .cmp__model::before {
+    content: '';
+    position: absolute;
+    inset: -13px 0;
+  }
+
+  .cmp__partial { margin: 0 0 var(--sp-3); font-size: var(--step--1); color: var(--muted); }
 
   .cmp__variant { display: block; font-size: var(--step--2); color: var(--muted); margin-block-start: 2px; }
 

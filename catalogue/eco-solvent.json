@@ -18,8 +18,8 @@
         "en": "A 3.2 m eco-solvent printer with 2 Epson I3200-E1 heads. It prints CMYK on media up to 3,250 mm wide and 1.5 mm thick."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları (broşürdeki uygulama listesi).",
-        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising signs (the sheet's applications list).",
+        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları.",
+        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising signs.",
         "source": {
           "file": "AIN-3202 3203 3204S .pdf",
           "page": 2
@@ -111,8 +111,8 @@
           "value": "2/4*I3200-E1 Print Heads",
           "unit": null,
           "text": {
-            "tr": "2 adet Epson I3200-E1 kafa (tabloda '2/4' olarak model sırasıyla verilmiş)",
-            "en": "2 Epson I3200-E1 heads (the table lists '2/4' in model order)"
+            "tr": "2 adet Epson I3200-E1 kafa",
+            "en": "2 Epson I3200-E1 heads"
           },
           "raw": "2/4*I3200-E1 Print Heads",
           "source": {
@@ -456,8 +456,8 @@
         "en": "A 3.2 m eco-solvent printer with 4 Epson I3200-E1 heads. It prints CMYK on media up to 3,250 mm wide and 1.5 mm thick."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları (broşürdeki uygulama listesi).",
-        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising signs (the sheet's applications list).",
+        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları.",
+        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising signs.",
         "source": {
           "file": "AIN-3202 3203 3204S .pdf",
           "page": 2
@@ -549,8 +549,8 @@
           "value": "2/4*I3200-E1 Print Heads",
           "unit": null,
           "text": {
-            "tr": "4 adet Epson I3200-E1 kafa (tabloda '2/4' olarak model sırasıyla verilmiş)",
-            "en": "4 Epson I3200-E1 heads (the table lists '2/4' in model order)"
+            "tr": "4 adet Epson I3200-E1 kafa",
+            "en": "4 Epson I3200-E1 heads"
           },
           "raw": "2/4*I3200-E1 Print Heads",
           "source": {
@@ -942,12 +942,12 @@
       "family": "eco-solvent",
       "scope": "primary",
       "summary": {
-        "tr": "1,6 m eko solvent baskı makinesi, iki Epson I3200 kafalı. CMYK basar (8 renk seçeneği de yazılı); 1.620 mm genişliğe kadar medya alır.",
-        "en": "A 1.6 m eco-solvent printer with two Epson I3200 heads. It prints CMYK (an 8-colour set is also listed) on media up to 1,620 mm wide."
+        "tr": "1,6 m eko solvent baskı makinesi, iki Epson I3200 kafalı. CMYK basar (8 renkli seçenek de var); 1.620 mm genişliğe kadar medya alır.",
+        "en": "A 1.6 m eco-solvent printer with two Epson I3200 heads. It prints CMYK (an 8-colour option is also available) on media up to 1,620 mm wide."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları; kapalı mekân ve uzun süreli dış mekân baskıları (broşürdeki uygulama metni).",
-        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising; indoor prints and long-term outdoor signs (the sheet's applications text).",
+        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları; kapalı mekân ve uzun süreli dış mekân baskıları.",
+        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising; indoor prints and long-term outdoor signs.",
         "source": {
           "file": "AJ-1602S(1)(1)(1).pdf",
           "page": 2
@@ -1416,8 +1416,8 @@
         "en": "A 1.9 m eco-solvent printer with two Epson I3200-E1 heads. It prints four colours (CMYK) on media up to 1,920 mm wide and 1.5 mm thick."
       },
       "printsOn": {
-        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları; kapalı mekân ve uzun süreli dış mekân baskıları (broşürdeki uygulama metni).",
-        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising; indoor prints and long-term outdoor signs (the sheet's applications text).",
+        "tr": "Işıklı kutu posterleri, özel araç sticker'ları, arka plan duvar bezi, etiket, reklam tabelaları, metro ve AVM reklam panoları; kapalı mekân ve uzun süreli dış mekân baskıları.",
+        "en": "Light box posters, customized car stickers, background wall cloth, labels, advertising signs, subway and shopping mall advertising; indoor prints and long-term outdoor signs.",
         "source": {
           "file": "AJ-1902S.pdf",
           "page": 2

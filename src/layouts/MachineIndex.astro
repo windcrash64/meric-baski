@@ -13,7 +13,7 @@
  */
 import { SITE, type Locale } from '../config/site';
 import { path, type RouteKey } from '../i18n/routes';
-import { FAMILY_ROLE, FAMILY_SHORT } from '../i18n/families';
+import { FAMILY_KIND, FAMILY_ROLE, FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import { families, getFamily } from '../lib/catalogue';
 import { machineFamilyName, machineFamilyRoute, machineHref } from '../lib/product';
@@ -41,72 +41,72 @@ const heading = family ? machineFamilyName(family, locale) : t('navMachines', lo
 const INTROS: Record<string, Record<Locale, string[]>> = {
   'uv-flatbed': {
     tr: [
-      'UV düz tabla makineler malzemeyi sabit bir tablada tutar, baskı kafası üzerinde gezer. Rulo makinelerin aksine cam, ahşap, metal, seramik karo ve akrilik gibi sert malzemeye doğrudan basılır; ara transfer yoktur. Föylerde malzeme kalınlığı 100 mm\'ye kadar, A-6090 UV ve AJ-9060X serisinde 180 mm\'ye kadar yazıyor.',
-      'Makineyi üç şey eler: tabla ölçüsü, malzeme kalınlığı ve kafa sayısı. İlk ikisi parçanın sığıp sığmayacağını, üçüncüsü saatte kaç metrekare çıkacağını belirler. Kısa föyle gelen modellerde eksik değerler tabloda boş bırakılmaz, hiç gösterilmez.',
+      'UV düz tabla makineler malzemeyi sabit bir tablada tutar, baskı kafası üzerinde gezer. Rulo makinelerin aksine cam, ahşap, metal, seramik karo ve akrilik gibi sert malzemeye doğrudan basılır; ara transfer yoktur. Üretici kataloğunda malzeme kalınlığı 100 mm\'ye kadar, A-6090 UV ve AJ-9060X serisinde 180 mm\'ye kadar yazıyor.',
+      'Makineyi üç şey eler: tabla ölçüsü, malzeme kalınlığı ve kafa sayısı. İlk ikisi parçanın sığıp sığmayacağını, üçüncüsü saatte kaç metrekare çıkacağını belirler. Katalogda kısa bilgisi olan modellerde eksik değerler tabloda boş bırakılmaz, hiç gösterilmez.',
     ],
     en: [
-      'A UV flatbed holds the material still on a bed and moves the printhead over it. Unlike a roll machine it prints straight onto rigid material: glass, wood, metal, ceramic tile and acrylic, with no transfer step. The sheets give media thickness up to 100 mm, and up to 180 mm on the A-6090 UV and AJ-9060X series.',
-      'Three things rule a machine in or out: bed size, material thickness and head count. The first two decide whether the part fits, the third how many square metres an hour you get. Where a model only has a short sheet, missing values are not shown as blanks; they are left out.',
+      'A UV flatbed holds the material still on a bed and moves the printhead over it. Unlike a roll machine it prints straight onto rigid material: glass, wood, metal, ceramic tile and acrylic, with no transfer step. The maker\'s catalogue gives media thickness up to 100 mm, and up to 180 mm on the A-6090 UV and AJ-9060X series.',
+      'Three things rule a machine in or out: bed size, material thickness and head count. The first two decide whether the part fits, the third how many square metres an hour you get. Where the catalogue only has a short entry for a model, missing values are not shown as blanks; they are left out.',
     ],
   },
   'uv-hybrid': {
     tr: [
       'Hibrit makineler tek şasede hem rulo hem levha basar. Rulo tarafında branda, folyo ve duvar kaplaması; levha tarafında rijit malzeme.',
-      'Düz tablayla arasındaki fark levha kalınlığıdır: AJ-1800H ve AJ-1800HT için föy 29 mm, AJ-3200HS için 35 mm yazıyor. Kalın parça basacaksanız düz tablaya bakın.',
+      'Düz tablayla arasındaki fark levha kalınlığıdır: katalogda AJ-1800H ve AJ-1800HT için 29 mm, AJ-3200HS için 35 mm yazıyor. Kalın parça basacaksanız düz tablaya bakın.',
     ],
     en: [
       'A hybrid prints both roll and rigid sheet on one chassis: banner, vinyl and wallcovering from the roll, rigid material on the flat side.',
-      'The difference from a flatbed is sheet thickness: the sheets give 29 mm for the AJ-1800H and AJ-1800HT and 35 mm for the AJ-3200HS. If you print thick parts, look at the flatbeds.',
+      'The difference from a flatbed is sheet thickness: the catalogue gives 29 mm for the AJ-1800H and AJ-1800HT and 35 mm for the AJ-3200HS. If you print thick parts, look at the flatbeds.',
     ],
   },
   'uv-roll': {
     tr: [
       'Rulodan ruloya UV makineler esnek malzemeyi ruloyla besler, basar ve sarar. UV mürekkep anında kürlendiği için baskı hemen laminasyona veya konfeksiyona gider.',
-      'Model adı ipucu verir: ilk iki hane genişlik sınıfıdır (16 = 1,6 m, 19 = 1,9 m, 32 = 3,2 m), son hane çoğunlukla kafa sayısı. Seri kataloğundan gelen modellerde genişlik bir sınıf etiketidir, föyde yazan azami baskı genişliği değildir.',
+      'Model adı ipucu verir: ilk iki hane genişlik sınıfıdır (16 = 1,6 m, 19 = 1,9 m, 32 = 3,2 m), son hane çoğunlukla kafa sayısı. Seri kataloğundan gelen modellerde genişlik bir sınıf etiketidir, katalogda yazan azami baskı genişliği değildir.',
     ],
     en: [
       'Roll-to-roll UV machines feed, print and wind flexible media. UV ink cures at once, so the print goes straight to lamination or finishing.',
-      'The model name is a hint: the first two digits are the width class (16 = 1.6 m, 19 = 1.9 m, 32 = 3.2 m) and the last is usually the head count. For models from the series catalogue the width is a class label, not a maximum print width stated on a sheet.',
+      'The model name is a hint: the first two digits are the width class (16 = 1.6 m, 19 = 1.9 m, 32 = 3.2 m) and the last is usually the head count. For models from the series catalogue the width is a class label, not a maximum print width stated in the catalogue.',
     ],
   },
   'uv-dtf': {
     tr: [
       'UV DTF, A filme UV mürekkeple basar, B filmle laminasyon yapar. Çıkan kristal etiket cam, metal, plastik ve eğri yüzeylere ısı veya pres olmadan yapışır.',
-      'Listede iki makine var: A-600 Pro (föyde 600 mm\'ye kadar film, baskı sırasında laminasyon) ve 300 mm baskı genişlikli A3 UV DTF.',
+      'Listede iki makine var: A-600 Pro (katalogda 600 mm\'ye kadar film, baskı sırasında laminasyon) ve 300 mm baskı genişlikli A3 UV DTF.',
     ],
     en: [
       'UV DTF prints UV ink onto an A film and laminates it with a B film. The crystal label that comes out sticks to glass, metal, plastic and curved surfaces without heat or a press.',
-      'There are two machines in the list: the A-600 Pro (film up to 600 mm wide on its sheet, laminating while it prints) and the A3 UV DTF with a 300 mm print width.',
+      'There are two machines in the list: the A-600 Pro (film up to 600 mm wide per the catalogue, laminating while it prints) and the A3 UV DTF with a 300 mm print width.',
     ],
   },
   dtf: {
     tr: [
       'DTF\'de tasarım PET filme basılır, toz serpilir, fırında eritilir ve preste kumaşa aktarılır. Kumaş rengi ve cinsi fark etmez; pamuk, polyester ve karışımlarda aynı çalışır.',
-      'Yazıcı, toz serpme ve fiksaj ayrı ünitelerdir; DTF Super föyü hepsini tek hat olarak veriyor. Baskı genişlikleri 300, 420, 600 ve 800 mm.',
+      'Yazıcı, toz serpme ve fiksaj ayrı ünitelerdir; üretici kataloğu DTF Super adıyla hepsini tek hat olarak veriyor. Baskı genişlikleri 300, 420, 600 ve 800 mm.',
     ],
     en: [
       'DTF prints the design onto PET film, applies powder, cures it in an oven and transfers it to fabric under a press. Fabric colour and fibre do not matter: cotton, polyester and blends behave the same.',
-      'Printer, powder shaker and fixing unit are separate machines; the DTF Super sheet presents them as one line. Print widths are 300, 420, 600 and 800 mm.',
+      'Printer, powder shaker and fixing unit are separate machines; the maker\'s catalogue presents them as one line, the DTF Super. Print widths are 300, 420, 600 and 800 mm.',
     ],
   },
   'textile-tx': {
     tr: [
       'TX serisi süblimasyon makineleri transfer kâğıdına basar; ısı ve basınçla boya polyester lifin içine geçer. Baskı lifin içindedir, elde his bırakmaz ve yıkamada solmaz.',
-      'Föylerde bu makineler "sublimation printer" olarak adlandırılıyor ve çoğunda hangi malzemeye basıldığı yazmıyor; yalnızca AJ-1908TX ve AJ-2008TX Plus föyü ısı transfer kâğıdını açıkça belirtiyor. Kalender ayrı bir makinedir ve bu listede yok.',
+      'Üretici kataloğu bu makinelere "sublimation printer" diyor ve çoğunda hangi malzemeye basıldığı yazmıyor; yalnızca AJ-1908TX ve AJ-2008TX Plus için ısı transfer kâğıdı açıkça yazıyor. Kalender ayrı bir makinedir ve bu listede yok.',
     ],
     en: [
       'The TX series are sublimation printers: they print to transfer paper, and heat and pressure move the dye into polyester fibre. The image sits inside the fibre, with no hand feel and no wash-out.',
-      'The sheets call these "sublimation printers" and most do not name the media; only the AJ-1908TX and AJ-2008TX Plus sheets state heat transfer paper outright. The calender is a separate machine and is not in this list.',
+      'The maker\'s catalogue calls these "sublimation printers" and for most does not name the media; only the AJ-1908TX and AJ-2008TX Plus entries state heat transfer paper outright. The calender is a separate machine and is not in this list.',
     ],
   },
   'eco-solvent': {
     tr: [
       'Eko solvent rulo makineler tabela folyosu, branda ve araç giydirme işinin ana makinesidir. Listede 1,6, 1,9 ve 3,2 m modeller var; kafalar Epson i3200 serisi.',
-      'Kafa sayısı hızı belirler: AJ-1904S föyünde 4 kafayla CMYK, 4 geçiş, 720 × 1200 dpi\'de 89 m²/sa yazıyor.',
+      'Kafa sayısı hızı belirler: katalogda AJ-1904S için 4 kafayla CMYK, 4 geçiş, 720 × 1200 dpi\'de 89 m²/sa yazıyor.',
     ],
     en: [
       'Eco-solvent roll printers are the workhorse for signage vinyl, banner and vehicle graphics. The list has 1.6, 1.9 and 3.2 m models, all on Epson i3200-series heads.',
-      'Head count sets the speed: the AJ-1904S sheet gives 89 m²/h with four heads, CMYK, 4 passes at 720 × 1200 dpi.',
+      'Head count sets the speed: the catalogue gives the AJ-1904S 89 m²/h with four heads, CMYK, 4 passes at 720 × 1200 dpi.',
     ],
   },
   label: {
@@ -119,18 +119,18 @@ const INTROS: Record<string, Record<Locale, string[]>> = {
   },
   specialty: {
     tr: [
-      'İki özel makine: AJ-360C silindirik ve konik şişelere 360 derece basar (4 Ricoh G6 kafa); AJ-S580 3D çok katmanlı doku baskısı yapar (5 Epson kafa). İkisi de yalnızca seri kataloğunda geçiyor, ayrıntılı föyleri yok.',
+      'İki özel makine: AJ-360C silindirik ve konik şişelere 360 derece basar (4 Ricoh G6 kafa); AJ-S580 3D çok katmanlı doku baskısı yapar (5 Epson kafa). İkisi de yalnızca seri kataloğunda kısaca geçiyor; ayrıntılı teknik bilgileri yok.',
     ],
     en: [
-      'Two specialty machines: the AJ-360C prints 360 degrees on cylindrical and conical bottles (4 Ricoh G6 heads); the AJ-S580 prints 3D multi-layer texture (5 Epson heads). Both appear only in the series catalogue and have no detailed sheet.',
+      'Two specialty machines: the AJ-360C prints 360 degrees on cylindrical and conical bottles (4 Ricoh G6 heads); the AJ-S580 prints 3D multi-layer texture (5 Epson heads). Both appear only briefly in the series catalogue, with no detailed technical data.',
     ],
   },
   'dtf-accessory': {
     tr: [
-      'DTF hattının yanındaki ekipman: toz serpme, çift istasyonlu ısı presi, yağ dumanı filtreleri (AS50, AS100) ve 6090CT kesim makinesi. Hepsi DTF Super föyünden.',
+      'DTF hattının yanındaki ekipman: toz serpme, çift istasyonlu ısı presi, yağ dumanı filtreleri (AS50, AS100) ve 6090CT kesim makinesi. Hepsi üreticinin DTF Super kataloğundan.',
     ],
     en: [
-      'Equipment beside a DTF line: the powder shaker, a double-station heat press, oil-fume filters (AS50, AS100) and the 6090CT cutter. All of it comes from the DTF Super sheet.',
+      'Equipment beside a DTF line: the powder shaker, a double-station heat press, oil-fume filters (AS50, AS100) and the 6090CT cutter. All of it comes from the maker\'s DTF Super catalogue.',
     ],
   },
   'cutting-table': {
@@ -180,11 +180,11 @@ const title = family
 
 const description = family
   ? (tr
-    ? `${heading}: ${machines.length} model. Baskı alanı, baskı kafası, renk ve hız; üreticinin föyünden. Teklif için yazın.`
-    : `${heading}: ${machines.length} ${machines.length === 1 ? 'model' : 'models'}. Print area, printhead, colours and speed from the maker's sheet. Ask us for a quote.`)
+    ? `${heading}: ${machines.length} model. Baskı alanı, baskı kafası, renk ve hız; üretici kataloğundan. Teklif için yazın.`
+    : `${heading}: ${machines.length} ${machines.length === 1 ? 'model' : 'models'}. Print area, printhead, colours and speed from the maker's catalogue. Ask us for a quote.`)
   : (tr
-    ? `${machines.length} model: UV, DTF, süblimasyon, eko solvent, etiket ve kesim. Baskı alanı, baskı kafası, renk ve hız; üreticinin föyünden. Teklif için yazın.`
-    : `${machines.length} models: UV, DTF, sublimation, eco-solvent, label and cutting. Print area, printhead, colours and speed from the maker's sheet. Ask us for a quote.`);
+    ? `${machines.length} model: UV, DTF, süblimasyon, eko solvent, etiket ve kesim. Baskı alanı, baskı kafası, renk ve hız; üretici kataloğundan. Teklif için yazın.`
+    : `${machines.length} models: UV, DTF, sublimation, eco-solvent, label and cutting. Print area, printhead, colours and speed from the maker's catalogue. Ask us for a quote.`);
 
 const compareHref = path('machines.compare', locale);
 ---
@@ -224,8 +224,8 @@ const compareHref = path('machines.compare', locale);
           : (
             <p class="cat__lead">
               {tr
-                ? `${groups.length} ailede ${machines.length} model; her kartta üreticinin föyündeki baskı ölçüsü yazıyor.`
-                : `${machines.length} models in ${groups.length} families; each card shows the print size from the maker's sheet.`}
+                ? `${groups.length} ailede ${machines.length} model; her kartta üretici kataloğundaki baskı ölçüsü yazıyor.`
+                : `${machines.length} models in ${groups.length} families; each card shows the print size from the maker's catalogue.`}
             </p>
           )}
       </header>
@@ -292,16 +292,17 @@ const compareHref = path('machines.compare', locale);
                 <div class="ixfam" data-ix-group={g.id}>
                   <header class="sh ixfam__head">
                     <h2 class="sh__title ixfam__title">
-                      {machineFamilyName(g.id, locale)}
+                      {famShort(g.id)}
                       <span class="ixfam__n mono">{n} {n === 1 && !tr ? 'model' : t('models', locale)}</span>
                     </h2>
                     <a class="sh__more" href={famHref}>
                       {n > CAP
                         ? (tr ? `Tümünü gör (${n})` : `See all (${n})`)
-                        : (tr ? 'Aile sayfası' : 'Family page')}
-                      <span class="visually-hidden">: {machineFamilyName(g.id, locale)}</span>
+                        : (tr ? `Tüm ${famShort(g.id)} modelleri` : `All ${famShort(g.id)} models`)}
+                      {n > CAP && <span class="visually-hidden">: {famShort(g.id)}</span>}
                       <span aria-hidden="true">→</span>
                     </a>
+                    {FAMILY_KIND[g.id] && <p class="ixfam__kind">{FAMILY_KIND[g.id][locale]}</p>}
                     {FAMILY_ROLE[g.id] && <p class="sh__lead ixfam__lead">{FAMILY_ROLE[g.id][locale]}</p>}
                   </header>
                   <ul class="ixgrid" role="list">
@@ -366,8 +367,10 @@ const compareHref = path('machines.compare', locale);
     display: grid;
     gap: var(--sp-4);
     padding-block: var(--sp-5);
-    margin-block-end: var(--sp-7);
-    border-block: var(--border) solid var(--rule);
+    margin-block-end: var(--sp-6);
+    /* Top rule only: the first family heading brings its own rule, and two
+       stacked hairlines read as a rendering fault on a phone. */
+    border-block-start: var(--border) solid var(--rule);
   }
 
   @media (min-width: 1024px) {
@@ -519,13 +522,24 @@ const compareHref = path('machines.compare', locale);
 
   /* `.sh__lead` caps at 58ch, which lets a short line ride up beside the link;
      here it must always sit on its own row under the heading. */
-  .ixfam__lead { font-size: var(--step-0); max-width: none; }
+  .ixfam__lead { order: 4; font-size: var(--step-0); max-width: none; }
+
+  /* What the short heading stands for ("rulo ve tabla"), on its own line. */
+  .ixfam__kind {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
 
   /* Phone: the one-line description waits on the family page; the list stays short. */
   @media (max-width: 767px) {
     .ixfam + .ixfam { margin-block-start: var(--sp-7); }
     .ixfam__head { margin-block-end: var(--sp-4); }
     .ixfam__lead { display: none; }
+    /* The kind line sits straight under the short name; the link follows. */
+    .ixfam__head .sh__more { order: 4; }
   }
 
   /* --- filtering: one flat grid of every match ---------------------------- */

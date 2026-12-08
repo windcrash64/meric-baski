@@ -14,8 +14,8 @@
       "family": "textile-tx",
       "scope": "primary",
       "summary": {
-        "tr": "Süblimasyon mürekkepli, 1,9 m baskı genişlikli, 2 adet I3200-A1 kafalı rulo yazıcı. 4 pas 720x1200 dpi modunda 40 m²/sa verdiği yazıyor.",
-        "en": "A 1.9 m dye-sublimation roll printer with two I3200-A1 heads and CMYK ink. The sheet lists 40 m²/h at 4 pass, 720x1200 dpi."
+        "tr": "Süblimasyon mürekkepli, 1,9 m baskı genişlikli, 2 adet I3200-A1 kafalı rulo yazıcı. Üretici kataloğuna göre 4 pas 720x1200 dpi modunda 40 m²/sa basıyor.",
+        "en": "A 1.9 m dye-sublimation roll printer with two I3200-A1 heads and CMYK ink. The maker's catalogue gives 40 m²/h at 4 pass, 720x1200 dpi."
       },
       "printsOn": null,
       "applications": {
@@ -481,8 +481,8 @@
       "family": "textile-tx",
       "scope": "primary",
       "summary": {
-        "tr": "Süblimasyon mürekkepli, 1,9 m baskı genişlikli rulo yazıcı; üç I3200-A1 kafa. Broşürde hız değeri yalnızca dört kafalı model için verilmiş.",
-        "en": "A 1.9 m dye-sublimation roll printer with three I3200-A1 heads. The brochure gives speeds only for the four-head model."
+        "tr": "Süblimasyon mürekkepli, 1,9 m baskı genişlikli rulo yazıcı; üç I3200-A1 kafa. Üretici kataloğu hız değerini yalnızca dört kafalı model için veriyor.",
+        "en": "A 1.9 m dye-sublimation roll printer with three I3200-A1 heads. The maker's catalogue gives speeds only for the four-head model."
       },
       "printsOn": null,
       "applications": {
@@ -916,8 +916,8 @@
       "family": "textile-tx",
       "scope": "primary",
       "summary": {
-        "tr": "Süblimasyon mürekkepli, 1,9 m baskı genişlikli rulo yazıcı; dört I3200-A1 kafa. Kapakta 4 pas 720x1200 dpi için 80 m²/sa yazıyor.",
-        "en": "A 1.9 m dye-sublimation roll printer with four I3200-A1 heads. The cover lists 80 m²/h at 4 pass, 720x1200 dpi."
+        "tr": "Süblimasyon mürekkepli, 1,9 m baskı genişlikli rulo yazıcı; dört I3200-A1 kafa. Üretici kataloğuna göre 4 pas 720x1200 dpi modunda 80 m²/sa basıyor.",
+        "en": "A 1.9 m dye-sublimation roll printer with four I3200-A1 heads. The maker's catalogue gives 80 m²/h at 4 pass, 720x1200 dpi."
       },
       "printsOn": null,
       "applications": {
@@ -1387,7 +1387,7 @@
       "scope": "primary",
       "summary": {
         "tr": "4 adet I3200-A1 kafalı, süblimasyon mürekkepli endüstriyel rulo yazıcı; baskı genişliği 1900 mm, en fazla 1000 m jumbo rulo yüklenebiliyor.",
-        "en": "An industrial dye-sublimation roll printer with four I3200-A1 heads and a 1900 mm print width. The sheet says it takes jumbo rolls up to 1000 m."
+        "en": "An industrial dye-sublimation roll printer with four I3200-A1 heads and a 1900 mm print width. It takes jumbo rolls up to 1000 m."
       },
       "printsOn": null,
       "applications": {
@@ -1972,12 +1972,12 @@
       "family": "textile-tx",
       "scope": "primary",
       "summary": {
-        "tr": "1,9 m süblimasyon yazıcı; 8 adet Epson I3200-A1 kafa, transfer kağıdına basıyor. Tek pasta 380 m²/sa yazıyor.",
-        "en": "A 1.9 m dye-sublimation printer with eight Epson I3200-A1 heads, printing on heat transfer paper. The sheet lists 380 m²/h at 1 pass."
+        "tr": "1,9 m süblimasyon yazıcı; 8 adet Epson I3200-A1 kafa, transfer kağıdına basıyor. Üretici tek pasta 380 m²/sa veriyor.",
+        "en": "A 1.9 m dye-sublimation printer with eight Epson I3200-A1 heads, printing on heat transfer paper. The maker gives 380 m²/h at 1 pass."
       },
       "printsOn": {
-        "tr": "Transfer kağıdı (tabloda \"Print Media: Heat Transfer Paper\").",
-        "en": "Heat transfer paper (spec table, \"Print Media\").",
+        "tr": "Transfer kağıdı.",
+        "en": "Heat transfer paper.",
         "source": {
           "file": "AJ-1908TX 黑灰(1).pdf",
           "page": 2
@@ -2033,8 +2033,8 @@
           "value": ">=30",
           "unit": "g",
           "text": {
-            "tr": "En az 30 g (tabloda \"Thickness\" satırında verilmiş)",
-            "en": "At least 30 g (printed on the \"Thickness\" row)"
+            "tr": "En az 30 g",
+            "en": "At least 30 g"
           },
           "raw": "≥30g",
           "source": {
@@ -2586,12 +2586,12 @@
       "family": "textile-tx",
       "scope": "primary",
       "summary": {
-        "tr": "2 m süblimasyon yazıcı; 8 adet Epson I3200-A1 kafa, transfer kağıdına basıyor. Tek pasta 380 m²/sa yazıyor; 1000 m jumbo rulo yüklenebiliyor.",
-        "en": "A 2 m dye-sublimation printer with eight Epson I3200-A1 heads, printing on heat transfer paper. The sheet lists 380 m²/h at 1 pass and jumbo rolls up to 1000 m."
+        "tr": "2 m süblimasyon yazıcı; 8 adet Epson I3200-A1 kafa, transfer kağıdına basıyor. Üretici tek pasta 380 m²/sa veriyor; 1000 m jumbo rulo yüklenebiliyor.",
+        "en": "A 2 m dye-sublimation printer with eight Epson I3200-A1 heads, printing on heat transfer paper. The maker gives 380 m²/h at 1 pass; it takes jumbo rolls up to 1000 m."
       },
       "printsOn": {
-        "tr": "Transfer kağıdı (tabloda \"Print Media: Heat Transfer Paper\").",
-        "en": "Heat transfer paper (spec table, \"Print Media\").",
+        "tr": "Transfer kağıdı.",
+        "en": "Heat transfer paper.",
         "source": {
           "file": "AJ-2008TX Plus 黑灰_复制.pdf",
           "page": 2
@@ -2647,8 +2647,8 @@
           "value": ">=30",
           "unit": "g",
           "text": {
-            "tr": "En az 30 g (tabloda \"Thickness\" satırında verilmiş)",
-            "en": "At least 30 g (printed on the \"Thickness\" row)"
+            "tr": "En az 30 g",
+            "en": "At least 30 g"
           },
           "raw": "≥30g",
           "source": {
@@ -3245,8 +3245,8 @@
           "value": 1300,
           "unit": "mm",
           "text": {
-            "tr": "1,3 m sınıfı (katalog hız tablosunu \"1.3m single I3200 Print Heads Speed\" diye etiketliyor)",
-            "en": "1.3 m class (the catalogue labels the speed table \"1.3m single I3200 Print Heads Speed\")"
+            "tr": "1,3 m sınıfı",
+            "en": "1.3 m class"
           },
           "raw": "* 1.3m single I3200 Print Heads Speed",
           "source": {
@@ -3678,8 +3678,8 @@
           "value": "6 × Epson S3200",
           "unit": null,
           "text": {
-            "tr": "6 adet Epson S3200 baskı kafası (katalog iki model için sırayla \"6/8\" yazıyor)",
-            "en": "6 × Epson S3200 print heads (catalogue prints \"6/8\" for the two models in order)"
+            "tr": "6 adet Epson S3200 baskı kafası",
+            "en": "6 × Epson S3200 print heads"
           },
           "raw": "Epson 6/8*S3200 Print Heads",
           "source": {
@@ -3831,8 +3831,8 @@
           "value": "8 × Epson S3200",
           "unit": null,
           "text": {
-            "tr": "8 adet Epson S3200 baskı kafası (katalog iki model için sırayla \"6/8\" yazıyor)",
-            "en": "8 × Epson S3200 print heads (catalogue prints \"6/8\" for the two models in order)"
+            "tr": "8 adet Epson S3200 baskı kafası",
+            "en": "8 × Epson S3200 print heads"
           },
           "raw": "Epson 6/8*S3200 Print Heads",
           "source": {
@@ -4164,8 +4164,8 @@
           "value": "8 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "8 adet Epson I3200-A1 baskı kafası (katalog iki model için sırayla \"8/16\" yazıyor)",
-            "en": "8 × Epson I3200-A1 print heads (catalogue prints \"8/16\" for the two models in order)"
+            "tr": "8 adet Epson I3200-A1 baskı kafası",
+            "en": "8 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 8/16*i3200-A1 Print Heads",
           "source": {
@@ -4318,8 +4318,8 @@
           "value": "16 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "16 adet Epson I3200-A1 baskı kafası (katalog iki model için sırayla \"8/16\" yazıyor)",
-            "en": "16 × Epson I3200-A1 print heads (catalogue prints \"8/16\" for the two models in order)"
+            "tr": "16 adet Epson I3200-A1 baskı kafası",
+            "en": "16 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 8/16*i3200-A1 Print Heads",
           "source": {
@@ -4618,8 +4618,8 @@
           "value": "2 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "2 adet Epson I3200-A1 baskı kafası (katalog üç model için sırayla \"2/3/4\" yazıyor)",
-            "en": "2 × Epson I3200-A1 print heads (catalogue prints \"2/3/4\" for the three models in order)"
+            "tr": "2 adet Epson I3200-A1 baskı kafası",
+            "en": "2 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 2/3/4*i3200-A1 Print Heads",
           "source": {
@@ -4736,8 +4736,8 @@
           "value": "2 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "2 adet Epson I3200-A1 baskı kafası (katalog üç model için sırayla \"2/3/4\" yazıyor)",
-            "en": "2 × Epson I3200-A1 print heads (catalogue prints \"2/3/4\" for the three models in order)"
+            "tr": "2 adet Epson I3200-A1 baskı kafası",
+            "en": "2 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 2/3/4*i3200-A1 Print Heads",
           "source": {
@@ -4854,8 +4854,8 @@
           "value": "3 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "3 adet Epson I3200-A1 baskı kafası (katalog üç model için sırayla \"2/3/4\" yazıyor)",
-            "en": "3 × Epson I3200-A1 print heads (catalogue prints \"2/3/4\" for the three models in order)"
+            "tr": "3 adet Epson I3200-A1 baskı kafası",
+            "en": "3 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 2/3/4*i3200-A1 Print Heads",
           "source": {
@@ -4972,8 +4972,8 @@
           "value": "3 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "3 adet Epson I3200-A1 baskı kafası (katalog üç model için sırayla \"2/3/4\" yazıyor)",
-            "en": "3 × Epson I3200-A1 print heads (catalogue prints \"2/3/4\" for the three models in order)"
+            "tr": "3 adet Epson I3200-A1 baskı kafası",
+            "en": "3 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 2/3/4*i3200-A1 Print Heads",
           "source": {
@@ -5090,8 +5090,8 @@
           "value": "4 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "4 adet Epson I3200-A1 baskı kafası (katalog üç model için sırayla \"2/3/4\" yazıyor)",
-            "en": "4 × Epson I3200-A1 print heads (catalogue prints \"2/3/4\" for the three models in order)"
+            "tr": "4 adet Epson I3200-A1 baskı kafası",
+            "en": "4 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 2/3/4*i3200-A1 Print Heads",
           "source": {
@@ -5226,8 +5226,8 @@
           "value": "4 × Epson I3200-A1",
           "unit": null,
           "text": {
-            "tr": "4 adet Epson I3200-A1 baskı kafası (katalog üç model için sırayla \"2/3/4\" yazıyor)",
-            "en": "4 × Epson I3200-A1 print heads (catalogue prints \"2/3/4\" for the three models in order)"
+            "tr": "4 adet Epson I3200-A1 baskı kafası",
+            "en": "4 × Epson I3200-A1 print heads"
           },
           "raw": "Epson 2/3/4*i3200-A1 Print Heads",
           "source": {

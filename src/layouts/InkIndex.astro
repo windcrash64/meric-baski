@@ -45,12 +45,12 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponen
 
 const INTRO: Record<Locale, string[]> = {
   tr: [
-    'Bu sitede mürekkep ürün listesi yok. Elimizdeki bilgi, her makinenin föyünde mürekkep için yazanlardır: mürekkep türü, renk kanalları ve besleme sistemi. Aşağıda makineler mürekkep türüne göre gruplanmış.',
-    'Mürekkep, film, toz ve sarf siparişi için makinenizin modelini yazın; hangi kalemin o makineye uyduğunu birlikte netleştirelim. Föyde yazmayan bir değeri (raf ömrü, ambalaj, dayanım) burada vermiyoruz.',
+    'Bu sitede mürekkep ürün listesi yok. Elimizdeki bilgi, üretici kataloğunda her makinenin mürekkebi için yazanlardır: mürekkep türü, renk kanalları ve besleme sistemi. Aşağıda makineler mürekkep türüne göre gruplanmış.',
+    'Mürekkep, film, toz ve sarf siparişi için makinenizin modelini yazın; hangi kalemin o makineye uyduğunu birlikte netleştirelim. Katalogda yazmayan bir değeri (raf ömrü, ambalaj, dayanım) burada vermiyoruz.',
   ],
   en: [
-    'There is no ink product list on this site. What we have is what each machine\'s sheet says about its ink: the ink type, colour channels and supply system. Below, machines are grouped by ink process.',
-    'For ink, film, powder and supplies, write your machine model and we will settle together which item fits it. A value the sheet does not give (shelf life, packaging, durability) is not given here.',
+    'There is no ink product list on this site. What we have is what each machine\'s catalogue entry says about its ink: the ink type, colour channels and supply system. Below, machines are grouped by ink process.',
+    'For ink, film, powder and supplies, write your machine model and we will settle together which item fits it. A value the catalogue does not give (shelf life, packaging, durability) is not given here.',
   ],
 };
 
@@ -58,8 +58,8 @@ const title = tr
   ? 'Mürekkep ve Sarf: Makineye Göre Mürekkep Türü | Maven'
   : 'Inks and Supplies: Ink Type by Machine | Maven';
 const description = tr
-  ? `${total} makinenin mürekkep türü, renk kanalları ve besleme sistemi, üreticinin föyünden. Mürekkep siparişi için makine modelinizi yazın.`
-  : `Ink type, colour channels and supply system for ${total} machines, from the maker's sheets. Write your machine model to order ink.`;
+  ? `${total} makinenin mürekkep türü, renk kanalları ve besleme sistemi, üretici kataloğundan. Mürekkep siparişi için makine modelinizi yazın.`
+  : `Ink type, colour channels and supply system for ${total} machines, from the maker's catalogue. Write your machine model to order ink.`;
 ---
 
 <Base
@@ -120,8 +120,8 @@ const description = tr
               {g.rows.map((p, i) => (
                 <tr data-ink-more={i >= 3 ? '' : undefined}>
                   <th scope="row">
-                    <a class="link code" lang="en" href={machineHref(p, locale)}>{p.model}</a>
-                    {/* Two sheets share the name AJ-9060X4 UV; the variant tells them apart. */}
+                    <a class="link code ink__model" lang="en" href={machineHref(p, locale)}>{p.model}</a>
+                    {/* Two catalogue entries share the name AJ-9060X4 UV; the variant tells them apart. */}
                     {variant(p, locale) && <span class="ink__variant mono">{variant(p, locale)}</span>}
                   </th>
                   <td data-label={specLabel('inkType', locale)}>{cell(p, 'inkType') ?? '—'}</td>
@@ -249,6 +249,9 @@ const description = tr
   .ink-table th[scope='row'] { width: 18%; color: var(--ink); }
   .ink-table th[scope='row'] .link { white-space: nowrap; }
   .ink-table thead th { width: auto; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.1em; text-transform: uppercase; }
+  /* The code is ~20 px of text on a phone; an invisible ::before makes the
+     tap target 44 px tall without moving the row. */
+  .ink__model::before { content: ''; position: absolute; inset: -13px 0; }
   .ink__variant { display: block; font-size: var(--step--2); color: var(--muted); margin-block-start: 2px; font-weight: 400; }
   .ink-table td { font-family: var(--font-sans); font-variant-numeric: normal; }
 

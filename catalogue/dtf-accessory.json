@@ -959,8 +959,8 @@
             "en": "Mix transfer width"
           },
           "text": {
-            "tr": "Sayfada \"Mix Transfer Width: Unlimited\" yazıyor",
-            "en": "The sheet reads \"Mix Transfer Width: Unlimited\""
+            "tr": "Karışık transfer genişliği sınırsız",
+            "en": "Mixed transfer width: unlimited"
           },
           "raw": "Mix Transfer Width Unlimited",
           "source": {
@@ -1137,8 +1137,8 @@
         "en": "A powder shaker for DTF film, 0-600 mm media width, with a mesh belt conveyor, heating, drying, cold-air cooling and automatic winding."
       },
       "printsOn": {
-        "tr": "Naylon, kimyasal elyaf, pamuk, deri, mayo, wetsuit, PVC, EVA vb. (tabloda \"Applicable Medium\").",
-        "en": "Nylon, chemical fiber, cotton, leather, swimwear, wetsuit, PVC, EVA, etc. (spec table, \"Applicable Medium\").",
+        "tr": "Naylon, kimyasal elyaf, pamuk, deri, mayo, wetsuit, PVC, EVA vb.",
+        "en": "Nylon, chemical fiber, cotton, leather, swimwear, wetsuit, PVC, EVA, etc.",
         "source": {
           "file": "AIN DTF SUPER  新款抖粉机器 黑白.pdf",
           "page": 4
@@ -1321,8 +1321,8 @@
             "en": "Powder control structure"
           },
           "text": {
-            "tr": "Yan baffle yapısı ve aralıklı akıllı toz modu; dolu toz kutusuyla 8 saat çalışma testi yapıldığı yazıyor",
-            "en": "Side baffle structure and intermittent smart powder mode; the sheet reports an 8-hour run on one full powder box"
+            "tr": "Yan baffle yapısı ve aralıklı akıllı toz modu; üretici, dolu bir toz kutusuyla 8 saat çalıştığını belirtiyor",
+            "en": "Side baffle structure and intermittent smart powder mode; the maker reports an 8-hour run on one full powder box"
           },
           "raw": "in our test, the machine can continue to work for 8 hours with a full box of powder",
           "source": {
