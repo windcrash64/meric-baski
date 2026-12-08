@@ -77,6 +77,9 @@ const siblings = family.products.filter((m) => m.id !== p.id).slice(0, SIBLING_C
 const siblingRail = siblings.length > 4;
 
 const href = path('machines', locale, routeExtra[locale]);
+/* The quote form reads ?urun= and fills "İlgilendiğiniz ürün", so the owner
+   does not have to type the model again. */
+const quoteHref = `${path('quote', locale)}?urun=${encodeURIComponent(p.model)}`;
 const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponent(
   tr
     ? `Merhaba, ${p.model} hakkında teklif almak istiyorum. ${new URL(href, SITE.url).href}`
@@ -156,6 +159,11 @@ const productSchema = {
         </h1>
         {sub && <p class="pdp__variant mono">{sub}</p>}
         <p class="lead">{summary(p, locale)}</p>
+        <p class="pdp__seller">
+          {tr
+            ? "Bu makineyi Türkiye'de Maven satıyor. Kurulum ve servis için bize ulaşın."
+            : 'Maven sells this machine in Turkey. Contact us for installation and service.'}
+        </p>
 
         {metrics.length > 0 && (
           <dl class="metrics">
@@ -180,13 +188,13 @@ const productSchema = {
         {p.scope === 'series-catalogue' && (
           <p class="pdp__note muted">
             {tr
-              ? 'Bu model için elimizde üreticinin kısa seri kataloğundaki bilgi var; kendi teknik föyü yok. Eksik değerleri göstermiyoruz. Ayrıntı için yazın.'
+              ? 'Bu model için elimizde üreticinin kısa seri kataloğundaki bilgi var; kendi teknik kataloğu yok. Eksik değerleri göstermiyoruz. Ayrıntı için yazın.'
               : 'For this model we only have the entry in the maker\'s short series catalogue, not its own technical sheet. Missing values are not shown. Write to us for detail.'}
           </p>
         )}
 
         <div class="cluster pdp__cta">
-          <a class="btn" href={path('quote', locale)}>
+          <a class="btn" href={quoteHref}>
             {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
           </a>
           <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">
@@ -237,7 +245,7 @@ const productSchema = {
           <h2 class="sh__title">{tr ? 'Atölyenize sığar mı?' : 'Will it fit your workshop?'}</h2>
           <p class="sh__lead">
             {tr
-              ? 'Ölçüler üreticinin föyünden. Çizim ölçeklidir: yanında 1,75 m boyunda bir kişi ve standart bir kapı var.'
+              ? 'Ölçüler üretici kataloğundan. Çizim ölçeklidir: yanında 1,75 m boyunda bir kişi ve standart bir kapı var.'
               : 'Sizes are from the maker\'s sheet. The drawing is to scale, next to a 1.75 m person and a standard door.'}
           </p>
         </header>
@@ -264,7 +272,7 @@ const productSchema = {
       <div class="shell">
         <header class="sh">
           <h2 class="sh__title">{t('specifications', locale)}</h2>
-          <p class="sh__lead">{tr ? 'Üreticinin teknik föyündeki değerler, föyde yazdığı gibi.' : 'Values from the maker\'s technical sheet, as the sheet gives them.'}</p>
+          <p class="sh__lead">{tr ? 'Değerler üretici kataloğundan, katalogda yazdığı gibi.' : 'Values from the maker\'s catalogue, as written there.'}</p>
         </header>
         <div class="specs">
 
@@ -298,13 +306,13 @@ const productSchema = {
 
           {rows.length > 0 && (
             <div class="reveal">
-              <SpecTable rows={rows} caption={tr ? 'Teknik föy' : 'Specification sheet'} />
+              <SpecTable rows={rows} caption={tr ? 'Teknik bilgiler' : 'Specifications'} />
             </div>
           )}
 
           {extras.length > 0 && (
             <div class="reveal extras-block">
-              <h3 class="eyebrow">{tr ? 'Föyde yazan diğer özellikler' : 'Other features on the sheet'}</h3>
+              <h3 class="eyebrow">{tr ? 'Katalogda yazan diğer özellikler' : 'Other features in the catalogue'}</h3>
               <dl class="extras">
                 {extras.map((e) => (
                   <div class="extra">
@@ -322,7 +330,7 @@ const productSchema = {
 
   <!-- SIBLINGS -------------------------------------------------------------- -->
   {siblings.length > 0 && (
-    <section class="section section--ruled" id="benzer" data-ground="paper" data-accent="cyan">
+    <section class="section section--ruled" id="benzer" data-ground="paper" data-accent="cyan" data-pagefind-ignore="all">
       <div class="shell">
         <div data-rail-group={siblingRail ? '' : undefined}>
           <header class="sh">
@@ -374,11 +382,25 @@ const productSchema = {
   )}
 
   <!-- STICKY MOBILE ACTIONS -------------------------------------------------- -->
-  <nav class="sticky-actions" data-pagefind-ignore aria-label={t('getQuote', locale)}>
-    <a href={path('quote', locale)}>{t('getQuote', locale)}</a>
+  <nav class="sticky-actions" data-pagefind-ignore data-shown="false" aria-label={t('getQuote', locale)}>
+    <a href={quoteHref}>{t('getQuote', locale)}</a>
     <a href={wa} target="_blank" rel="noopener">WhatsApp</a>
   </nav>
 </Base>
+
+<script is:inline>
+  // The sticky Teklif/WhatsApp bar repeats the hero buttons, so it only
+  // appears once those have scrolled out of view.
+  (() => {
+    const cta = document.querySelector('.pdp__cta');
+    const bar = document.querySelector('.sticky-actions');
+    if (!bar) return;
+    if (!cta || !('IntersectionObserver' in window)) { bar.setAttribute('data-shown', 'true'); return; }
+    new IntersectionObserver(([e]) => {
+      bar.setAttribute('data-shown', String(!e.isIntersecting && e.boundingClientRect.top < 0));
+    }).observe(cta);
+  })();
+</script>
 
 <style>
   .pdp__crumbs {
@@ -549,10 +571,30 @@ const productSchema = {
 
   #ne-basar, #olculer, #teknik, #benzer { scroll-margin-top: calc(var(--header-h-condensed) + 48px); }
 
+  /* When the header slides away on scroll, the jump row moves up with it
+     instead of leaving an empty band above. */
+  :global(html:has(.site-header[data-hidden='true'])) .jump { top: 0; }
+
+  .jump__list { padding-block: 4px; }
+
+  :global(.sticky-actions) { transition: transform var(--d-base) var(--e-out); }
+  :global(.sticky-actions[data-shown='false']) { transform: translateY(110%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jump, :global(.sticky-actions) { transition: none; }
+  }
+
+  .pdp__seller {
+    margin: var(--sp-3) 0 0;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
   /* --- jump links: one quiet row that sticks under the header --- */
   .jump {
     position: sticky;
     top: var(--header-h-condensed);
+    transition: top var(--d-base) var(--e-in-out);
     z-index: var(--z-sticky);
     background: var(--paper);
     border-block: var(--border) solid var(--rule);

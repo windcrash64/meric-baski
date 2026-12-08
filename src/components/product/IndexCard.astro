@@ -46,7 +46,7 @@ const code = [p.model, variant(p, 'tr'), variant(p, 'en')].filter(Boolean).map((
                    sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw" />
         : <span class="ixc__noimg code" lang="en" aria-hidden="true">{p.model}</span>}
     </span>
-    <span class="ixc__model code" lang="en">{p.model}</span>
+    <span class="ixc__model code" lang="en">{p.model.split('/').map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</span>
     <span class="ixc__fam">{fam}{v && <span class="ixc__var"> · {v}</span>}</span>
     {figure && (
       <span class="ixc__fig">
@@ -88,7 +88,7 @@ const code = [p.model, variant(p, 'tr'), variant(p, 'en')].filter(Boolean).map((
     padding: var(--sp-3);
     font-size: var(--step-1);
     color: color-mix(in srgb, var(--ink) 24%, transparent);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     text-align: center;
   }
 
@@ -103,7 +103,7 @@ const code = [p.model, variant(p, 'tr'), variant(p, 'en')].filter(Boolean).map((
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .ixc__fam {

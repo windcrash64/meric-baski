@@ -28,15 +28,15 @@ i18n:
           dijitale, hacmi ofsete verin.
       - q: "Gıda ambalajı basabilir miyim?"
         a: >-
-          Kataloğa aldığımız föylerin hiçbirinde mürekkebin gıda teması veya
+          Kataloğa aldığımız katalogların hiçbirinde mürekkebin gıda teması veya
           migrasyon değeri yazmıyor; belge görmeden gıdayla doğrudan temas eden
           yüzeye basmayın. Ambalajın dış yüzeyi, etiket ve teşhir kutusunda bu
           kısıt yok.
       - q: "Kristal etiket makinesi ne kadar iş çıkarır?"
         a: >-
-          A-600 Pro föyü 8 geçişte (720 × 1200 dpi) 7 m²/sa veriyor, beyazlı ve
+          A-600 Pro kataloğu 8 geçişte (720 × 1200 dpi) 7 m²/sa veriyor, beyazlı ve
           vernikli işin hızını yazmıyor. Beyaz katman hızı yarıya yaklaştırır
-          (AJ-1602 UV föyünde CMYK 21, beyaz + CMYK 11 m²/sa); mümkünse kendi
+          (AJ-1602 UV kataloğunda CMYK 21, beyaz + CMYK 11 m²/sa); mümkünse kendi
           dosyanızla demo baskı isteyin.
       - q: "Kutuyu ve bıçak izini kim keser?"
         a: >-
@@ -46,7 +46,7 @@ i18n:
           kesim belirler.
       - q: "Kristal etiket ne kadar dayanır?"
         a: >-
-          A-600 Pro föyü etiketin ısı gerektirmediğini ve eğri, pürüzlü yüzeye
+          A-600 Pro kataloğu etiketin ısı gerektirmediğini ve eğri, pürüzlü yüzeye
           yapıştığını söylüyor; dayanım ya da yıkama süresi yazmıyor. Bulaşık
           makinesine girecek bir üründe önce kendi ürününüzde numune deneyin.
   en:

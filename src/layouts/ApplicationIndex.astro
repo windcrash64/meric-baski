@@ -107,7 +107,7 @@ const COPY = {
     machinesH: 'Hangi makine',
     machinesAll: (n: number) => `${n} makinenin ${CAP} tanesi. Tamamı aile sayfalarında:`,
     inkH: 'Hangi mürekkep',
-    inkLead: 'Bu işi yapan makinelerin föyünde yazan mürekkep türleri.',
+    inkLead: 'Bu işi yapan makinelerin kataloğunda yazan mürekkep türleri.',
     inkMore: 'Makineye göre mürekkep',
     tipsH: 'Bilmeniz gerekenler',
     closeH: 'Ne bastığınızı yazın, makineyi birlikte seçelim.',
@@ -171,7 +171,7 @@ const title = app
 
 const description = app
   ? (tr
-      ? `${heading}: ${appMachines.length} makine, ${appInks.length} mürekkep türü, ${appSubstrates.length} malzeme. Hangi işin hangi makineyle basıldığı, üreticinin föyünden.`
+      ? `${heading}: ${appMachines.length} makine, ${appInks.length} mürekkep türü, ${appSubstrates.length} malzeme. Hangi işin hangi makineyle basıldığı, üreticinin kataloğundan.`
       : `${heading}: ${appMachines.length} machines, ${appInks.length} ink types, ${appSubstrates.length} materials. Which job runs on which machine, from the maker's sheets.`)
   : (tr
       ? 'Reklam ve tabela, ambalaj ve etiket, mobilya, cam ve metal, tekstil, araç giydirme. Altı sektör; her biri için makine, mürekkep ve malzeme eşleşmesi.'

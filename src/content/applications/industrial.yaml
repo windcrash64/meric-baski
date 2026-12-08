@@ -29,7 +29,7 @@ i18n:
           saat bekleyin ve ISO 2409 çapraz kesme testi yapın.
       - q: "Bu işler için hangi makine gerekir?"
         a: >-
-          Düz parça için UV düz tabla: föylerde malzeme kalınlığı 100 mm'ye
+          Düz parça için UV düz tabla: kataloglarda malzeme kalınlığı 100 mm'ye
           kadar (AJ-2513 UV, AJ-3220, IF ve FG serileri), A-6090 UV ve AJ-9060X
           serisinde 180 mm'ye kadar. Şişe ve silindirik parça için AJ-360C
           silindirik baskı makinesi var, ya da UV DTF ile etiket basıp ürüne uygularsınız.
@@ -40,7 +40,7 @@ i18n:
           şartname emaye istiyorsa UV yanlış teknolojidir.
       - q: "Endüstriyel ortamda baskı ne kadar dayanır?"
         a: >-
-          Föylerde dayanım süresi yazmıyor, o yüzden süre vermiyoruz. Kesme
+          Kataloglarda dayanım süresi yazmıyor, o yüzden süre vermiyoruz. Kesme
           sıvısı, temizlik kimyasalı ya da yakıt teması varsa numuneyi o
           kimyasalla deneyin.
       - q: Aynı parçayı aylar sonra bastığımda renk tutar mı?

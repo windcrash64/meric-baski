@@ -587,6 +587,11 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     transition: clip-path var(--d-slow) var(--e-out);
   }
 
+  /* The panel starts where the header actually ends: 60px once condensed. */
+  .site-header[data-condensed='true'] ~ .mobile-nav {
+    top: var(--header-h-condensed);
+  }
+
   .mobile-nav[data-open='true'] {
     clip-path: inset(0 0 0 0);
   }

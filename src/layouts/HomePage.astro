@@ -68,7 +68,7 @@ const title = tr
   ? 'UV, DTF ve Süblimasyon Baskı Makineleri | Maven'
   : 'UV, DTF and Dye-Sublimation Printers | Maven';
 const description = tr
-  ? `UV düz tabla, UV rulo, DTF, süblimasyon ve eko solvent baskı makineleri; mürekkep ve sarf. ${products.length} model, ölçüleri ve teknik föyleriyle.`
+  ? `UV düz tabla, UV rulo, DTF, süblimasyon ve eko solvent baskı makineleri; mürekkep ve sarf. ${products.length} model, ölçüleri ve teknik katalog bilgileriyle.`
   : `UV flatbed, UV roll, DTF, dye-sublimation and eco-solvent printers; inks and consumables. ${products.length} models with sizes and spec sheets.`;
 ---
 
@@ -107,7 +107,7 @@ const description = tr
             <a href="#makine-bul" data-pick={a.pick}>
               {withPhotos && a.img && (
                 <span class="answers__img">
-                  <Picture src={a.img} alt="" ratio="none" graded={false} sizes="(min-width: 1024px) 16vw, (min-width: 768px) 19vw, 64px" priority={i === 0} />
+                  <Picture src={a.img} alt="" ratio="none" graded={false} sizes="(min-width: 960px) 17vw, 64px" priority={i === 0} />
                 </span>
               )}
               <span class="answers__label">{a[locale]}</span>
@@ -188,7 +188,7 @@ const description = tr
     <div class="shell band__inner">
       <div>
         <h2 class="band__h">{tr ? 'Mürekkep ve sarf' : 'Inks and consumables'}</h2>
-        <p class="band__b">{tr ? 'Her makinenin föyünde yazan mürekkep türü ve renk kanalları, makineye göre tek listede.' : 'The ink type and colour channels from each machine’s sheet, in one list by machine.'}</p>
+        <p class="band__b">{tr ? 'Her makinenin kataloğunda yazan mürekkep türü ve renk kanalları, makineye göre tek listede.' : 'The ink type and colour channels from each machine’s catalogue, in one list by machine.'}</p>
       </div>
       <a class="btn btn--outline" href={path('inks', locale)}>
         {tr ? 'Makineye göre mürekkep' : 'Ink by machine'}<span class="btn__arrow" aria-hidden="true">→</span>
@@ -265,7 +265,7 @@ const description = tr
     border-top: 2px solid var(--ink);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 960px) {
     .answers { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .answers li + li { border-inline-start: var(--border) solid var(--rule); }
   }
@@ -287,7 +287,7 @@ const description = tr
     letter-spacing: -0.01em;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 960px) {
     .answers a { min-height: 5.5rem; align-items: flex-start; padding: var(--sp-4); border-bottom: 0; }
     .answers li:first-child a { padding-inline-start: 0; }
   }
@@ -341,7 +341,7 @@ const description = tr
   [data-photos] .answers a { justify-content: flex-start; gap: var(--sp-4); padding-block: var(--sp-2); }
   [data-photos] .answers__label { flex: 1; }
 
-  @media (min-width: 768px) {
+  @media (min-width: 960px) {
     [data-photos] .answers a {
       display: grid;
       grid-template-columns: 1fr auto;

@@ -30,7 +30,7 @@ const machX = personX + 260 + gap;
 const frontW = machX + w;
 const frontH = Math.max(DOOR_H, h);
 const pad = Math.max(frontW, 3500) * 0.06;
-const fs = Math.max(frontW, 3500) / 30;      // label size, ~constant on screen
+const fs = Math.max(frontW, 3500) / 24;   // ~12px labels on a 360px phone      // label size, ~constant on screen
 const dimOff = fs * 1.6;
 
 const vbFront = `${-pad} ${-frontH - pad} ${frontW + pad * 2} ${frontH + pad * 2 + dimOff + fs * 1.4}`;
@@ -39,7 +39,7 @@ const vbFront = `${-pad} ${-frontH - pad} ${frontW + pad * 2} ${frontH + pad * 2
 const gridW = Math.ceil((w + 1000) / 1000) * 1000;
 const gridD = Math.ceil((d + 1000) / 1000) * 1000;
 const offX = (gridW - w) / 2, offY = (gridD - d) / 2;
-const fsTop = Math.max(gridW, 3000) / 22;
+const fsTop = Math.max(gridW, 3000) / 18;
 const padTop = fsTop * 1.5;
 const vbTop = `${-padTop} ${-padTop} ${gridW + padTop * 2} ${gridD + padTop * 2.4}`;
 const area = ((w / 1000) * (d / 1000)).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 1 });
@@ -80,14 +80,14 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
         <g class="sd__ref">
           <rect x={doorX} y={-DOOR_H} width={DOOR_W} height={DOOR_H} />
           <line x1={doorX + DOOR_W - 120} y1={-1000} x2={doorX + DOOR_W - 60} y2={-1000} />
-          <text x={doorX + DOOR_W / 2} y={-DOOR_H - fs * 0.6} font-size={fs * 0.8} text-anchor="middle">{L.door}</text>
+          <text x={doorX + DOOR_W / 2} y={-DOOR_H - fs * 0.6} font-size={fs * 0.9} text-anchor="middle">{L.door}</text>
         </g>
 
         <!-- person -->
         <g class="sd__ref" transform={`translate(${personX} 0)`}>
           <circle cx="0" cy="-1640" r="105" />
           <path d={PERSON} />
-          <text x="0" y={-PERSON_H - fs * 0.6} font-size={fs * 0.8} text-anchor="middle">{L.person}</text>
+          <text x="0" y={-PERSON_H - fs * 0.6} font-size={fs * 0.9} text-anchor="middle">{L.person}</text>
         </g>
 
         <!-- machine envelope -->
@@ -106,7 +106,7 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
           <line x1={machX + w + dimOff * 0.7} y1={0} x2={machX + w + dimOff * 0.7} y2={-h} />
           <line x1={machX + w + dimOff * 0.7 - fs * 0.4} y1={-h} x2={machX + w + dimOff * 0.7 + fs * 0.4} y2={-h} />
           <line x1={machX + w + dimOff * 0.7 - fs * 0.4} y1={0} x2={machX + w + dimOff * 0.7 + fs * 0.4} y2={0} />
-          <text x={machX + w + dimOff * 0.7} y={-h - fs * 0.6} font-size={fs} text-anchor="middle">{mm(h, locale)}</text>
+          <text x={machX + w + dimOff * 0.7} y={-h - fs * 0.6} font-size={fs} text-anchor="middle">{mm(h, locale)} mm</text>
         </g>
       </svg>
       <p class="sd__cap mono">{L.front}</p>

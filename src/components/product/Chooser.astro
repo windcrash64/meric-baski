@@ -12,7 +12,7 @@ import type { Locale } from '../../config/site';
 import { path } from '../../i18n/routes';
 import { products, getFamily, type Product } from '../../lib/catalogue';
 import { machineHref } from '../../lib/product';
-import { productImage } from '../../lib/media';
+import { productImage, isStudio } from '../../lib/media';
 import { FAMILY_SHORT } from '../../i18n/families';
 import Picture from '../media/Picture.astro';
 
@@ -58,7 +58,7 @@ const cards = products
     return { p, w, cats, img: productImage(p.id) };
   })
   .filter((c) => c.cats.length > 0)
-  .sort((a, b) => (a.w ?? 99999) - (b.w ?? 99999));
+  .sort((a, b) => Number(isStudio(b.p.id)) - Number(isStudio(a.p.id)) || (a.w ?? 99999) - (b.w ?? 99999));
 
 const cm = (w: number) => (w / 10).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 0 });
 ---
@@ -100,7 +100,7 @@ const cm = (w: number) => (w / 10).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maxi
             <span class="chooser__img">
               {c.img && <Picture src={c.img} alt="" ratio="card" graded={false} fit="contain" sizes="(min-width: 1024px) 18vw, 44vw" />}
             </span>
-            <span class="chooser__model code" lang="en">{c.p.model}</span>
+            <span class="chooser__model code" lang="en">{c.p.model.split('/').map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</span>
             <span class="chooser__meta">
               {FAMILY_SHORT[c.p.family]?.[locale] ?? getFamily(c.p.family)?.label[locale]}
               {c.w && <>{' · '}{cm(c.w)} cm</>}
@@ -273,7 +273,7 @@ const cm = (w: number) => (w / 10).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maxi
     padding: var(--sp-3) var(--sp-4) 0;
     font-size: var(--step-0);
     font-weight: 600;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .chooser__meta {
