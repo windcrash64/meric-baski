@@ -28,13 +28,21 @@ const [kind, ...ids] = process.argv.slice(2);
 /** Forward slashes, so the path reads the same to Codex on Windows. */
 const fwd = (p) => p.split(path.sep).join('/');
 
+/* Per-machine extras. Third-party artwork printed on media in a brochure photo
+   (cartoon characters, other brands' logos) is not the maker's to license, so
+   it is swapped for neutral print; the machine itself still may not change. */
+const EXTRA = {
+  'dtf-super-6202-6203-6204': 'Exception for the printed film only: replace the cartoon characters and slogans printed on the film with neutral colourful abstract stickers (circles, stripes, leaves), same layout and size. The machine stays exactly as in the photo.',
+};
+
 const MACHINE = (id) => `$imagegen Use the attached photo as the only reference. Make a clean studio product photograph of THIS EXACT machine.
 Rules, in order of importance:
 1. Do not change the machine. Keep its shape, proportions, panel layout, colours, stickers, labels, logos, buttons, screens, rails and every visible part exactly as in the photo. Do not add, remove, restyle, straighten or "improve" any part. If a part is unclear, keep it unclear rather than inventing detail.
-2. Keep the same camera angle and perspective as the photo.
-3. Remove the background and any brochure text or graphics around the machine.
-4. Put the machine on a seamless light warm-grey studio background (#ECEAE6 wall rolling into a slightly darker floor) with a soft, natural contact shadow under it. Even, soft studio light.
-5. Landscape 3:2, the machine filling about 80% of the width, centred.
+2. Keep the exact height-to-width proportions of every part: do not compress, stretch, shorten or widen anything. If the frame is too narrow, add more background instead.
+3. Keep the same camera angle and perspective as the photo.
+4. Remove the background and any brochure text, callout lines, dots or graphics around the machine.${EXTRA[id] ? `\n${EXTRA[id]}` : ''}
+5. Put the machine on a seamless light warm-grey studio background (#ECEAE6 wall rolling into a slightly darker floor) with a soft, natural contact shadow under it. Even, soft studio light.
+6. Landscape 3:2, the machine filling about 80% of the width, centred.
 Do not try to save or move the file; just generate it.`;
 
 const SCENES = {
