@@ -257,7 +257,9 @@ async function build(file, { role = 'machine', dest, crop }) {
     emitted.push(w);
     const resized = src.clone().resize({ width: w, withoutEnlargement: true });
     for (const [fmt, opts] of [
-      ['avif', { quality: QUALITY.avif, effort: 6 }],
+      // Effort 4, not 6: 2.5x faster for ~4% larger files. At 6 a Vercel
+      // build spent ~20 s per studio photo, about 14 minutes per deploy.
+      ['avif', { quality: QUALITY.avif, effort: 4 }],
       ['webp', { quality: QUALITY.webp, effort: 5 }],
       ['jpeg', { quality: QUALITY.jpeg, mozjpeg: true }],
     ]) {
@@ -332,8 +334,17 @@ async function main() {
 
   const manifest = {};
   let total = 0;
-  for (const job of jobs) {
-    const res = await build(job.file, job);
+  // Three sources at a time; the manifest keeps the job order.
+  const done = new Array(jobs.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    while (next < jobs.length) {
+      const i = next++;
+      done[i] = await build(jobs[i].file, jobs[i]);
+    }
+  }));
+  for (const [i, job] of jobs.entries()) {
+    const res = done[i];
     manifest[job.dest] = { intrinsic: res.intrinsic, widths: res.emitted };
     const bytes = res.results.reduce((a, r) => a + r.bytes, 0);
     total += bytes;
