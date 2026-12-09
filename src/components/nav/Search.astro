@@ -2,15 +2,16 @@
 /**
  * Site search: a button in the header and a native <dialog>.
  *
- * The index is built after `astro build` by Pagefind (static files under
- * /pagefind/, one index per <html lang>), so search works on a static host
- * with no server. The dialog is a real modal: showModal() traps focus, Esc
- * closes it, focus returns to the button. Results are plain links; nothing
- * here needs JavaScript to be reachable — without it the button is a link to
- * the machine list.
+ * The index is Pagefind's (static, built after `astro build`), so search reads
+ * every page's text: model codes, materials, jobs, ink names, service answers.
+ * The dialog shows the first few hits as you type and links to the full
+ * results page (/ara/), which has the filters. The dialog is a real modal:
+ * showModal() traps focus, Esc closes it, focus returns to the button. Without
+ * JavaScript the button is a link to the results page.
  */
 import type { Locale } from '../../config/site';
 import { path } from '../../i18n/routes';
+import { searchLabels } from '../../i18n/search';
 
 export interface Props {
   locale: Locale;
@@ -27,16 +28,14 @@ const SUGGEST = tr
 const L = {
   open: tr ? 'Ara' : 'Search',
   label: tr ? 'Sitede ara' : 'Search the site',
-  placeholder: tr ? 'Model, malzeme ya da arıza yazın' : 'Type a model, material or fault',
+  placeholder: tr ? 'Model, malzeme, iş ya da arıza yazın' : 'Type a model, material, job or fault',
   close: tr ? 'Kapat' : 'Close',
   try: tr ? 'Örnek aramalar' : 'Try',
-  none: tr ? 'Sonuç yok. Başka bir kelime deneyin ya da bize WhatsApp’tan yazın.' : 'No results. Try another word, or message us on WhatsApp.',
-  count: tr ? 'sonuç' : 'results',
-  loading: tr ? 'Aranıyor…' : 'Searching…',
 };
+const searchHref = path('search', locale);
 ---
 
-<a class="search-btn" href={path('machines', locale)} data-search-open aria-haspopup="dialog" aria-label={L.label}>
+<a class="search-btn" href={searchHref} data-search-open aria-haspopup="dialog" aria-label={L.label}>
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
     <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
     <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
@@ -44,14 +43,15 @@ const L = {
   <span class="search-btn__label">{L.open}</span>
 </a>
 
-<dialog class="search" data-search aria-label={L.label} data-ground="paper">
-  <form class="search__bar" method="dialog" role="search" data-search-form>
+<dialog class="search" data-search aria-label={L.label} data-ground="paper"
+        data-labels={JSON.stringify(searchLabels(locale))} data-href={searchHref}>
+  <form class="search__bar" action={searchHref} method="get" role="search" data-search-form>
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
       <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
       <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
     </svg>
     <label class="visually-hidden" for="search-q">{L.label}</label>
-    <input id="search-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+    <input id="search-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
            placeholder={L.placeholder} data-search-input />
     <button type="button" class="search__close" data-search-close>{L.close}</button>
   </form>
@@ -60,91 +60,88 @@ const L = {
     <div class="search__suggest" data-search-suggest>
       <p class="eyebrow">{L.try}</p>
       <ul role="list">
-        {SUGGEST.map((s) => <li><button type="button" data-q={s}>{s}</button></li>)}
+        {SUGGEST.map((q) => <li><button type="button" data-q={q}>{q}</button></li>)}
       </ul>
     </div>
     <p class="search__status muted" role="status" aria-live="polite" data-search-status></p>
-    <ol class="search__results" role="list" data-search-results></ol>
+    <ol class="hits" role="list" data-search-results></ol>
+    <a class="search__all" data-search-all hidden href={searchHref}></a>
   </div>
 </dialog>
 
-<script is:inline define:vars={{ L }}>
-  (() => {
-    const dlg = document.querySelector('[data-search]');
-    if (!dlg || typeof dlg.showModal !== 'function') return;
-    const input = dlg.querySelector('[data-search-input]');
-    const list = dlg.querySelector('[data-search-results]');
-    const status = dlg.querySelector('[data-search-status]');
-    const suggest = dlg.querySelector('[data-search-suggest]');
-    let pf = null, seq = 0, timer = 0;
+<script>
+  import { search, renderHit, pagefind, type Labels } from '../../scripts/search';
 
-    const load = async () => {
-      if (pf) return pf;
-      try {
-        pf = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
-        await pf.options({ excerptLength: 22 });
-      } catch { pf = false; }
-      return pf;
-    };
+  /* The header is swapped on every client-side navigation (ClientRouter), so
+     the dialog is bound again on each astro:page-load. Document listeners are
+     added once and always look up the current dialog. Clicks are caught in the
+     capture phase so the router does not follow the fallback link first. */
+  const current = () => document.querySelector<HTMLDialogElement>('[data-search]');
+  const open = () => {
+    const dlg = current();
+    if (!dlg || typeof dlg.showModal !== 'function') return false;
+    dlg.showModal();
+    dlg.querySelector<HTMLInputElement>('[data-search-input]')?.focus();
+    pagefind();
+    return true;
+  };
 
-    const render = (items) => {
-      list.replaceChildren(...items.map((r) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = r.url;
-        const t = document.createElement('span');
-        t.className = 'search__title';
-        t.textContent = (r.meta && r.meta.title ? r.meta.title : r.url).replace(/\s*\|\s*Maven$/, '');
-        const e = document.createElement('span');
-        e.className = 'search__excerpt';
-        e.innerHTML = r.excerpt; // Pagefind escapes page text and only adds <mark>.
-        a.append(t, e);
-        li.append(a);
-        return li;
-      }));
-    };
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as Element).closest?.('[data-search-open]');
+    if (b && open()) { ev.preventDefault(); ev.stopPropagation(); }
+  }, true);
 
-    const run = async (q) => {
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === '/' && !current()?.open && !/input|textarea|select/i.test(document.activeElement?.tagName || '')) {
+      if (open()) ev.preventDefault();
+    }
+  });
+
+  const bind = () => {
+    const dlg = current();
+    if (!dlg || dlg.dataset.bound) return;
+    dlg.dataset.bound = '1';
+    const L = JSON.parse(dlg.dataset.labels ?? '{}') as Labels;
+    const href = dlg.dataset.href ?? '/ara/';
+    const input = dlg.querySelector<HTMLInputElement>('[data-search-input]')!;
+    const list = dlg.querySelector<HTMLOListElement>('[data-search-results]')!;
+    const status = dlg.querySelector<HTMLElement>('[data-search-status]')!;
+    const suggest = dlg.querySelector<HTMLElement>('[data-search-suggest]')!;
+    const all = dlg.querySelector<HTMLAnchorElement>('[data-search-all]')!;
+    const SHOW = 6;
+    let seq = 0;
+    let timer = 0;
+
+    const run = async (raw: string) => {
       const my = ++seq;
-      q = q.trim();
+      const q = raw.trim();
       suggest.hidden = q.length > 0;
-      if (!q) { list.replaceChildren(); status.textContent = ''; return; }
+      if (!q) { list.replaceChildren(); status.textContent = ''; all.hidden = true; return; }
       status.textContent = L.loading;
-      const api = await load();
-      if (!api) { status.textContent = L.none; return; }
-      const res = await api.search(q);
+      const r = await search(q, '', SHOW);
       if (my !== seq) return;
-      const items = await Promise.all(res.results.slice(0, 12).map((r) => r.data()));
-      if (my !== seq) return;
-      render(items);
-      status.textContent = items.length ? `${res.results.length} ${L.count}` : L.none;
+      if (!r) { status.textContent = L.none; return; }
+      list.replaceChildren(...r.hits.map((h) => renderHit(h, L)));
+      status.textContent = r.total ? `${r.total} ${L.count}` : L.none;
+      all.hidden = r.total <= SHOW;
+      all.href = `${href}?q=${encodeURIComponent(q)}`;
+      all.textContent = `${L.all} (${r.total}) →`;
     };
 
-    // Delegated: search triggers further down the page (the home hero) exist
-    // after this script runs.
-    document.addEventListener('click', (ev) => {
-      const b = ev.target.closest && ev.target.closest('[data-search-open]');
-      if (!b) return;
-      ev.preventDefault();
-      dlg.showModal();
-      input.focus();
-      load();
-    });
-    dlg.querySelector('[data-search-close]').addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-search-close]')!.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
     // A search field clears itself on the first Escape; close in one press instead.
     dlg.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); dlg.close(); } });
-    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => run(input.value), 120); });
-    dlg.querySelector('[data-search-form]').addEventListener('submit', (ev) => { ev.preventDefault(); run(input.value); });
-    suggest.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {
-      input.value = b.dataset.q; input.focus(); run(input.value);
+    // Following a result closes the dialog before the router swaps the page.
+    list.addEventListener('click', () => dlg.close());
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 120); });
+    suggest.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => b.addEventListener('click', () => {
+      input.value = b.dataset.q ?? ''; input.focus(); run(input.value);
     }));
-    document.addEventListener('keydown', (ev) => {
-      if (ev.key === '/' && !dlg.open && !/input|textarea|select/i.test(document.activeElement?.tagName || '')) {
-        ev.preventDefault(); dlg.showModal(); input.focus(); load();
-      }
-    });
-  })();
+  };
+
+  document.addEventListener('astro:page-load', bind);
+  bind();
 </script>
 
 <style is:global>
@@ -249,22 +246,63 @@ const L = {
   .search__status { margin: 0; font-size: var(--step--1); }
   .search__status:empty { display: none; }
 
-  .search__results {
-    margin: var(--sp-3) 0 0;
-    padding: 0;
-    list-style: none;
+  .search__all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--sp-3);
+    color: var(--ink);
+    font-weight: 600;
   }
 
-  .search__results a {
+  /* --- result rows, shared with the search page --- */
+  .hits { margin: var(--sp-3) 0 0; padding: 0; list-style: none; }
+
+  .hit__link {
     display: grid;
-    gap: var(--sp-1);
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
     padding-block: var(--sp-4);
     border-bottom: var(--border) solid var(--rule);
     color: inherit;
     text-decoration: none;
   }
 
-  .search__title { font-weight: 600; font-size: var(--step-0); }
-  .search__excerpt { font-size: var(--step--1); color: var(--muted); }
-  .search__excerpt mark { background: var(--yellow); color: var(--ink); padding-inline: 1px; }
+  .hit__media {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--bone);
+  }
+
+  .hit__media img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Pages without a picture get a quiet letter mark by kind. */
+  .hit__media[data-kind]::before {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .hit__media[data-kind='application']::before { content: 'UYG'; }
+  .hit__media[data-kind='ink']::before { content: 'INK'; }
+  .hit__media[data-kind='page']::before { content: '—'; }
+  :lang(en) .hit__media[data-kind='application']::before { content: 'APP'; }
+
+  .hit__text { display: grid; gap: 2px; min-width: 0; }
+  .hit__kind { font-size: var(--step--2); color: var(--muted); }
+  .hit__title { font-weight: 600; font-size: var(--step-0); }
+  .hit__excerpt { font-size: var(--step--1); color: var(--muted); }
+  .hit__excerpt mark { background: var(--yellow); color: var(--ink); padding-inline: 1px; }
+
+  @media (hover: hover) {
+    .hit__link:hover .hit__title { text-decoration: underline; text-underline-offset: 0.2em; }
+  }
+
+  @media (max-width: 479px) {
+    .hit__link { grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-3); }
+    .hit__media { width: 72px; }
+  }
 </style>

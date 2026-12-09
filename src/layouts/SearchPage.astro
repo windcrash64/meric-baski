@@ -1,0 +1,156 @@
+---
+/**
+ * Search results page (/ara/?q=…, /en/search/?q=…).
+ *
+ * Reads the whole site through Pagefind: model codes, print heads, materials,
+ * jobs, ink names, service answers. Results can be narrowed to machines,
+ * applications or other pages. The page itself is not indexed.
+ */
+import type { Locale } from '../config/site';
+import { path } from '../i18n/routes';
+import { searchLabels } from '../i18n/search';
+import Base from './Base.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tr = locale === 'tr';
+const heading = tr ? 'Arama' : 'Search';
+const L = searchLabels(locale);
+const KINDS = ['machine', 'category', 'application', 'ink', 'page'] as const;
+---
+
+<Base
+  locale={locale}
+  title={`${heading} | Maven`}
+  description={tr ? 'Makine, malzeme, iş ve mürekkep araması.' : 'Search machines, materials, jobs and inks.'}
+  routeKey="search"
+  noindex
+>
+  <div class="srch" data-ground="paper" data-accent="cyan" data-srch data-labels={JSON.stringify(L)}>
+    <div class="shell">
+      <Breadcrumb locale={locale} crumbs={[{ label: heading }]} />
+      <h1 class="srch__h1">{heading}</h1>
+
+      <form class="srch__form" method="get" role="search" data-srch-form>
+        <label class="visually-hidden" for="srch-q">{tr ? 'Aranacak kelime' : 'Search term'}</label>
+        <input id="srch-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+               placeholder={tr ? 'Model, malzeme, iş ya da arıza' : 'Model, material, job or fault'} data-srch-input />
+        <button class="btn" type="submit">{tr ? 'Ara' : 'Search'}</button>
+      </form>
+
+      <div class="srch__filters" role="group" aria-label={tr ? 'Sonuç türü' : 'Result type'} data-srch-filters hidden>
+        <button type="button" class="chip" data-kind="" aria-pressed="true">{tr ? 'Tümü' : 'All'} <span class="chip__n mono" data-n=""></span></button>
+        {KINDS.map((k) => (
+          <button type="button" class="chip" data-kind={k} aria-pressed="false">{L.kinds[k]} <span class="chip__n mono" data-n={k}></span></button>
+        ))}
+      </div>
+
+      <p class="srch__status" role="status" aria-live="polite" data-srch-status></p>
+      <ol class="hits srch__hits" role="list" data-srch-results></ol>
+
+      <noscript>
+        <p class="srch__status">
+          {tr ? 'Arama için JavaScript gerekiyor. ' : 'Search needs JavaScript. '}
+          <a href={path('machines', locale)}>{tr ? 'Tüm makineler' : 'All machines'}</a>
+        </p>
+      </noscript>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { search, renderHit, type Labels } from '../scripts/search';
+
+  const init = () => {
+  const root = document.querySelector<HTMLElement>('[data-srch]');
+  if (root && !root.dataset.bound) {
+    root.dataset.bound = '1';
+    const L = JSON.parse(root.dataset.labels ?? '{}') as Labels;
+    const form = root.querySelector<HTMLFormElement>('[data-srch-form]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-srch-input]')!;
+    const status = root.querySelector<HTMLElement>('[data-srch-status]')!;
+    const list = root.querySelector<HTMLOListElement>('[data-srch-results]')!;
+    const filters = root.querySelector<HTMLElement>('[data-srch-filters]')!;
+    const chips = [...filters.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+    let kind = '';
+    let seq = 0;
+
+    const run = async () => {
+      const my = ++seq;
+      const q = input.value.trim();
+      const url = new URL(location.href);
+      if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+      if (kind) url.searchParams.set('tur', kind); else url.searchParams.delete('tur');
+      history.replaceState(null, '', url);
+      if (!q) { list.replaceChildren(); status.textContent = ''; filters.hidden = true; return; }
+      status.textContent = L.loading;
+      const r = await search(q, kind);
+      if (my !== seq) return;
+      if (!r) { status.textContent = L.none; return; }
+      const sum = Object.values(r.kinds).reduce((a, b) => a + b, 0);
+      chips.forEach((c) => {
+        const k = c.dataset.kind ?? '';
+        const n = k ? (r.kinds[k] ?? 0) : sum;
+        c.querySelector('[data-n]')!.textContent = String(n);
+        c.hidden = k !== '' && n === 0;
+        c.setAttribute('aria-pressed', String(k === kind));
+      });
+      filters.hidden = sum === 0;
+      list.replaceChildren(...r.hits.map((h) => renderHit(h, L)));
+      status.textContent = r.total ? `“${q}”: ${r.total} ${L.count}` : L.none;
+    };
+
+    chips.forEach((c) => c.addEventListener('click', () => { kind = c.dataset.kind ?? ''; run(); }));
+    form.addEventListener('submit', (ev) => { ev.preventDefault(); run(); });
+    let timer = 0;
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 200); });
+
+    const params = new URLSearchParams(location.search);
+    input.value = params.get('q') ?? '';
+    kind = params.get('tur') ?? '';
+    if (input.value) run(); else input.focus();
+  }
+  };
+  document.addEventListener('astro:page-load', init);
+  init();
+</script>
+
+<style>
+  .srch { padding-bottom: var(--section-pad); min-height: 60svh; }
+
+  .srch__h1 { margin: var(--sp-5) 0 var(--sp-5); font-size: var(--step-5); letter-spacing: -0.035em; line-height: 1; }
+
+  .srch__form {
+    display: flex;
+    max-width: 48rem;
+    border: var(--border) solid var(--ink);
+  }
+
+  .srch__form:focus-within { box-shadow: 0 0 0 3px var(--focus); }
+
+  .srch__form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    padding-inline: var(--sp-4);
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: max(16px, var(--step-1));
+    color: var(--ink);
+  }
+
+  .srch__form input:focus-visible { outline: none; box-shadow: none; }
+  .srch__form .btn { flex: none; min-height: 56px; border: 0; }
+
+  .srch__filters { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+
+  .srch__status { margin: var(--sp-5) 0 0; color: var(--muted); }
+  .srch__status:empty { display: none; }
+
+  .srch__hits { max-width: 56rem; }
+</style>

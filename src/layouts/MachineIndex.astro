@@ -20,6 +20,7 @@ import { machineFamilyName, machineFamilyRoute, machineHref } from '../lib/produ
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import IndexCard from '../components/product/IndexCard.astro';
+import Chooser from '../components/product/Chooser.astro';
 
 export interface Props {
   locale: Locale;
@@ -194,6 +195,7 @@ const compareHref = path('machines.compare', locale);
   title={title}
   description={description}
   routeKey={routeKey}
+  searchKind="category"
   schema={[
     {
       '@type': 'ItemList',
@@ -321,7 +323,19 @@ const compareHref = path('machines.compare', locale);
     </section>
   </div>
 
-  <section class="section" data-ground="bone" data-accent="cyan">
+  {!family && (
+    <section class="section" id="makine-bul" data-ground="bone" data-accent="cyan">
+      <div class="shell">
+        <header class="sh">
+          <h2 class="sh__title">{tr ? 'İki soruda makine bulun' : 'Find a machine in two questions'}</h2>
+          <a class="sh__more" href={path('machines.compare', locale)}>{tr ? 'Yan yana karşılaştır' : 'Compare side by side'} <span aria-hidden="true">→</span></a>
+        </header>
+        <Chooser locale={locale} wa={`https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponent(SITE.contact.whatsapp.prefill[locale])}`} />
+      </div>
+    </section>
+  )}
+
+  <section class="section" data-ground={family ? 'bone' : 'paper'} data-accent="cyan">
     <div class="shell">
       <header class="sh">
         <h2 class="sh__title">{tr ? 'Fiyat nasıl çıkar' : 'How a quote is built'}</h2>
@@ -380,6 +394,52 @@ const compareHref = path('machines.compare', locale);
       column-gap: var(--sp-7);
     }
     .ixf__status { grid-column: 1 / -1; }
+  }
+
+  .ixf__search { display: grid; gap: var(--sp-2); }
+
+  .ixf__label {
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .ixf__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--sp-4);
+    font: inherit;
+    font-size: max(16px, var(--step-0));
+    color: var(--ink);
+    background: var(--paper);
+    border: var(--border) solid var(--ink);
+    border-radius: 0;
+  }
+
+  /* Phone: one scrolling line of chips instead of six wrapped rows. The row
+     bleeds to the screen edge so the cut-off last chip says "there is more". */
+  .ixf__chips {
+    display: flex;
+    gap: var(--sp-2);
+    margin-inline: calc(var(--page-margin) * -1);
+    padding: 4px var(--page-margin);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--page-margin);
+  }
+
+  .ixf__chips::-webkit-scrollbar { display: none; }
+
+  @media (min-width: 768px) {
+    .ixf__chips {
+      flex-wrap: wrap;
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+
+  .ixf__status { grid-column: 1 / -1; }
   }
 
   .ixf__search { display: grid; gap: var(--sp-2); }

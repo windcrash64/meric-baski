@@ -26,6 +26,12 @@ export interface Props {
   schema?: unknown[];
   noindex?: boolean;
   bodyClass?: string;
+  /** How site search labels this page: machine, application, ink or page. */
+  searchKind?: 'machine' | 'category' | 'application' | 'ink' | 'page';
+  /** Extra Pagefind metadata (image, family…), one key per entry. */
+  searchMeta?: Record<string, string>;
+  /** False keeps the page out of site search (legal pages, thank-you, 404). */
+  searchable?: boolean;
 }
 
 const {
@@ -39,6 +45,9 @@ const {
   schema = [],
   noindex = false,
   bodyClass = '',
+  searchKind = 'page',
+  searchMeta = {},
+  searchable = !noindex,
 } = Astro.props;
 
 const origin = SITE.url;
@@ -138,7 +147,9 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...s
   <body class={bodyClass}>
     <a class="skip-link" href="#main">{t('skipToContent', locale)}</a>
     <Header locale={locale} routeKey={routeKey} routeExtra={routeExtra} />
-    <main id="main" tabindex="-1" data-pagefind-body>
+    <main id="main" tabindex="-1" data-pagefind-body={searchable ? '' : undefined}>
+      <span hidden data-pagefind-filter={`kind:${searchKind}`}></span>
+      {Object.entries(searchMeta).map(([k, v]) => <span hidden data-pagefind-meta={`${k}:${v}`}></span>)}
       <slot />
     </main>
     <Footer locale={locale} />

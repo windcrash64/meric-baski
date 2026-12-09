@@ -17,7 +17,7 @@ const { locale, crumbs } = Astro.props;
 const all: Crumb[] = [{ label: t('home', locale), href: path('home', locale) }, ...crumbs];
 ---
 
-<nav class="crumbs" aria-label={t('breadcrumb', locale)}>
+<nav data-pagefind-ignore="all" class="crumbs" aria-label={t('breadcrumb', locale)}>
   <ol role="list">
     {all.map((crumb, i) => (
       <li>

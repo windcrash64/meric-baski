@@ -115,6 +115,8 @@ const productSchema = {
   routeKey="machines"
   routeExtra={routeExtra}
   ogType="product"
+  searchKind="machine"
+  searchMeta={{ ...(image ? { image: `/img/${image}-400.webp` } : {}), family: familyName }}
   schema={[
     productSchema,
     {
@@ -159,7 +161,7 @@ const productSchema = {
         </h1>
         {sub && <p class="pdp__variant mono">{sub}</p>}
         <p class="lead">{summary(p, locale)}</p>
-        <p class="pdp__seller">
+        <p class="pdp__seller" data-pagefind-ignore>
           {tr
             ? "Bu makineyi Türkiye'de Maven satıyor. Kurulum ve servis için bize ulaşın."
             : 'Maven sells this machine in Turkey. Contact us for installation and service.'}
@@ -193,7 +195,7 @@ const productSchema = {
           </p>
         )}
 
-        <div class="cluster pdp__cta">
+        <div class="cluster pdp__cta" data-pagefind-ignore="all">
           <a class="btn" href={quoteHref}>
             {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
           </a>
@@ -202,7 +204,7 @@ const productSchema = {
           </a>
         </div>
 
-        <p class="muted pdp__price">{t('priceOnRequest', locale)}</p>
+        <p class="muted pdp__price" data-pagefind-ignore>{t('priceOnRequest', locale)}</p>
       </div>
     </section>
   </div>

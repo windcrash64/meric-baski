@@ -26,7 +26,7 @@ export type RouteKey =
   | 'documents'
   | 'about' | 'about.references' | 'about.events'
   | 'finance' | 'used' | 'insights'
-  | 'contact' | 'quote' | 'samples' | 'thanks'
+  | 'contact' | 'quote' | 'samples' | 'thanks' | 'search'
   | 'privacy' | 'cookies' | 'terms';
 
 export const ROUTES = {
@@ -75,6 +75,7 @@ export const ROUTES = {
   quote: { tr: 'teklif-al', en: 'request-a-quote' },
   samples: { tr: 'numune-talebi', en: 'request-samples' },
   thanks: { tr: 'tesekkurler', en: 'thank-you' },
+  search: { tr: 'ara', en: 'search' },
 
   privacy: { tr: 'kvkk-aydinlatma-metni', en: 'privacy-notice' },
   cookies: { tr: 'cerez-politikasi', en: 'cookie-policy' },
