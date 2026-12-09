@@ -161,14 +161,14 @@ const description = tr
     </div>
   </div>
 
-  <section class="cta" data-ground="ink" data-accent="cyan">
+  <section class="section cta" data-ground="bone" data-accent="cyan">
     <div class="shell">
       <h2 class="cta__h">{tr ? 'Hangisi işinize uyar?' : 'Which one fits your job?'}</h2>
       <p class="lead muted">
         {tr ? 'Ne bastığınızı ve günlük hacmi yazın, daraltalım.' : 'Tell us what you print and the daily volume, and we will narrow it down.'}
       </p>
       <div class="cluster">
-        <a class="btn btn--outline" href={path('quote', locale)}>
+        <a class="btn" href={path('quote', locale)}>
           {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -177,6 +177,9 @@ const description = tr
 </Base>
 
 <style>
+  .cta__h { margin: 0; font-size: var(--step-4); letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
+  .cta .lead { margin: var(--sp-3) 0 var(--sp-6); }
+
   .cmp__crumbs { padding-block: var(--sp-5) var(--sp-7); }
 
   .cmp__head {

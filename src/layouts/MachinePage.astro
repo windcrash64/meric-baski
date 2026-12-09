@@ -177,7 +177,7 @@ const productSchema = {
                        ("2 × Epson I3200-A1"). At one size the long ones swamp
                        the column, so the scale follows the string. -->
                   <span
-                    class="metric__v mono"
+                    class="metric__v"
                     data-len={m.value.length > 22 ? 'long' : m.value.length > 12 ? 'mid' : 'short'}
                   >{m.value}</span>
                   {m.unit && <span class="metric__u mono">{m.unit}</span>}
@@ -456,7 +456,8 @@ const productSchema = {
 
   .metric__v {
     font-size: var(--step-2);
-    font-weight: 500;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
     line-height: 1.05;
   }

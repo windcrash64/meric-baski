@@ -166,7 +166,7 @@ const description = tr
   </section>
 
   <!-- 5 — CLOSING ACTION BAND ------------------------------------------------ -->
-  <section class="abt-close" data-ground="ink" data-accent="cyan">
+  <section class="abt-close" data-ground="bone" data-accent="cyan">
     <div class="shell">
       <h2 class="abt-close__h">
         {tr ? 'Ne bastığınızı söyleyin' : 'Tell us what you print'}
@@ -177,7 +177,7 @@ const description = tr
           : 'Tell us your material and your daily work, and we will pick the right machine together.'}
       </p>
       <div class="abt-actions">
-        <a class="btn btn--light" href={path('quote', locale)}>
+        <a class="btn" href={path('quote', locale)}>
           {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
         <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">

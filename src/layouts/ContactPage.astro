@@ -333,10 +333,10 @@ const schema = variant === 'contact'
                 <p class="eyebrow">{channel.label}</p>
 
                 {channel.value
-                  ? <p class="chan__value mono">{channel.value}</p>
+                  ? <p class="chan__value">{channel.value}</p>
                   : (
                     <p
-                      class="chan__value chan__value--mail mono"
+                      class="chan__value chan__value--mail"
                       set:html={mailAnchor(SITE.contact.email.general)}
                     />
                   )}
@@ -377,7 +377,7 @@ const schema = variant === 'contact'
             {DEPARTMENTS.map((dept) => (
               <li class="dept">
                 <span class="dept__role">{dept.role}</span>
-                <span class="dept__mail mono" set:html={mailAnchor(dept.mail)} />
+                <span class="dept__mail" set:html={mailAnchor(dept.mail)} />
                 <span class="dept__note muted">{dept.note}</span>
               </li>
             ))}
@@ -462,11 +462,11 @@ const schema = variant === 'contact'
           <dl class="ttk">
             <div>
               <dt>{tr ? 'Ticaret unvanı' : 'Registered trade name'}</dt>
-              <dd class="mono">{SITE.legal.tradeName}</dd>
+              <dd>{SITE.legal.tradeName}</dd>
             </div>
             <div>
               <dt>{tr ? 'İşletme merkezi' : 'Registered office'}</dt>
-              <dd class="mono">{address.street}, {cityLine} {address.postalCode}</dd>
+              <dd>{address.street}, {cityLine} {address.postalCode}</dd>
             </div>
             <div>
               <dt>MERSİS</dt>
@@ -675,7 +675,8 @@ const schema = variant === 'contact'
 
   .chan__value {
     font-size: var(--step-1);
-    font-weight: 500;
+    font-weight: 650;
+    overflow-wrap: anywhere;
     letter-spacing: -0.01em;
     line-height: 1.2;
   }

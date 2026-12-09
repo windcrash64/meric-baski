@@ -157,7 +157,7 @@ const description = tr
     });
   </script>
 
-  <section class="section close" data-ground="ink" data-accent="magenta">
+  <section class="section close" data-ground="bone" data-accent="magenta">
     <div class="shell">
       <h2 class="close__h">{tr ? 'Mürekkep siparişi' : 'Ordering ink'}</h2>
       <p class="close__b">
@@ -166,7 +166,7 @@ const description = tr
           : 'Write your machine model and how much you use.'}
       </p>
       <div class="cluster close__actions">
-        <a class="btn btn--outline" href={path('quote', locale)}>
+        <a class="btn" href={path('quote', locale)}>
           {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
         <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">{t('askWhatsApp', locale)}</a>
