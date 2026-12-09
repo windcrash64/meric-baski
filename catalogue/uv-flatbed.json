@@ -4905,7 +4905,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs)",
         "alt": {
           "tr": "FG3220PRO — UV Düz Tabla",
           "en": "FG3220PRO — UV Flatbed"
@@ -5715,7 +5715,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs)",
         "alt": {
           "tr": "IF1313MAX — UV Düz Tabla",
           "en": "IF1313MAX — UV Flatbed"
@@ -6521,8 +6521,8 @@
       "variant": null,
       "image": {
         "web": "images/if2513max.webp",
-        "width": 1594,
-        "height": 555,
+        "width": 1600,
+        "height": 556,
         "transparent": true,
         "original": "images/originals/if2513max/LANQI_IF2513MAX_p1_obj166.jpg",
         "originalNote": null,
@@ -6531,7 +6531,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs)",
         "alt": {
           "tr": "IF2513MAX — UV Düz Tabla",
           "en": "IF2513MAX — UV Flatbed"

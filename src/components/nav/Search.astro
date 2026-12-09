@@ -278,7 +278,7 @@ const searchHref = path('search', locale);
     background: var(--bone);
   }
 
-  .hit__media img { width: 100%; height: 100%; object-fit: cover; }
+  .hit__media img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background: #fff; }
 
   /* Pages without a picture get a quiet letter mark by kind. */
   .hit__media[data-kind]::before {

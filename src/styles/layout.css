@@ -519,6 +519,17 @@
    the ratio rules above — same specificity, so source order is what decides. */
 .fit-contain > img {
   object-fit: contain;
+  object-position: center;
+}
+
+/* Every product photo sits centred in its frame with room on all sides, on
+   white like the brochure page it came from: a 4 m printer and a desktop unit
+   both stay whole and never touch the frame edge. --photo-bg lets a frame on
+   another ground (the home hero) match its own panel. */
+.fit-contain {
+  display: block;
+  padding: clamp(10px, 7%, 44px);
+  background: var(--photo-bg, #fff);
 }
 
 /* One grading pipeline for every photograph. Colour arrives only on hover,

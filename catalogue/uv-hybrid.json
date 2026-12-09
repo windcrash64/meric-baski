@@ -2590,8 +2590,8 @@
       "image": {
         "web": "images/em1800.webp",
         "width": 1600,
-        "height": 646,
-        "transparent": false,
+        "height": 645,
+        "transparent": true,
         "original": "images/originals/em1800/LANQI_EM1800_p1_obj102.jpg",
         "originalNote": null,
         "source": {
@@ -2599,7 +2599,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs)",
         "alt": {
           "tr": "EM1800 — Hibrit UV (rulo ve tabla)",
           "en": "EM1800 — Hybrid UV (roll and board)"
@@ -3439,7 +3439,7 @@
       "image": {
         "web": "images/rm3200max.webp",
         "width": 1600,
-        "height": 567,
+        "height": 566,
         "transparent": true,
         "original": "images/originals/rm3200max/LANQI_RM3200MAX_p1_obj61.jpg",
         "originalNote": null,
@@ -3448,7 +3448,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs)",
         "alt": {
           "tr": "RM3200MAX — Hibrit UV (rulo ve tabla)",
           "en": "RM3200MAX — Hybrid UV (roll and board)"
@@ -4323,7 +4323,7 @@
       "image": {
         "web": "images/rm5200max.webp",
         "width": 1600,
-        "height": 404,
+        "height": 403,
         "transparent": true,
         "original": "images/originals/rm5200max/LANQI_RM5200MAX_p1_obj65.jpg",
         "originalNote": null,
@@ -4332,7 +4332,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs)",
         "alt": {
           "tr": "RM5200MAX — Hibrit UV (rulo ve tabla)",
           "en": "RM5200MAX — Hybrid UV (roll and board)"

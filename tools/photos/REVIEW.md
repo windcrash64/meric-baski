@@ -1,24 +1,10 @@
-# Studio photo review log
+# Machine photos
 
-A redo is accepted only after a side-by-side check (`node tools/photos/sheet.mjs`) against the brochure original. Rejected redos stay in `out/rejected/` (git-ignored).
+Every machine on the site shows its photo from the maker's own brochure (`catalogue/images/<id>.webp`, cut from the PDF page; see `catalogue/README.md`).
 
-Accept when: same parts, panels, labels, colours, count of fans/heads/rollers, and the overall height-to-width proportion within ~3% of the original photo.
+## Decisions
 
-Reject when:
-- the source is too small to read the parts (under ~500 px wide), so the model invents detail;
-- the original photo crops part of the machine and the redo has to invent more than a sliver of it (proportions then come out wrong);
-- any part is squashed, stretched, added or removed.
-
-Third-party artwork printed on media in a brochure photo (cartoon characters, other brands) is replaced with neutral print via `EXTRA` in redo.mjs; the machine itself still may not change.
-
-## Decisions, 2026-12-08
-- Rejected: a2-dtf-max (247 px source), aj-1903tx, aj-1904tx, aj-1904tx-pro (cropped source, body too narrow), first rm3200max attempt (cabinet squashed; retry accepted).
-- Withdrawn after acceptance: aj-1902tx (same cropped-source problem, ~1.54:1 vs the machine's ~1.87:1).
-- Third-party art replaced: dtf-super-6202-6203-6204 (Pokémon film → neutral stickers).
-- aj-2513t-uv: brochure source is byte-identical to aj-2513-uv; reuses its accepted studio photo (own redo rejected, ~8% flatter).
-- Identical brochure sources share one studio photo (md5 checked): as50→as100, a-3202s→a-3204s, a-3202uv→a-3203uv/a-3204uv, aj-1800h→aj-1800ht, aj-2513-uv→aj-2513t-uv. For aj-9060x3-uv/x4-uv/x4-uv-pr the first accepted redo is reused for all three.
-- aj-9060x4-uv, aj-9060x4-uv-pr: own redos not used (identical source → aj-9060x3-uv photo).
-- Rejected: aj-s580 (stand ~13% shorter relative to the body).
-- Rejected: dtf-powder-shaker (source crops the right side; redo invents a large part of it).
-- Accepted (last six): em1800, fg3220pro, if1313max, if2513max, rm5200max, mf-9060e. Overall proportion within ~3% of the brochure crop (read off the side-by-side sheets, not machine-measured).
-- Rejected: first mf-9060e attempt (button stickers rewritten as invented English); retry with the sticker rule in `EXTRA` accepted.
+- 2026-12-10, Nalba: all machine photos are the real catalogue photos. The AI "studio" redos made on 2026-12-08 (41 machines, gpt-image-2 from the brochure photo) are withdrawn and deleted from the repo; they remain in git history before this date. The AI application scenes (`assets/photos/scenes`) are deleted too.
+- The six LANQI machines (EM1800, FG3220PRO, IF1313MAX, IF2513MAX, RM3200MAX, RM5200MAX) had callout lines, dots and labels printed over the photo. They are now rendered from the PDF with `tools/photos/from-pdf.mjs`, which draws only the raster images on the page and crops to the photo. Nothing is generated or retouched. The RM3200MAX and RM5200MAX screens show blank because the screen content in the PDF is vector, not part of the photo.
+- MF-9060E keeps its earlier cut-out, which has no callouts.
+- Known: the DTF Super (A-6202/6203/6204) brochure photo shows cartoon characters on the printed film. That is how the maker printed it; flag to the maker if it should be replaced.
