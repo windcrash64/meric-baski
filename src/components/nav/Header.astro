@@ -87,7 +87,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
             <div class="mpanel" id="machines-panel" data-ground="paper" hidden data-panel>
               <div class="shell mpanel__inner">
                 <div class="mpanel__col">
-                  <p class="mpanel__h">{locale === 'tr' ? 'Ne basmak istiyorsunuz?' : 'What do you want to print?'}</p>
+                  <p class="mpanel__h">{locale === 'tr' ? 'Kullanım alanına göre' : 'By application'}</p>
                   <ul role="list" class="mpanel__apps">
                     {PANEL_APPS.map((a) => (
                       <li><a href={path(a.key, locale)}>{a[locale]}<span aria-hidden="true">→</span></a></li>
@@ -95,7 +95,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
                   </ul>
                 </div>
                 <div class="mpanel__col mpanel__col--wide">
-                  <p class="mpanel__h">{locale === 'tr' ? 'Makine türleri' : 'Machine types'}</p>
+                  <p class="mpanel__h">{locale === 'tr' ? 'Makine türüne göre' : 'By machine type'}</p>
                   <ul role="list" class="mpanel__fams">
                     {PANEL_FAMILIES.map((f) => (
                       <li>
@@ -195,11 +195,11 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
           </a>
           {item.key === 'machines' && (
             <>
-              <p class="mobile-nav__h">{locale === 'tr' ? 'Ne basmak istiyorsunuz?' : 'What do you want to print?'}</p>
+              <p class="mobile-nav__h">{locale === 'tr' ? 'Kullanım alanına göre' : 'By application'}</p>
               <ul class="mobile-nav__fams" role="list">
                 {PANEL_APPS.map((a) => <li><a href={path(a.key, locale)}>{a[locale]}</a></li>)}
               </ul>
-              <p class="mobile-nav__h">{locale === 'tr' ? 'Makine türleri' : 'Machine types'}</p>
+              <p class="mobile-nav__h">{locale === 'tr' ? 'Makine türüne göre' : 'By machine type'}</p>
               <ul class="mobile-nav__fams" role="list">
                 {PANEL_FAMILIES.map((f) => <li><a href={f.href}>{f.name}</a></li>)}
               </ul>

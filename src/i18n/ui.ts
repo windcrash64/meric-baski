@@ -170,8 +170,8 @@ export const UI = {
   email: { tr: 'E-posta', en: 'E-mail' },
   allRightsReserved: { tr: 'Tüm hakları saklıdır.', en: 'All rights reserved.' },
   imageCredits: {
-    tr: 'Makine fotoğrafları üreticilerin ürün kataloglarından alınmıştır; bir kısmı yapay zekâ ile stüdyo fotoğrafına çevrilmiş ve her biri aslıyla yan yana karşılaştırılmıştır. Boyut çizimleri katalogdaki ölçülerden çizilmiştir. Ana sayfadaki uygulama fotoğrafları temsilidir, yapay zekâ ile üretilmiştir.',
-    en: 'Machine photos are taken from the makers’ product sheets; some were turned into studio photos with AI, and each was compared side by side with the original. Size drawings are drawn from the sheets’ dimensions. The application photos on the home page are illustrative and AI-generated.',
+    tr: 'Makine fotoğrafları üreticilerin ürün kataloglarından alınmıştır; bir kısmı yapay zekâ ile stüdyo fotoğrafına çevrilmiş ve her biri aslıyla yan yana karşılaştırılmıştır. Boyut çizimleri katalogdaki ölçülerden çizilmiştir.',
+    en: 'Machine photos are taken from the makers’ product sheets; some were turned into studio photos with AI, and each was compared side by side with the original. Size drawings are drawn from the sheets’ dimensions.',
   },
   quickLinks: { tr: 'Hızlı Erişim', en: 'Quick links' },
   support: { tr: 'Destek', en: 'Support' },

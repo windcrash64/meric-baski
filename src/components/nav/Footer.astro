@@ -1,6 +1,6 @@
 ---
 import { SITE, type Locale } from '../../config/site';
-import { path, PLANNED, type RouteKey } from '../../i18n/routes';
+import { path, live, type RouteKey } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Logo from '../ui/Logo.astro';
 
@@ -22,19 +22,16 @@ const COLUMNS: Array<{ heading: string; links: RouteKey[] }> = [
     ],
   },
   {
-    heading: t('navInks', locale),
-    links: ['inks'],
-  },
-  {
-    heading: t('navAbout', locale),
-    links: ['about', 'about.references', 'about.events', 'insights', 'used'],
+    heading: locale === 'tr' ? 'Ürünler' : 'Products',
+    links: ['inks', 'applications', 'search'],
   },
   {
     heading: t('support', locale),
-    links: [
-      'service', 'service.request', 'service.warranty',
-      'documents', 'finance',
-    ],
+    links: ['service', 'service.request', 'quote'],
+  },
+  {
+    heading: t('navAbout', locale),
+    links: ['about', 'contact', 'about.references', 'about.events'],
   },
 ];
 
@@ -51,7 +48,11 @@ const LABELS: Partial<Record<RouteKey, { tr: string; en: string }>> = {
   'machines.dtfAccessory': { tr: 'DTF Yan Ekipman', en: 'DTF Accessories' },
   'machines.cuttingTable': { tr: 'Kesim Masası', en: 'Cutting Table' },
   'machines.compare': { tr: 'Karşılaştırma Tablosu', en: 'Comparison Table' },
-  inks: { tr: 'Makineye Göre Mürekkep Türü', en: 'Ink Type by Machine' },
+  inks: { tr: 'Mürekkep ve Sarf', en: 'Inks and Supplies' },
+  applications: { tr: 'Kullanım Alanları', en: 'Applications' },
+  search: { tr: 'Sitede Ara', en: 'Search' },
+  quote: { tr: 'Teklif Al', en: 'Request a Quote' },
+  contact: { tr: 'İletişim', en: 'Contact' },
   about: { tr: 'Kurumsal', en: 'Company' },
   'about.references': { tr: 'Referanslar', en: 'References' },
   'about.events': { tr: 'Fuarlar ve Showroom', en: 'Trade Fairs & Showroom' },
@@ -103,8 +104,8 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
         <nav class="site-footer__col" aria-label={col.heading}>
           <h2 class="eyebrow">{col.heading}</h2>
           <ul role="list">
-            {col.links.filter((key) => !PLANNED.has(key as RouteKey)).map((key) => (
-              <li><a class="link" href={path(key, locale)}>{label(key)}</a></li>
+            {col.links.filter((key) => live(key)).map((key) => (
+              <li><a class="link" href={path(live(key)!, locale)}>{label(key)}</a></li>
             ))}
           </ul>
         </nav>
