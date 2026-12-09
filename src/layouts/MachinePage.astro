@@ -15,6 +15,7 @@ import {
 } from '../lib/catalogue';
 import { machineHref, machineRouteExtra } from '../lib/product';
 import { productImage } from '../lib/media';
+import { docsFor, docMeta } from '../lib/docs';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import Picture from '../components/media/Picture.astro';
@@ -44,6 +45,7 @@ const metrics = headlineMetrics(p, locale, 4);
 const rows = specRows(p, locale);
 const extras = visibleExtras(p, locale);
 const image = productImage(p.id);
+const docs = docsFor(p.id, locale);
 
 const apps = p.applications?.[locale] ?? [];
 
@@ -88,10 +90,12 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponen
 
 const title = `${name} — ${familyName} | Maven`;
 const description = (() => {
-  const facts = metrics.slice(0, 3).map((m) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`).join(', ');
+  const facts = metrics.map((m) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`).filter((v) => v.length <= 22).slice(0, 2).join(', ');
+  const who = [maker, p.model].filter(Boolean).join(' ');
+  const pdf = docs.length ? (tr ? ', PDF katalog' : ', PDF catalogue') : '';
   return tr
-    ? `${p.model}${facts ? `: ${facts}` : ''}. Ölçüler, teknik özellikler ve basılan malzemeler; teklif için yazın.`
-    : `${p.model}${facts ? `: ${facts}` : ''}. Sizes, specifications and materials; write to us for a quote.`;
+    ? `${who}, ${familyName}${facts ? `: ${facts}` : ''}. Teknik özellikler, ölçüler${pdf}. Türkiye'de Maven'dan teklif alın.`
+    : `${who}, ${familyName}${facts ? `: ${facts}` : ''}. Specifications, sizes${pdf}. Request a quote from Maven in Turkey.`;
 })();
 
 const productSchema = {
@@ -104,6 +108,7 @@ const productSchema = {
   ...(maker ? { brand: { '@type': 'Brand', name: maker } } : {}),
   description: summary(p, locale),
   ...(image ? { image: `${SITE.url}/img/${image}-960.jpg` } : {}),
+  ...(docs.length ? { subjectOf: docs.map((d) => ({ '@type': 'DigitalDocument', name: d.title, url: `${SITE.url}${d.href}`, encodingFormat: 'application/pdf' })) } : {}),
   additionalProperty: rows.map((r) => ({ '@type': 'PropertyValue', name: r.label, value: r.value })),
 };
 ---
@@ -115,6 +120,7 @@ const productSchema = {
   routeKey="machines"
   routeExtra={routeExtra}
   ogType="product"
+  ogImage={image ? `/img/${image}-960.jpg` : undefined}
   searchKind="machine"
   searchMeta={{ ...(image ? { image: `/img/${image}-400.webp` } : {}), family: familyName }}
   schema={[
@@ -203,6 +209,20 @@ const productSchema = {
             {t('askWhatsApp', locale)}
           </a>
         </div>
+
+        {docs.length > 0 && (
+          <ul class="pdp__docs" role="list">
+            {docs.map((d) => (
+              <li>
+                <a class="pdp__doc" href={d.href} target="_blank" rel="noopener" type="application/pdf">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 2h9l5 5v15H6z M15 2v5h5 M9 13h6 M9 17h6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+                  <span class="pdp__doc-t">{d.title}</span>
+                  <span class="pdp__doc-m">{docMeta(d, locale)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <p class="muted pdp__price" data-pagefind-ignore>{t('priceOnRequest', locale)}</p>
       </div>
@@ -496,6 +516,26 @@ const productSchema = {
 
   /* The picture sits in a panel: a vendor photo that kept its light page
      background reads as a deliberate tile, not a cut-out floating on paper. */
+  .pdp__docs { display: grid; gap: var(--sp-2); margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+  .pdp__doc {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px var(--sp-3);
+    align-items: center;
+    min-height: 44px;
+    padding: var(--sp-3) var(--sp-4);
+    border: var(--border) solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pdp__doc svg { grid-row: 1 / span 2; color: var(--cyan-ink); }
+  .pdp__doc-t { font-weight: 600; }
+  .pdp__doc-m { font-size: var(--step--1); color: var(--muted); }
+  @media (hover: hover) {
+    .pdp__doc:hover { border-color: var(--ink); }
+    .pdp__doc:hover .pdp__doc-t { text-decoration: underline; text-underline-offset: 0.2em; }
+  }
+
   .pdp__figure {
     margin: 0;
     border: var(--border) solid var(--rule);

@@ -1,0 +1,432 @@
+{
+  "_note": "Product catalogues published on the site. Sources live in the shared files folder (sourceRoot), not in this repo. Build with node tools/docs/build-docs.mjs; outputs in public/docs are committed. Not published: quotation sheet for 3225.pdf (FOB prices). LANQI/RUIYIN sheets are published with the factory sales block (phone, e-mail, address, QR codes) painted out.",
+  "sourceRoot": "C:/work/files",
+  "docs": [
+    {
+      "slug": "ainkjet-seri-katalogu",
+      "source": "brochures for Kemal/AIN SERIES PRINTER.pdf",
+      "products": [
+        "808-dtf-max",
+        "a2-dtf-max",
+        "a3-dtf-max",
+        "a301dtf",
+        "aj-606-max",
+        "aj-1904s",
+        "aj-360c",
+        "aj-s580",
+        "aj-1301tx",
+        "aj-1904txq",
+        "aj-1906s-pro",
+        "aj-1908s-pro",
+        "aj-1912tx-plus",
+        "aj-2008tx-pro",
+        "aj-2016tx-pro",
+        "aj-2216tx-plus",
+        "aj-3202pf",
+        "aj-3202tx",
+        "aj-3203pf",
+        "aj-3203tx",
+        "aj-3204pf",
+        "aj-3204tx",
+        "aj-3208tx-pro",
+        "aj-3216tx-plus",
+        "a3-uv-dtf",
+        "aj-6090uv-pro",
+        "aj-a301",
+        "aj-1903uv",
+        "aj-1904uv",
+        "aj-6800t-uv"
+      ],
+      "title": {
+        "tr": "Ainkjet seri kataloğu",
+        "en": "Ainkjet series catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "dtf-super-katalogu",
+      "source": "brochures for Kemal/AIN DTF SUPER  新款抖粉机器 黑白.pdf",
+      "products": [
+        "dtf-super-6202-6203-6204",
+        "dtf-powder-shaker",
+        "6090ct",
+        "as50",
+        "as100",
+        "double-station-heat-press"
+      ],
+      "title": {
+        "tr": "DTF Super ve yan ekipman kataloğu",
+        "en": "DTF Super and accessories catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "a-3202s-3204s",
+      "source": "brochures for Kemal/AIN-3202 3203 3204S .pdf",
+      "products": [
+        "a-3202s",
+        "a-3204s"
+      ],
+      "title": {
+        "tr": "A-3202S / A-3204S kataloğu",
+        "en": "A-3202S / A-3204S catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "a-3202uv-3204uv",
+      "source": "brochures for Kemal/AIN-3202 3203 3204UV .pdf",
+      "products": [
+        "a-3202uv",
+        "a-3203uv",
+        "a-3204uv"
+      ],
+      "title": {
+        "tr": "A-3202UV / 3203UV / 3204UV kataloğu",
+        "en": "A-3202UV / 3203UV / 3204UV catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1602-uv",
+      "source": "brochures for Kemal/AIN-1602UV(1).pdf",
+      "products": [
+        "aj-1602-uv"
+      ],
+      "title": {
+        "tr": "AJ-1602 UV kataloğu",
+        "en": "AJ-1602 UV catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1602s",
+      "source": "brochures for Kemal/AJ-1602S(1)(1)(1).pdf",
+      "products": [
+        "aj-1602s"
+      ],
+      "title": {
+        "tr": "AJ-1602S kataloğu",
+        "en": "AJ-1602S catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1800h-1800ht",
+      "source": "brochures for Kemal/AJ-1800H 1800HT (1)(1)(1)(2).pdf",
+      "products": [
+        "aj-1800h",
+        "aj-1800ht"
+      ],
+      "title": {
+        "tr": "AJ-1800H / AJ-1800HT kataloğu",
+        "en": "AJ-1800H / AJ-1800HT catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1902s",
+      "source": "brochures for Kemal/AJ-1902S.pdf",
+      "products": [
+        "aj-1902s"
+      ],
+      "title": {
+        "tr": "AJ-1902S kataloğu",
+        "en": "AJ-1902S catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1902tx",
+      "source": "brochures for Kemal/AJ-1902TX.pdf",
+      "products": [
+        "aj-1902tx"
+      ],
+      "title": {
+        "tr": "AJ-1902TX kataloğu",
+        "en": "AJ-1902TX catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1902uv",
+      "source": "brochures for Kemal/AJ-1902UV.pdf",
+      "products": [
+        "aj-1902uv"
+      ],
+      "title": {
+        "tr": "AJ-1902UV kataloğu",
+        "en": "AJ-1902UV catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1903tx-1904tx",
+      "source": "brochures for Kemal/AJ-1903TX&1904TX.pdf",
+      "products": [
+        "aj-1903tx",
+        "aj-1904tx"
+      ],
+      "title": {
+        "tr": "AJ-1903TX / AJ-1904TX kataloğu",
+        "en": "AJ-1903TX / AJ-1904TX catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1904e-uv",
+      "source": "brochures for Kemal/AJ-1904E UV.pdf",
+      "products": [
+        "aj-1904e-uv"
+      ],
+      "title": {
+        "tr": "AJ-1904E UV kataloğu",
+        "en": "AJ-1904E UV catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1904tx-pro",
+      "source": "brochures for Kemal/AJ-1904TX Pro.pdf",
+      "products": [
+        "aj-1904tx-pro"
+      ],
+      "title": {
+        "tr": "AJ-1904TX Pro kataloğu",
+        "en": "AJ-1904TX Pro catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-1908tx",
+      "source": "brochures for Kemal/AJ-1908TX 黑灰(1).pdf",
+      "products": [
+        "aj-1908tx"
+      ],
+      "title": {
+        "tr": "AJ-1908TX kataloğu",
+        "en": "AJ-1908TX catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-2008tx-plus",
+      "source": "brochures for Kemal/AJ-2008TX Plus 黑灰_复制.pdf",
+      "products": [
+        "aj-2008tx-plus"
+      ],
+      "title": {
+        "tr": "AJ-2008TX Plus kataloğu",
+        "en": "AJ-2008TX Plus catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-2513-uv",
+      "source": "brochures for Kemal/AIN-2513UV-01(3)(1)(3)(1)(1).pdf",
+      "products": [
+        "aj-2513-uv",
+        "aj-2513t-uv"
+      ],
+      "title": {
+        "tr": "AJ-2513 UV / AJ-2513T UV kataloğu",
+        "en": "AJ-2513 UV / AJ-2513T UV catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-3200hs",
+      "source": "brochures for Kemal/AJ-3200HS.pdf",
+      "products": [
+        "aj-3200hs"
+      ],
+      "title": {
+        "tr": "AJ-3200HS kataloğu",
+        "en": "AJ-3200HS catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-3220",
+      "source": "brochures for Kemal/AJ-3220UV(1).pdf",
+      "products": [
+        "aj-3220"
+      ],
+      "title": {
+        "tr": "AJ-3220 kataloğu",
+        "en": "AJ-3220 catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-330e",
+      "source": "brochures for Kemal/AJ-330E.pdf",
+      "products": [
+        "aj-330e"
+      ],
+      "title": {
+        "tr": "AJ-330E kataloğu",
+        "en": "AJ-330E catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "a-600-pro",
+      "source": "brochures for Kemal/Ainkjet-600 Pro 灰绿色新外观 (1).pdf",
+      "products": [
+        "a-600-pro"
+      ],
+      "title": {
+        "tr": "A-600 Pro kataloğu",
+        "en": "A-600 Pro catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "a-6090-uv",
+      "source": "brochures for Kemal/AIN-6090 灰绿色 自动定位.pdf",
+      "products": [
+        "a-6090-uv"
+      ],
+      "title": {
+        "tr": "A-6090 UV kataloğu",
+        "en": "A-6090 UV catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "aj-9060x-uv",
+      "source": "brochures for Kemal/AIN AJ-9060X4 UV (1).pdf",
+      "products": [
+        "aj-9060x3-uv",
+        "aj-9060x4-uv",
+        "aj-9060x4-uv-pr"
+      ],
+      "title": {
+        "tr": "AJ-9060X serisi kataloğu",
+        "en": "AJ-9060X series catalogue"
+      },
+      "mode": "raster",
+      "maxPx": 3000
+    },
+    {
+      "slug": "em1800",
+      "source": "meric-baski-new-pdfs-2026-12-07/LANQI EM1800.pdf",
+      "products": [
+        "em1800"
+      ],
+      "title": {
+        "tr": "EM1800 kataloğu",
+        "en": "EM1800 catalogue"
+      },
+      "mode": "raster",
+      "redact": true,
+      "maxPx": 3000
+    },
+    {
+      "slug": "fg3220pro",
+      "source": "meric-baski-new-pdfs-2026-12-07/LANQI FG3220PRO.pdf",
+      "products": [
+        "fg3220pro"
+      ],
+      "title": {
+        "tr": "FG3220PRO kataloğu",
+        "en": "FG3220PRO catalogue"
+      },
+      "mode": "raster",
+      "redact": true,
+      "maxPx": 3000
+    },
+    {
+      "slug": "if1313max",
+      "source": "meric-baski-new-pdfs-2026-12-07/LANQI IF1313MAX.pdf",
+      "products": [
+        "if1313max"
+      ],
+      "title": {
+        "tr": "IF1313MAX kataloğu",
+        "en": "IF1313MAX catalogue"
+      },
+      "mode": "raster",
+      "redact": true,
+      "maxPx": 3000
+    },
+    {
+      "slug": "if2513max",
+      "source": "meric-baski-new-pdfs-2026-12-07/LANQI IF2513MAX.pdf",
+      "products": [
+        "if2513max"
+      ],
+      "title": {
+        "tr": "IF2513MAX kataloğu",
+        "en": "IF2513MAX catalogue"
+      },
+      "mode": "raster",
+      "redact": true,
+      "maxPx": 3000
+    },
+    {
+      "slug": "rm3200max",
+      "source": "meric-baski-new-pdfs-2026-12-07/LANQI RM3200MAX.pdf",
+      "products": [
+        "rm3200max"
+      ],
+      "title": {
+        "tr": "RM3200MAX kataloğu",
+        "en": "RM3200MAX catalogue"
+      },
+      "mode": "raster",
+      "redact": true,
+      "maxPx": 3000
+    },
+    {
+      "slug": "rm5200max",
+      "source": "meric-baski-new-pdfs-2026-12-07/LANQI RM5200MAX.pdf",
+      "products": [
+        "rm5200max"
+      ],
+      "title": {
+        "tr": "RM5200MAX kataloğu",
+        "en": "RM5200MAX catalogue"
+      },
+      "mode": "raster",
+      "redact": true,
+      "maxPx": 3000
+    },
+    {
+      "slug": "mf-9060e",
+      "source": "meric-baski-new-pdfs-2026-12-07/RUIYIN MF9060E.pdf",
+      "products": [
+        "mf-9060e"
+      ],
+      "title": {
+        "tr": "MF-9060E kataloğu",
+        "en": "MF-9060E catalogue"
+      },
+      "mode": "raster",
+      "redact": true,
+      "maxPx": 3000
+    }
+  ]
+}

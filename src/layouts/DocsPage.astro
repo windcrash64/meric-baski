@@ -1,0 +1,124 @@
+---
+/**
+ * Product catalogues: every maker brochure we publish, grouped by machine
+ * family, with the models each one covers. Built from catalogue/docs.json and
+ * what tools/docs/build-docs.mjs actually produced.
+ */
+import type { Locale } from '../config/site';
+import { path, FAMILY_ROUTE } from '../i18n/routes';
+import { FAMILY_SHORT } from '../i18n/families';
+import { families, getProduct } from '../lib/catalogue';
+import { machineHref } from '../lib/product';
+import { allDocs, docMeta } from '../lib/docs';
+import Base from './Base.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tr = locale === 'tr';
+const docs = allDocs(locale);
+const heading = tr ? 'Ürün katalogları' : 'Product catalogues';
+
+const groups = families
+  .map((f) => ({
+    id: f.id,
+    name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale],
+    href: path(FAMILY_ROUTE[f.id as keyof typeof FAMILY_ROUTE], locale),
+    docs: docs
+      .filter((d) => d.products.some((id) => getProduct(id)?.family === f.id))
+      .sort((a, b) => a.products.length - b.products.length),
+  }))
+  .filter((g) => g.docs.length);
+
+const models = (ids: string[], fam: string) =>
+  ids.map((id) => getProduct(id)).filter((p) => p && p.family === fam);
+---
+
+<Base
+  locale={locale}
+  title={tr ? 'Ürün Katalogları (PDF) | Maven' : 'Product Catalogues (PDF) | Maven'}
+  description={tr
+    ? `Baskı makinelerinin üretici katalogları, PDF olarak: ${docs.length} katalog, teknik özellikler ve ölçülerle.`
+    : `Printer catalogues from the makers, as PDF: ${docs.length} catalogues with specifications and sizes.`}
+  routeKey="documents"
+>
+  <div class="docs" data-ground="paper" data-accent="cyan">
+    <div class="shell">
+      <Breadcrumb locale={locale} crumbs={[{ label: heading }]} />
+      <header class="docs__head">
+        <h1>{heading}</h1>
+        <p class="lead">
+          {tr
+            ? 'Makinelerin üretici kataloglarını PDF olarak açıp indirebilirsiniz. Teknik özellikler kataloglarda yazdığı gibidir; Türkçe özetleri her makinenin sayfasında.'
+            : 'Open or download the makers’ catalogues as PDF. Specifications are as printed in the catalogues; each machine page has them in summary.'}
+        </p>
+      </header>
+
+      {groups.map((g) => (
+        <section class="docs__group" aria-labelledby={`g-${g.id}`}>
+          <h2 id={`g-${g.id}`} class="docs__h2"><a href={g.href}>{g.name}</a></h2>
+          <ul class="docs__list" role="list">
+            {g.docs.map((d) => (
+              <li class="docs__row">
+                <a class="docs__link" href={d.href} target="_blank" rel="noopener" type="application/pdf">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 2h9l5 5v15H6z M15 2v5h5 M9 13h6 M9 17h6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+                  <span class="docs__t">{d.title}</span>
+                  <span class="docs__m">{docMeta(d, locale)}</span>
+                </a>
+                <p class="docs__models">
+                  {models(d.products, g.id).map((p, i) => <>{i > 0 && ', '}<a href={machineHref(p!, locale)} lang="en">{p!.model}</a></>)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .docs { padding-bottom: var(--section-pad); }
+  .docs__head { padding-block: var(--sp-5) var(--sp-7); }
+  .docs__head h1 { margin: 0; font-size: var(--step-5); letter-spacing: -0.035em; line-height: 1; }
+  .docs__head .lead { margin: var(--sp-4) 0 0; max-width: 60ch; color: var(--muted); }
+
+  .docs__group { padding-top: var(--sp-6); border-top: 2px solid var(--ink); margin-top: var(--sp-6); }
+  .docs__h2 { margin: 0 0 var(--sp-4); font-size: var(--step-2); letter-spacing: -0.02em; }
+  .docs__h2 a { color: inherit; text-decoration: none; }
+
+  .docs__list {
+    display: grid;
+    gap: 0 var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) { .docs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .docs__row { padding-block: var(--sp-4); border-bottom: var(--border) solid var(--rule); }
+
+  .docs__link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px var(--sp-3);
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .docs__link svg { grid-row: 1 / span 2; color: var(--cyan-ink); }
+  .docs__t { font-weight: 600; font-size: var(--step-1); line-height: 1.2; }
+  .docs__m { font-size: var(--step--1); color: var(--muted); }
+  .docs__models { margin: var(--sp-2) 0 0 calc(22px + var(--sp-3)); font-size: var(--step--1); color: var(--muted); }
+  .docs__models a { color: var(--ink); }
+
+  @media (hover: hover) {
+    .docs__link:hover .docs__t, .docs__h2 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  }
+</style>

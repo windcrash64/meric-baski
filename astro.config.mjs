@@ -38,7 +38,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'tr', locales: { tr: 'tr-TR', en: 'en-US' } },
-      filter: (page) => !page.includes('/tesekkurler/') && !page.includes('/thank-you/'),
+      filter: (page) => !['/tesekkurler/', '/thank-you/', '/ara/', '/en/search/'].some((p) => page.includes(p)),
     }),
   ],
 });

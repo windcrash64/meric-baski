@@ -4,5 +4,7 @@ Allow: /
 # Thin and duplicated across every form's success path.
 Disallow: /tesekkurler/
 Disallow: /en/thank-you/
+Disallow: /ara/
+Disallow: /en/search/
 
 Sitemap: https://meric-baski.vercel.app/sitemap-index.xml

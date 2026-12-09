@@ -61,7 +61,7 @@ export const ROUTES = {
   'service.training': { tr: 'kurulum-ve-egitim', en: 'installation-training' },
   'service.warranty': { tr: 'garanti-kosullari', en: 'warranty' },
 
-  documents: { tr: 'belgeler', en: 'documents' },
+  documents: { tr: 'kataloglar', en: 'catalogues' },
 
   about: { tr: 'kurumsal', en: 'company' },
   'about.references': { tr: 'referanslar', en: 'references' },
@@ -90,7 +90,7 @@ export const ROUTES = {
  * When one of these pages is built, delete it from PLANNED.
  */
 export const PLANNED: ReadonlySet<RouteKey> = new Set<RouteKey>([
-  'service.request', 'service.training', 'service.warranty', 'documents',
+  'service.request', 'service.training', 'service.warranty',
   'about.references', 'about.events', 'finance', 'used', 'insights', 'samples',
 ]);
 const STAND_IN: Partial<Record<RouteKey, RouteKey>> = {

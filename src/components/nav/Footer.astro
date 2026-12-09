@@ -23,7 +23,7 @@ const COLUMNS: Array<{ heading: string; links: RouteKey[] }> = [
   },
   {
     heading: locale === 'tr' ? 'Ürünler' : 'Products',
-    links: ['inks', 'applications', 'search'],
+    links: ['documents', 'inks', 'applications', 'search'],
   },
   {
     heading: t('support', locale),
@@ -61,7 +61,7 @@ const LABELS: Partial<Record<RouteKey, { tr: string; en: string }>> = {
   service: { tr: 'Teknik Servis', en: 'Technical Service' },
   'service.request': { tr: 'Servis Talebi', en: 'Service Request' },
   'service.warranty': { tr: 'Garanti Koşulları', en: 'Warranty Terms' },
-  documents: { tr: 'Belgeler ve GBF', en: 'Documents & SDS' },
+  documents: { tr: 'Ürün Katalogları (PDF)', en: 'Product Catalogues (PDF)' },
   finance: { tr: 'Ödeme ve Finansman', en: 'Payment & Financing' },
   privacy: { tr: 'KVKK Aydınlatma Metni', en: 'Privacy Notice' },
   cookies: { tr: 'Çerez Politikası', en: 'Cookie Policy' },
