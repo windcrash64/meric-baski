@@ -35,6 +35,16 @@ const groups = (family ? families.filter((f) => f.id === family) : families)
   .filter((f) => f.products.length > 0);
 const machines = groups.flatMap((g) => g.products);
 
+/* Family pages: the distinct print widths, for the width filter. */
+const widths = (() => {
+  const m = new Map<string, number>();
+  for (const p of machines) {
+    const v = (p.specs.printWidth as { value?: unknown } | undefined)?.value ?? (p.specs.mediaWidth as { value?: unknown } | undefined)?.value;
+    if (typeof v === 'number') { const k = (Math.round(v / 100) / 10).toFixed(1); m.set(k, (m.get(k) ?? 0) + 1); }
+  }
+  return [...m.entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
+})();
+
 const routeKey: RouteKey = family ? machineFamilyRoute(family) : 'machines';
 const heading = family ? machineFamilyName(family, locale) : t('navMachines', locale);
 
@@ -272,9 +282,33 @@ const compareHref = path('machines.compare', locale);
       {family
         ? (
           <>
-            <ul class="ixgrid" role="list">
+            {widths.length > 1 && machines.length >= 8 && (
+              <div class="wfilter" role="group" aria-label={tr ? 'Baskı genişliği' : 'Print width'} data-wfilter hidden>
+                <span class="wfilter__l">{tr ? 'Baskı genişliği' : 'Print width'}</span>
+                <button type="button" class="chip" data-w="" aria-pressed="true">{tr ? 'Tümü' : 'All'} <span class="chip__n mono">{machines.length}</span></button>
+                {widths.map(([w, n]) => (
+                  <button type="button" class="chip" data-w={w} aria-pressed="false">{tr ? w.replace('.', ',') : w} m <span class="chip__n mono">{n}</span></button>
+                ))}
+              </div>
+            )}
+            <ul class="ixgrid" role="list" data-wgrid>
               {machines.map((m) => <IndexCard locale={locale} product={m} />)}
             </ul>
+            <script is:inline>
+              (() => {
+                const box = document.querySelector('[data-wfilter]');
+                if (!box || box.dataset.bound) return;
+                box.dataset.bound = '1';
+                box.hidden = false;
+                const cards = [...document.querySelectorAll('[data-wgrid] [data-ix-card]')];
+                const chips = [...box.querySelectorAll('[data-w]')];
+                chips.forEach((c) => c.addEventListener('click', () => {
+                  const w = c.dataset.w;
+                  chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+                  cards.forEach((card) => { card.hidden = !!w && card.dataset.w !== w; });
+                }));
+              })();
+            </script>
             <div class="cat__after">
               <p class="cat__count mono">{machines.length} {t('models', locale)}</p>
               {inCompare && (
@@ -351,6 +385,10 @@ const compareHref = path('machines.compare', locale);
 </Base>
 
 <style>
+  .wfilter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+  .wfilter__l { margin-inline-end: var(--sp-2); font-size: var(--step--1); color: var(--muted); }
+  .ixgrid :global([data-ix-card][hidden]) { display: none; }
+
   .cat__crumbs {
     padding-block: var(--sp-5) var(--sp-6);
   }

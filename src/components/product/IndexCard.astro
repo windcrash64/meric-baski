@@ -35,10 +35,13 @@ const fam = FAMILY_SHORT[p.family]?.[locale] ?? getFamily(p.family)?.label[local
 
 /** What the "Model ara" box matches: the code and its variant, letters and digits only. */
 const norm = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/[^a-z0-9]/g, '');
+/** Print width in metres, one decimal, for the family-page width filter. */
+const wmm = (p.specs.printWidth as { value?: unknown } | undefined)?.value ?? (p.specs.mediaWidth as { value?: unknown } | undefined)?.value;
+const w = typeof wmm === 'number' ? (Math.round(wmm / 100) / 10).toFixed(1) : undefined;
 const code = [p.model, variant(p, 'tr'), variant(p, 'en')].filter(Boolean).map((s) => norm(String(s))).join(' ');
 ---
 
-<li class="ixc" data-ix-card data-fam={p.family} data-code={code} data-ix-extra={extra ? '' : undefined} data-ix-phone-extra={phoneExtra ? '' : undefined}>
+<li class="ixc" data-ix-card data-fam={p.family} data-code={code} data-w={w} data-ix-extra={extra ? '' : undefined} data-ix-phone-extra={phoneExtra ? '' : undefined}>
   <a class="ixc__link" href={machineHref(p, locale)}>
     <span class="ixc__media">
       {image
