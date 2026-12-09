@@ -62,9 +62,30 @@ export async function pagefind(): Promise<Pagefind | false> {
   return api;
 }
 
-export async function search(q: string, kind = '', limit = 100) {
+/**
+ * Turkish is agglutinative and Pagefind has no Turkish stemmer, so "tişört"
+ * would miss a page that says "tişörte" or "tişörtler". Pagefind does match
+ * word prefixes, so each longer Turkish word is cut back to a stem: known
+ * case and plural endings come off, or, when none matches, the last letter. Model codes and
+ * anything with a digit are left alone.
+ */
+const SUFFIX = /(ları|leri|lar|ler|ndan|nden|dan|den|tan|ten|nın|nin|nun|nün|da|de|ta|te|ya|ye|yı|yi|yu|yü|ı|i|u|ü|a|e)$/;
+function stem(word: string): string {
+  if (/\d/.test(word) || word.length < 5) return word;
+  const cut = word.replace(SUFFIX, '');
+  if (cut !== word && cut.length >= 4) return cut;
+  return word.length >= 6 ? word.slice(0, -1) : word;
+}
+
+export function expand(q: string): string {
+  if (document.documentElement.lang !== 'tr') return q;
+  return q.split(/\s+/).filter(Boolean).map((w) => stem(w.toLocaleLowerCase('tr-TR'))).join(' ');
+}
+
+export async function search(raw: string, kind = '', limit = 100) {
   const pf = await pagefind();
   if (!pf) return null;
+  const q = expand(raw);
   const res = await pf.search(q, kind ? { filters: { kind } } : {});
   const all = kind ? await pf.search(q) : res;
   const hits: Hit[] = await Promise.all(
