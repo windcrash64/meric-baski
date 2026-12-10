@@ -49,6 +49,15 @@ const BLOCKS: Locale[] = ['tr', 'en'];
               : <h2 class="nf__h">{t('notFoundTitle', locale)}</h2>}
             <p class="lead muted">{t('notFoundBody', locale)}</p>
 
+            {/* Most dead links are an old model URL; the search is filled with
+                the last part of the missing path (see the script below). */}
+            <form class="nf__search" action={path('search', locale)} method="get" role="search">
+              <label class="visually-hidden" for={`nf-q-${locale}`}>{locale === 'tr' ? 'Sitede ara' : 'Search the site'}</label>
+              <input id={`nf-q-${locale}`} name="q" type="search" data-nf-q autocomplete="off" enterkeyhint="search"
+                     placeholder={locale === 'tr' ? 'Model, malzeme ya da iş' : 'Model, material or job'} />
+              <button class="btn" type="submit">{locale === 'tr' ? 'Ara' : 'Search'}</button>
+            </form>
+
             <nav class="nf__nav" aria-label={locale === 'tr' ? 'Önerilen sayfalar' : 'Suggested pages'}>
               <ul role="list">
                 {DESTINATIONS.map((d) => (
@@ -71,6 +80,13 @@ const BLOCKS: Locale[] = ['tr', 'en'];
       </div>
     </div>
   </section>
+  <script is:inline>
+    (() => {
+      const last = decodeURIComponent(location.pathname).split('/').filter(Boolean).pop() || '';
+      const q = last.replace(/\.[a-z]+$/i, '').replace(/[-_]+/g, ' ').trim();
+      if (q && q.length < 40) document.querySelectorAll('[data-nf-q]').forEach((i) => { i.value = q; });
+    })();
+  </script>
 </Base>
 
 <style>
@@ -109,6 +125,31 @@ const BLOCKS: Locale[] = ['tr', 'en'];
   .nf__block .lead {
     max-width: 54ch;
   }
+
+  .nf__search {
+    display: flex;
+    max-width: 36rem;
+    margin-block-start: var(--sp-6);
+    border: var(--border) solid var(--paper);
+    background: var(--paper);
+  }
+
+  .nf__search:focus-within { box-shadow: 0 0 0 3px var(--focus); }
+
+  .nf__search input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding-inline: var(--sp-4);
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: max(16px, var(--step-0));
+  }
+
+  .nf__search input:focus-visible { outline: none; box-shadow: none; }
+  .nf__search .btn { flex: none; min-height: 52px; border: 0; background: var(--ink); color: var(--paper); }
 
   .nf__nav {
     margin-block: var(--sp-7) var(--sp-8);
