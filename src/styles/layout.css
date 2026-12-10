@@ -532,6 +532,18 @@
   background: var(--photo-bg, #fff);
 }
 
+.fit-contain.is-small {
+  display: grid;
+  place-items: center;
+}
+
+.fit-contain.is-small > img {
+  width: auto;
+  height: auto;
+  max-width: min(100%, calc(var(--iw) * 1.3));
+  max-height: min(100%, calc(var(--ih) * 1.3));
+}
+
 /* One grading pipeline for every photograph. Colour arrives only on hover,
    which is what makes the CMYK identity read as a signal, not decoration. */
 .graded > img {

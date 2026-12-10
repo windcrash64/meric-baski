@@ -9,6 +9,7 @@
  * photo the maker printed, minus the annotations printed on top of it.
  *
  *   node tools/photos/from-pdf.mjs <pdf> <page> <out.png> [scale] [imageIndex]
+ *   node tools/photos/from-pdf.mjs <pdf> <page> <outDir> [scale] all   → every image, as <outDir>/p<page>-<i>.png
  *
  * pdf.js comes from C:\work\system\tools (pdfjs-dist), so the repo does not
  * carry it as a dependency.
@@ -68,6 +69,18 @@ const result = await page.evaluate(async ({ pageNo, scale, pick }) => {
   }
   await pg.render({ canvas, canvasContext: canvas.getContext('2d'), viewport: vp, background: 'rgba(0,0,0,0)' }).promise;
   if (!images.length) return { error: 'no images on page' };
+  if (pick === 'all') {
+    const out = [];
+    images.forEach((box, i) => {
+      const x = Math.max(0, Math.floor(box.x)), y = Math.max(0, Math.floor(box.y));
+      const w = Math.min(canvas.width - x, Math.ceil(box.w)), h = Math.min(canvas.height - y, Math.ceil(box.h));
+      if (w < 150 || h < 100) return;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(canvas, x, y, w, h, 0, 0, w, h);
+      out.push({ i, url: c.toDataURL('image/png') });
+    });
+    return { all: out, images: images.map((b) => `${Math.round(b.w)}x${Math.round(b.h)}`) };
+  }
   const sorted = [...images].sort((a, b) => b.w * b.h - a.w * a.h);
   const box = pick !== '' ? images[Number(pick)] : sorted[0];
   const x = Math.max(0, Math.floor(box.x)), y = Math.max(0, Math.floor(box.y));
@@ -80,5 +93,11 @@ const result = await page.evaluate(async ({ pageNo, scale, pick }) => {
 
 await browser.close();
 if (result.error) { console.error(result.error); process.exit(2); }
+if (result.all) {
+  fs.mkdirSync(out, { recursive: true });
+  for (const a of result.all) fs.writeFileSync(path.join(out, `p${pageNo}-${a.i}.png`), Buffer.from(a.url.split(',')[1], 'base64'));
+  console.log(`${result.all.length} images → ${out}`);
+  process.exit(0);
+}
 fs.writeFileSync(out, Buffer.from(result.url.split(',')[1], 'base64'));
 console.log('images on page:', result.images.join(' '), '→', out);
