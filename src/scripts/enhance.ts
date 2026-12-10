@@ -516,6 +516,9 @@ function heroSlider(): Cleanup {
   swipeArea.addEventListener('pointercancel', onPointerCancel, { passive: true });
 
   frames.forEach((el, i) => { el.dataset.state = i === 0 ? 'on' : 'off'; });
+  const ready = () => hero.removeAttribute('data-wait');
+  if (document.readyState === 'complete') ready();
+  else window.addEventListener('load', ready, { once: true });
   setStopped(stopped);
 
   return () => {

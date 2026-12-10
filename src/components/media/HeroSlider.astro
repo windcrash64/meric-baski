@@ -38,11 +38,11 @@ const { slides, locale, heading, quoteHref } = Astro.props;
 const tr = locale === 'tr';
 ---
 
-<section class="hero" data-hero aria-labelledby="hero-title" data-ground="paper" data-accent="cyan">
+<section class="hero" data-hero data-wait aria-labelledby="hero-title" data-ground="paper" data-accent="cyan">
   <div class="hero__media">
     {slides.map((s, i) => (
       <div class="hero__frame" data-hero-frame data-active={i === 0 ? 'true' : 'false'}>
-        <Picture src={s.image} alt={s.alt} ratio="none" fit="contain" graded={false} priority={i === 0}
+        <Picture src={s.image} alt={s.alt} ratio="none" fit="contain" graded={false} priority={i === 0} deferred={i !== 0}
                  sizes="(min-width: 1024px) 62vw, 100vw" />
       </div>
     ))}
@@ -313,6 +313,9 @@ const tr = locale === 'tr';
     animation: hero-fill var(--hero-interval) linear forwards;
   }
 
+  /* data-wait: the first bar starts once the page has loaded, so slide two
+     does not arrive while slide one is still the largest thing painting. */
+  .hero[data-wait] .hero__dots button::before,
   .hero:hover .hero__dots button::before,
   .hero:focus-within .hero__dots button::before { animation-play-state: paused; }
 

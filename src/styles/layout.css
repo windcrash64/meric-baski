@@ -696,6 +696,7 @@
   font-size: var(--step--1);
   line-height: 1.2;
   white-space: nowrap;
+  max-width: 100%;
   color: var(--ink);
   background: var(--paper);
   border: var(--border) solid var(--rule);

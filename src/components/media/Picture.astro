@@ -15,6 +15,8 @@ export interface Props {
   sizes?: string;
   /** The LCP image on the page — never more than one. */
   priority?: boolean;
+  /** Fetch after everything else (carousel slides that are not showing yet). */
+  deferred?: boolean;
   ratio?: 'hero' | 'card' | 'inset' | 'band' | 'square' | 'none';
   class?: string;
   graded?: boolean;
@@ -33,6 +35,7 @@ const {
   alt,
   sizes = '(min-width: 1024px) 50vw, 100vw',
   priority = false,
+  deferred = false,
   ratio = 'card',
   class: className = '',
   graded = true,
@@ -79,7 +82,7 @@ const wrapClass = [
       width={intrinsic.w}
       height={intrinsic.h}
       loading={priority ? 'eager' : 'lazy'}
-      fetchpriority={priority ? 'high' : 'auto'}
+      fetchpriority={priority ? 'high' : deferred ? 'low' : 'auto'}
       decoding={priority ? 'sync' : 'async'}
     />
   </picture>
