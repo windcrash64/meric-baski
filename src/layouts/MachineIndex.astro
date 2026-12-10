@@ -255,7 +255,7 @@ const compareHref = path('machines.compare', locale);
         <noscript set:html="<style>[data-ix-controls]{display:none!important}[data-ix-extra],[data-ix-phone-extra]{display:block!important}[data-ix-more]{display:none!important}</style>" />
         <div class="ixf" data-ix-controls>
           <div class="ixf__search">
-            <label class="ixf__label" for="ix-q">{tr ? 'Makine ara' : 'Search machines'}</label>
+            <label class="ixf__label" for="ix-q">{tr ? 'Model, baskı kafası, malzeme ya da iş arayın' : 'Search by model, head, material or job'}</label>
             <div class="ixf__box">
               <input
                 id="ix-q"
@@ -264,7 +264,7 @@ const compareHref = path('machines.compare', locale);
                 inputmode="search"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder={tr ? 'Model, baskı kafası, malzeme ya da iş: 2513, I3200, cam, tişört' : 'Model, head, material or job: 2513, I3200, glass, t-shirt'}
+                placeholder={tr ? 'Örn. 2513, I3200, cam, tişört' : 'e.g. 2513, I3200, glass, t-shirt'}
                 data-ix-input
               />
             </div>
@@ -489,13 +489,15 @@ const compareHref = path('machines.compare', locale);
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
+    /* The far edge fades, so the row reads as one that scrolls. */
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
   }
 
   .ixf__chips::-webkit-scrollbar { display: none; }
 
   @media (min-width: 768px) {
     .ixf { padding: var(--sp-6); }
-    .ixf__chips { flex-wrap: wrap; margin-inline: 0; padding: 0; overflow: visible; }
+    .ixf__chips { flex-wrap: wrap; margin-inline: 0; padding: 0; overflow: visible; mask-image: none; }
   }
 
   .ixf__foot {

@@ -90,10 +90,13 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${encodeURIComponen
     : `Hello, I would like a quote for the ${p.model}. ${new URL(href, SITE.url).href}`,
 )}`;
 
-const title = `${name} — ${familyName} | Maven`;
+/* Titles stay near 60 characters: a long variant loses its trailing
+   parenthesis there (it is still on the page and in the description). */
+const shortSub = sub && sub.length > 28 ? sub.replace(/\s*\([^()]*\)\s*$/, '') : sub;
+const title = `${shortSub ? `${p.model} (${shortSub})` : name} — ${familyName} | Maven`;
 const description = (() => {
   const facts = metrics.map((m) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`).filter((v) => v.length <= 22).slice(0, 2).join(', ');
-  const who = [maker, p.model].filter(Boolean).join(' ');
+  const who = [maker, p.model].filter(Boolean).join(' ') + (shortSub ? ` (${shortSub})` : '');
   const pdf = docs.length ? (tr ? ', PDF katalog' : ', PDF catalogue') : '';
   return tr
     ? `${who}, ${familyName}${facts ? `: ${facts}` : ''}. Teknik özellikler, ölçüler${pdf}. Türkiye'de Maven'dan teklif alın.`
