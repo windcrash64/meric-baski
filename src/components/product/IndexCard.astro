@@ -7,7 +7,7 @@
  * a buyer who clicked through from either recognises what he is looking at.
  */
 import type { Locale } from '../../config/site';
-import { compact, specLabel, getFamily, variant, text as clean, type Product } from '../../lib/catalogue';
+import { compact, specLabel, getFamily, variant, summary, text as clean, type Product } from '../../lib/catalogue';
 import { machineHref } from '../../lib/product';
 import { productImage } from '../../lib/media';
 import { FAMILY_SHORT } from '../../i18n/families';
@@ -38,10 +38,36 @@ const norm = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').rep
 /** Print width in metres, one decimal, for the family-page width filter. */
 const wmm = (p.specs.printWidth as { value?: unknown } | undefined)?.value ?? (p.specs.mediaWidth as { value?: unknown } | undefined)?.value;
 const w = typeof wmm === 'number' ? (Math.round(wmm / 100) / 10).toFixed(1) : undefined;
+/* The jobs a whole family is for, in the words owners search with (process
+   facts, both languages); the sheet text below adds each machine's own. */
+const JOBS: Record<string, string> = {
+  'textile-tx': 'tişört forma spor giyim bayrak perde polyester kumaş tekstil t-shirt jersey sportswear flag curtain fabric textile',
+  dtf: 'tişört hoodie sweatshirt kumaş tekstil transfer t-shirt fabric textile',
+  'dtf-accessory': 'dtf toz pres kesim filtre powder press cutter filter',
+  'uv-flatbed': 'levha cam ahşap metal akrilik pleksi sert malzeme panel board glass wood metal acrylic rigid',
+  'uv-hybrid': 'rulo levha branda folyo tabela roll board banner vinyl sign',
+  'uv-roll': 'rulo branda folyo duvar kağıdı tabela afiş roll banner vinyl wallpaper sign poster',
+  'uv-dtf': 'kristal etiket sticker uv dtf crystal label',
+  'eco-solvent': 'branda folyo tabela afiş araç giydirme banner vinyl sign poster vehicle wrap',
+  label: 'etiket ambalaj rulo etiket label packaging',
+  specialty: 'şişe silindir termos bardak bottle cylinder tumbler',
+  'cutting-table': 'kesim karton oluklu mukavva cutting board corrugated',
+};
+
+/** What the index search reads besides the code: family, summary, heads, materials, in both languages. */
+const words = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').split(/[^a-z0-9çğöşü]+/).filter(Boolean).join(' ');
+const text = words([
+  JOBS[p.family],
+  getFamily(p.family)?.label.tr, getFamily(p.family)?.label.en, summary(p, 'tr'), summary(p, 'en'),
+  compact(p, 'printHeads', 'tr'), compact(p, 'inkType', 'tr'), p.printsOn?.tr, p.printsOn?.en,
+  ...(p.applications?.tr ?? []), ...(p.applications?.en ?? []),
+].filter(Boolean).join(' '));
+const wNum = typeof wmm === 'number' ? wmm : null;
+const band = wNum == null ? undefined : wNum <= 999 ? 's' : wNum <= 1999 ? 'm' : wNum <= 2999 ? 'l' : 'x';
 const code = [p.model, variant(p, 'tr'), variant(p, 'en')].filter(Boolean).map((s) => norm(String(s))).join(' ');
 ---
 
-<li class="ixc" data-ix-card data-fam={p.family} data-code={code} data-w={w} data-ix-extra={extra ? '' : undefined} data-ix-phone-extra={phoneExtra ? '' : undefined}>
+<li class="ixc" data-ix-card data-fam={p.family} data-code={code} data-w={w} data-band={band} data-text={text} data-ix-extra={extra ? '' : undefined} data-ix-phone-extra={phoneExtra ? '' : undefined}>
   <a class="ixc__link" href={machineHref(p, locale)}>
     <span class="ixc__media">
       {image
