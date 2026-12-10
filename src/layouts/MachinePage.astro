@@ -124,7 +124,7 @@ const productSchema = {
   ogType="product"
   ogImage={image ? imgUrl(image, 960, 'jpg') : undefined}
   searchKind="machine"
-  searchMeta={{ ...(image ? { image: imgUrl(image, 400, 'webp') } : {}), family: familyName }}
+  searchMeta={{ ...(image ? { image: imgUrl(image, 400, 'webp') } : {}), family: familyName, ...(sub ? { title: `${p.model} (${sub})` } : {}) }}
   schema={[
     productSchema,
     {
@@ -213,7 +213,7 @@ const productSchema = {
         </div>
 
         {docs.length > 0 && (
-          <ul class="pdp__docs" role="list">
+          <ul class="pdp__docs" role="list" data-pagefind-ignore="all">
             {docs.map((d) => (
               <li>
                 <a class="pdp__doc" href={d.href} target="_blank" rel="noopener" type="application/pdf">
@@ -245,7 +245,7 @@ const productSchema = {
   {(printsOn || apps.length > 0) && (
     <section class="section section--ruled" id="ne-basar" data-ground="paper" data-accent="cyan">
       <div class="shell">
-        <header class="sh"><h2 class="sh__title">{tr ? 'Neye basar' : 'What it prints on'}</h2></header>
+        <header class="sh" data-pagefind-ignore><h2 class="sh__title">{tr ? 'Neye basar' : 'What it prints on'}</h2></header>
         <div class="prints">
           {printsOn && <p class="lead reveal">{printsOn}</p>}
           {apps.length > 0 && (
@@ -265,7 +265,7 @@ const productSchema = {
   {hasPlace && (
     <section class="section" id="olculer" data-ground="bone" data-accent="cyan">
       <div class="shell">
-        <header class="sh">
+        <header class="sh" data-pagefind-ignore="all">
           <h2 class="sh__title">{tr ? 'Atölyenize sığar mı?' : 'Will it fit your workshop?'}</h2>
           <p class="sh__lead">
             {tr
@@ -294,7 +294,7 @@ const productSchema = {
   {(p.speeds.length > 0 || rows.length > 0 || extras.length > 0) && (
     <section class="section" id="teknik" data-ground="paper" data-accent="cyan">
       <div class="shell">
-        <header class="sh">
+        <header class="sh" data-pagefind-ignore="all">
           <h2 class="sh__title">{t('specifications', locale)}</h2>
           <p class="sh__lead">{tr ? 'Değerler üretici kataloğundan, katalogda yazdığı gibi.' : 'Values from the maker\'s catalogue, as written there.'}</p>
         </header>

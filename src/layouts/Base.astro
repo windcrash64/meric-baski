@@ -165,7 +165,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...s
     <Header locale={locale} routeKey={routeKey} routeExtra={routeExtra} />
     <main id="main" tabindex="-1" data-pagefind-body={searchable ? '' : undefined}>
       <span hidden data-pagefind-filter={`kind:${searchKind}`}></span>
-      {Object.entries(searchMeta).map(([k, v]) => <span hidden data-pagefind-meta={`${k}:${v}`}></span>)}
+      {/* Value as element text: in the attribute form a comma would start a new key. */}
+      {Object.entries(searchMeta).map(([k, v]) => <span hidden data-pagefind-ignore data-pagefind-meta={k}>{v}</span>)}
       <slot />
     </main>
     <Footer locale={locale} />

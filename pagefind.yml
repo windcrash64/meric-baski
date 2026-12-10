@@ -1,0 +1,8 @@
+# Site search index (npm run build runs `pagefind --site dist`).
+# Left out of the index: link labels ("Tümünü gör →", "Teklif isteyin →") and
+# the product page's headline figures, which repeat the spec table. They made
+# search excerpts start with page furniture instead of the description.
+exclude_selectors:
+  - ".sh__more"
+  - ".link-arrow"
+  - ".pdp .metrics"
