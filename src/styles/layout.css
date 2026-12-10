@@ -678,10 +678,8 @@
 .spec-table tbody:not(:first-of-type) th[scope='colgroup'],
 .spec-group-head {
   padding-block-start: var(--sp-7);
-  font-family: var(--font-mono);
-  font-size: var(--step--2);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--step-0);
+  font-weight: 600;
   color: var(--on-ground);
 }
 

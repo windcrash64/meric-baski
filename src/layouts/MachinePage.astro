@@ -70,6 +70,8 @@ const printsOn = p.printsOn ? clean(p.printsOn[locale]) : null;
 /* Speed table. Pass and resolution columns appear only if some mode has them. */
 const hasPass = p.speeds.some((s) => s.passes);
 const hasRes = p.speeds.some((s) => s.resolution);
+/* Some sheets give time per sheet inside the mode text and no speed figure. */
+const hasSpeed = p.speeds.some((s) => speedLabel(s, locale) !== '—');
 
 /* Same family, own sheet first; never the product itself. */
 /* Related machines: the rest of this family, at most eight (a rail longer than
@@ -309,7 +311,7 @@ const productSchema = {
                     <th scope="col">{tr ? 'Mod' : 'Mode'}</th>
                     {hasPass && <th scope="col">{tr ? 'Geçiş' : 'Pass'}</th>}
                     {hasRes && <th scope="col">{tr ? 'Çözünürlük' : 'Resolution'}</th>}
-                    <th scope="col">{tr ? 'Hız' : 'Speed'}</th>
+                    {hasSpeed && <th scope="col">{tr ? 'Hız' : 'Speed'}</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -318,7 +320,7 @@ const productSchema = {
                       <td class="speed__mode">{clean(s.mode[locale])}</td>
                       {hasPass && <td>{s.passes ?? '—'}</td>}
                       {hasRes && <td>{s.resolution ?? '—'}</td>}
-                      <td>{speedLabel(s, locale)}</td>
+                      {hasSpeed && <td>{speedLabel(s, locale)}</td>}
                     </tr>
                   ))}
                 </tbody>
@@ -553,10 +555,8 @@ const productSchema = {
   /* --- speed table --- */
   .speed th {
     width: auto;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: var(--step--1);
+    font-weight: 600;
   }
 
   .speed__mode {
@@ -714,6 +714,8 @@ const productSchema = {
   }
 
   .chips .chip {
+    white-space: normal;
+    text-align: start;
     font-size: var(--step--2);
     padding: 6px 10px;
     border: var(--border) solid var(--hairline);
