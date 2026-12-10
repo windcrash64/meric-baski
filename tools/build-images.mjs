@@ -10,7 +10,8 @@
  */
 
 import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -274,11 +275,21 @@ async function build(file, { role = 'machine', dest, crop }) {
     }
   }
 
+  // A version from the bytes actually served. /img/ is cached as immutable
+  // for a year, so a photo that changes under the same name would never reach
+  // a browser that saw the old one; the page adds ?v=<this> to every URL.
+  const h = createHash('sha1');
+  for (const w of emitted) for (const ext of ['avif', 'webp', 'jpg']) {
+    const f = path.join(OUT, `${base}-${w}.${ext}`);
+    if (existsSync(f)) h.update(readFileSync(f));
+  }
+  const v = h.digest('hex').slice(0, 10);
+
   const dims = await sharp(await src.clone().toBuffer()).metadata();
   // Record the widths actually written, never the requested ladder: a 1100 px
   // render skips the 1200 and 1800 rungs, and a srcset advertising files that
   // do not exist is a 404 the browser only reveals at the largest breakpoint.
-  return { base, intrinsic: { w: dims.width, h: dims.height }, emitted, results };
+  return { base, intrinsic: { w: dims.width, h: dims.height }, emitted, v, results };
 }
 
 async function main() {
@@ -341,7 +352,7 @@ async function main() {
   }));
   for (const [i, job] of jobs.entries()) {
     const res = done[i];
-    manifest[job.dest] = { intrinsic: res.intrinsic, widths: res.emitted };
+    manifest[job.dest] = { intrinsic: res.intrinsic, widths: res.emitted, v: res.v };
     const bytes = res.results.reduce((a, r) => a + r.bytes, 0);
     total += bytes;
     const src = (await stat(job.file)).size;

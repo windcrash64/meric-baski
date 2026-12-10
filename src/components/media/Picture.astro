@@ -39,7 +39,7 @@ const {
   fit = 'cover',
 } = Astro.props;
 
-const entry = (manifest as Record<string, { intrinsic: { w: number; h: number }; widths: number[] }>)[src];
+const entry = (manifest as Record<string, { intrinsic: { w: number; h: number }; widths: number[]; v?: string }>)[src];
 
 if (!entry) {
   // A missing image renders a visible, labelled placeholder rather than
@@ -52,7 +52,9 @@ if (!entry) {
 // so a half-finished content file does not block the whole page.
 const widths = entry?.widths ?? [480, 768];
 const intrinsic = entry?.intrinsic ?? { w: 1600, h: 1000 };
-const set = (ext: string) => widths.map((w) => `/img/${src}-${w}.${ext} ${w}w`).join(', ');
+// ?v= is the content version from the manifest: /img/ is cached as immutable.
+const q = entry?.v ? `?v=${entry.v}` : '';
+const set = (ext: string) => widths.map((w) => `/img/${src}-${w}.${ext}${q} ${w}w`).join(', ');
 /* A brochure photo smaller than ~900 px is shown no larger than its own pixel
    size (CSS px), centred in its frame: stretched past that it goes soft. */
 const small = fit === 'contain' && intrinsic.w < 900;
@@ -70,7 +72,7 @@ const wrapClass = [
     <source type="image/avif" srcset={set('avif')} sizes={sizes} />
     <source type="image/webp" srcset={set('webp')} sizes={sizes} />
     <img
-      src={`/img/${src}-${widths[widths.length - 1]}.jpg`}
+      src={`/img/${src}-${widths[widths.length - 1]}.jpg${q}`}
       srcset={set('jpg')}
       sizes={sizes}
       alt={alt}

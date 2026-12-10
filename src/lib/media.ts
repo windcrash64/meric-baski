@@ -20,6 +20,12 @@ export function toKey(src: string): string {
   return src.replace(/^\/img\//, '').replace(/\.[a-z]+$/i, '');
 }
 
+/** A served URL for one rung of the ladder, with its content version (see Picture.astro). */
+export function imgUrl(key: string, width: number, ext: 'avif' | 'webp' | 'jpg'): string {
+  const v = (manifest as Record<string, { v?: string }>)[key]?.v;
+  return `/img/${key}-${width}.${ext}${v ? `?v=${v}` : ''}`;
+}
+
 /** The manifest key of a catalogue product's picture, or null if the ladder has no entry for it. */
 export function productImage(id: string): string | null {
   const key = `catalogue/${id}`;

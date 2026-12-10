@@ -14,7 +14,7 @@ import {
   fullName, text as clean, speedLabel, type Product,
 } from '../lib/catalogue';
 import { machineHref, machineRouteExtra } from '../lib/product';
-import { productImage } from '../lib/media';
+import { productImage, imgUrl } from '../lib/media';
 import { docsFor, docMeta } from '../lib/docs';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
@@ -109,7 +109,7 @@ const productSchema = {
   category: familyName,
   ...(maker ? { brand: { '@type': 'Brand', name: maker } } : {}),
   description: summary(p, locale),
-  ...(image ? { image: `${SITE.url}/img/${image}-960.jpg` } : {}),
+  ...(image ? { image: `${SITE.url}${imgUrl(image, 960, 'jpg')}` } : {}),
   ...(docs.length ? { subjectOf: docs.map((d) => ({ '@type': 'DigitalDocument', name: d.title, url: `${SITE.url}${d.href}`, encodingFormat: 'application/pdf' })) } : {}),
   additionalProperty: rows.map((r) => ({ '@type': 'PropertyValue', name: r.label, value: r.value })),
 };
@@ -122,9 +122,9 @@ const productSchema = {
   routeKey="machines"
   routeExtra={routeExtra}
   ogType="product"
-  ogImage={image ? `/img/${image}-960.jpg` : undefined}
+  ogImage={image ? imgUrl(image, 960, 'jpg') : undefined}
   searchKind="machine"
-  searchMeta={{ ...(image ? { image: `/img/${image}-400.webp` } : {}), family: familyName }}
+  searchMeta={{ ...(image ? { image: imgUrl(image, 400, 'webp') } : {}), family: familyName }}
   schema={[
     productSchema,
     {

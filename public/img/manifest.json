@@ -9,7 +9,8 @@
       768,
       1200,
       1800
-    ]
+    ],
+    "v": "8993ceb13e"
   },
   "machines/dtf/dtf-hero": {
     "intrinsic": {
@@ -19,7 +20,8 @@
     "widths": [
       480,
       768
-    ]
+    ],
+    "v": "511a009911"
   },
   "machines/eco-solvent/cutout/light/eco-solvent-hero": {
     "intrinsic": {
@@ -31,7 +33,8 @@
       768,
       1200,
       1800
-    ]
+    ],
+    "v": "b79dead8f3"
   },
   "machines/eco-solvent/eco-solvent-hero": {
     "intrinsic": {
@@ -41,7 +44,8 @@
     "widths": [
       480,
       768
-    ]
+    ],
+    "v": "8811dbb5bd"
   },
   "machines/flatbed-uv/cutout/light/flatbed-uv-hero": {
     "intrinsic": {
@@ -53,7 +57,8 @@
       768,
       1200,
       1800
-    ]
+    ],
+    "v": "5e9b5f38dc"
   },
   "machines/flatbed-uv/flatbed-uv-hero": {
     "intrinsic": {
@@ -63,7 +68,8 @@
     "widths": [
       480,
       768
-    ]
+    ],
+    "v": "9446439a57"
   },
   "machines/roll-uv/cutout/light/roll-uv-hero": {
     "intrinsic": {
@@ -75,7 +81,8 @@
       768,
       1200,
       1800
-    ]
+    ],
+    "v": "9a37521a2f"
   },
   "machines/roll-uv/roll-uv-hero": {
     "intrinsic": {
@@ -85,7 +92,8 @@
     "widths": [
       480,
       768
-    ]
+    ],
+    "v": "8c0bc0a498"
   },
   "catalogue/6090ct": {
     "intrinsic": {
@@ -94,7 +102,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "1429be70a1"
   },
   "catalogue/808-dtf-max": {
     "intrinsic": {
@@ -103,7 +112,8 @@
     },
     "widths": [
       272
-    ]
+    ],
+    "v": "2f119851db"
   },
   "catalogue/a-3202s": {
     "intrinsic": {
@@ -115,7 +125,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "8e7745e442"
   },
   "catalogue/a-3202uv": {
     "intrinsic": {
@@ -127,7 +138,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "3ba1788c86"
   },
   "catalogue/a-3203uv": {
     "intrinsic": {
@@ -139,7 +151,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "3ba1788c86"
   },
   "catalogue/a-3204s": {
     "intrinsic": {
@@ -151,7 +164,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "8e7745e442"
   },
   "catalogue/a-3204uv": {
     "intrinsic": {
@@ -163,7 +177,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "3ba1788c86"
   },
   "catalogue/a-600-pro": {
     "intrinsic": {
@@ -173,7 +188,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "96e6a6b541"
   },
   "catalogue/a-6090-uv": {
     "intrinsic": {
@@ -183,7 +199,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "eb4f4d3627"
   },
   "catalogue/a2-dtf-max": {
     "intrinsic": {
@@ -192,7 +209,8 @@
     },
     "widths": [
       247
-    ]
+    ],
+    "v": "aade22a120"
   },
   "catalogue/a3-dtf-max": {
     "intrinsic": {
@@ -201,7 +219,8 @@
     },
     "widths": [
       279
-    ]
+    ],
+    "v": "7abcf37d7a"
   },
   "catalogue/a3-uv-dtf": {
     "intrinsic": {
@@ -210,7 +229,8 @@
     },
     "widths": [
       299
-    ]
+    ],
+    "v": "d638524d36"
   },
   "catalogue/a301dtf": {
     "intrinsic": {
@@ -219,7 +239,8 @@
     },
     "widths": [
       351
-    ]
+    ],
+    "v": "3681037758"
   },
   "catalogue/aj-1301tx": {
     "intrinsic": {
@@ -229,7 +250,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "c7f38f1be5"
   },
   "catalogue/aj-1602-uv": {
     "intrinsic": {
@@ -241,7 +263,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "1f4cb9ddbf"
   },
   "catalogue/aj-1602s": {
     "intrinsic": {
@@ -253,7 +276,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "cf4a5ffce0"
   },
   "catalogue/aj-1800h": {
     "intrinsic": {
@@ -265,7 +289,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "7f5c20c837"
   },
   "catalogue/aj-1800ht": {
     "intrinsic": {
@@ -277,7 +302,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "7f5c20c837"
   },
   "catalogue/aj-1902s": {
     "intrinsic": {
@@ -289,7 +315,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "896b00b3cf"
   },
   "catalogue/aj-1902tx": {
     "intrinsic": {
@@ -300,7 +327,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "a1561b58e3"
   },
   "catalogue/aj-1902uv": {
     "intrinsic": {
@@ -312,7 +340,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "6b510bd383"
   },
   "catalogue/aj-1903tx": {
     "intrinsic": {
@@ -323,7 +352,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "79996b6219"
   },
   "catalogue/aj-1903uv": {
     "intrinsic": {
@@ -332,7 +362,8 @@
     },
     "widths": [
       359
-    ]
+    ],
+    "v": "688bf8d2ca"
   },
   "catalogue/aj-1904e-uv": {
     "intrinsic": {
@@ -344,7 +375,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "233f1db661"
   },
   "catalogue/aj-1904s": {
     "intrinsic": {
@@ -353,7 +385,8 @@
     },
     "widths": [
       375
-    ]
+    ],
+    "v": "5ea4d76206"
   },
   "catalogue/aj-1904tx-pro": {
     "intrinsic": {
@@ -364,7 +397,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "6f5c739183"
   },
   "catalogue/aj-1904tx": {
     "intrinsic": {
@@ -375,7 +409,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "79996b6219"
   },
   "catalogue/aj-1904txq": {
     "intrinsic": {
@@ -384,7 +419,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "18927cb8f6"
   },
   "catalogue/aj-1904uv": {
     "intrinsic": {
@@ -394,7 +430,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "9e6eb7005d"
   },
   "catalogue/aj-1906s-pro": {
     "intrinsic": {
@@ -403,7 +440,8 @@
     },
     "widths": [
       309
-    ]
+    ],
+    "v": "f3add58bdc"
   },
   "catalogue/aj-1908s-pro": {
     "intrinsic": {
@@ -412,7 +450,8 @@
     },
     "widths": [
       309
-    ]
+    ],
+    "v": "f3add58bdc"
   },
   "catalogue/aj-1908tx": {
     "intrinsic": {
@@ -424,7 +463,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "423f0400dd"
   },
   "catalogue/aj-1912tx-plus": {
     "intrinsic": {
@@ -434,7 +474,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "2a551fee93"
   },
   "catalogue/aj-2008tx-plus": {
     "intrinsic": {
@@ -446,7 +487,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "685ee62c0c"
   },
   "catalogue/aj-2008tx-pro": {
     "intrinsic": {
@@ -455,7 +497,8 @@
     },
     "widths": [
       282
-    ]
+    ],
+    "v": "f44c14c83a"
   },
   "catalogue/aj-2016tx-pro": {
     "intrinsic": {
@@ -464,7 +507,8 @@
     },
     "widths": [
       282
-    ]
+    ],
+    "v": "f44c14c83a"
   },
   "catalogue/aj-2216tx-plus": {
     "intrinsic": {
@@ -473,7 +517,8 @@
     },
     "widths": [
       307
-    ]
+    ],
+    "v": "e4831017e2"
   },
   "catalogue/aj-2513-uv": {
     "intrinsic": {
@@ -485,7 +530,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "7e9ebd5962"
   },
   "catalogue/aj-2513t-uv": {
     "intrinsic": {
@@ -497,7 +543,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "7e9ebd5962"
   },
   "catalogue/aj-3200hs": {
     "intrinsic": {
@@ -509,7 +556,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "33d6790aec"
   },
   "catalogue/aj-3202pf": {
     "intrinsic": {
@@ -518,7 +566,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "c6def27928"
   },
   "catalogue/aj-3202tx": {
     "intrinsic": {
@@ -527,7 +576,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "322d5939b8"
   },
   "catalogue/aj-3203pf": {
     "intrinsic": {
@@ -536,7 +586,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "c6def27928"
   },
   "catalogue/aj-3203tx": {
     "intrinsic": {
@@ -545,7 +596,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "322d5939b8"
   },
   "catalogue/aj-3204pf": {
     "intrinsic": {
@@ -554,7 +606,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "c6def27928"
   },
   "catalogue/aj-3204tx": {
     "intrinsic": {
@@ -563,7 +616,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "322d5939b8"
   },
   "catalogue/aj-3208tx-pro": {
     "intrinsic": {
@@ -572,7 +626,8 @@
     },
     "widths": [
       364
-    ]
+    ],
+    "v": "f2c362d1c2"
   },
   "catalogue/aj-3216tx-plus": {
     "intrinsic": {
@@ -581,7 +636,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "cc7f2ec5ad"
   },
   "catalogue/aj-3220": {
     "intrinsic": {
@@ -593,7 +649,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "810587a049"
   },
   "catalogue/aj-330e": {
     "intrinsic": {
@@ -604,7 +661,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "af07f2040b"
   },
   "catalogue/aj-360c": {
     "intrinsic": {
@@ -613,7 +671,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "846c1edea6"
   },
   "catalogue/aj-606-max": {
     "intrinsic": {
@@ -623,7 +682,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "c3d2b56527"
   },
   "catalogue/aj-6090uv-pro": {
     "intrinsic": {
@@ -632,7 +692,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "f936f385e9"
   },
   "catalogue/aj-6800t-uv": {
     "intrinsic": {
@@ -643,7 +704,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "09a9ee0a2f"
   },
   "catalogue/aj-9060x3-uv": {
     "intrinsic": {
@@ -654,7 +716,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "da7145bb8b"
   },
   "catalogue/aj-9060x4-uv-pr": {
     "intrinsic": {
@@ -665,7 +728,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "da7145bb8b"
   },
   "catalogue/aj-9060x4-uv": {
     "intrinsic": {
@@ -676,7 +740,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "da7145bb8b"
   },
   "catalogue/aj-a301": {
     "intrinsic": {
@@ -686,7 +751,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "58329e2085"
   },
   "catalogue/aj-s580": {
     "intrinsic": {
@@ -696,7 +762,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "d41659a280"
   },
   "catalogue/as100": {
     "intrinsic": {
@@ -705,7 +772,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "990a47d626"
   },
   "catalogue/as50": {
     "intrinsic": {
@@ -714,7 +782,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "990a47d626"
   },
   "catalogue/double-station-heat-press": {
     "intrinsic": {
@@ -723,7 +792,8 @@
     },
     "widths": [
       400
-    ]
+    ],
+    "v": "ad1fcd72f7"
   },
   "catalogue/dtf-powder-shaker": {
     "intrinsic": {
@@ -733,7 +803,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "22aa85171f"
   },
   "catalogue/dtf-super-6202-6203-6204": {
     "intrinsic": {
@@ -743,7 +814,8 @@
     "widths": [
       400,
       640
-    ]
+    ],
+    "v": "e19d0a3ed3"
   },
   "catalogue/em1800": {
     "intrinsic": {
@@ -755,7 +827,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "3032d11a84"
   },
   "catalogue/fg3220pro": {
     "intrinsic": {
@@ -767,7 +840,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "001716ead1"
   },
   "catalogue/gk-3225": {
     "intrinsic": {
@@ -778,7 +852,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "8b97e8fed3"
   },
   "catalogue/if1313max": {
     "intrinsic": {
@@ -790,7 +865,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "3028fcd09f"
   },
   "catalogue/if2513max": {
     "intrinsic": {
@@ -802,7 +878,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "aeccc2ef46"
   },
   "catalogue/mf-9060e": {
     "intrinsic": {
@@ -813,7 +890,8 @@
       400,
       640,
       960
-    ]
+    ],
+    "v": "56eafdc30e"
   },
   "catalogue/rm3200max": {
     "intrinsic": {
@@ -825,7 +903,8 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "427ef00e8a"
   },
   "catalogue/rm5200max": {
     "intrinsic": {
@@ -837,6 +916,7 @@
       640,
       960,
       1400
-    ]
+    ],
+    "v": "cd810b1b66"
   }
 }
