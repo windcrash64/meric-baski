@@ -553,11 +553,23 @@ const compareHref = path('machines.compare', locale);
   /* --- family groups on the overview -------------------------------------- */
   .ixfam + .ixfam { margin-block-start: clamp(var(--sp-8), 6vw, var(--sp-10)); }
 
+  /* Title and count on the left, "see all" on the right; the kind line and
+     the one-line description sit under the title. */
   .ixfam__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-5);
     margin-block-end: var(--sp-5);
     padding-block-start: var(--sp-4);
     border-top: var(--border) solid var(--rule);
   }
+
+  .ixfam__head > :global(*) { order: 0 !important; flex-basis: auto !important; }
+  .ixfam__head .sh__title { grid-column: 1; grid-row: 1; max-width: none; }
+  .ixfam__head .sh__more { grid-column: 2; grid-row: 1; white-space: nowrap; }
+  .ixfam__head .ixfam__kind { grid-column: 1 / -1; grid-row: 2; }
+  .ixfam__head .ixfam__lead { grid-column: 1 / -1; grid-row: 3; margin: var(--sp-1) 0 0; }
 
   .ixfam__title {
     display: flex;
