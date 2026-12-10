@@ -15,9 +15,11 @@ export interface Doc {
   pages: number;
   bytes: number;
   products: string[];
+  /** Page 1 as a thumbnail (tools/docs/covers.mjs), if it was rendered. */
+  cover: { src: string; w: number; h: number } | null;
 }
 
-const BUILT = built as Record<string, { pages: number; bytes: number }>;
+const BUILT = built as Record<string, { pages: number; bytes: number; cover?: { w: number; h: number } }>;
 
 export function allDocs(locale: Locale): Doc[] {
   return cfg.docs
@@ -29,6 +31,7 @@ export function allDocs(locale: Locale): Doc[] {
       pages: BUILT[d.slug].pages,
       bytes: BUILT[d.slug].bytes,
       products: d.products,
+      cover: BUILT[d.slug].cover ? { src: `/docs/covers/${d.slug}.webp`, ...BUILT[d.slug].cover! } : null,
     }));
 }
 

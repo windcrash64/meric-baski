@@ -30,5 +30,5 @@ export function productImage(id: string): string | null {
    as a set. Families not listed fall back to their first cut-out photo. */
 export const FAMILY_PHOTO: Record<string, string> = {
   'uv-flatbed': 'if2513max', 'uv-hybrid': 'rm3200max', 'uv-roll': 'a-3202uv', 'uv-dtf': 'a3-uv-dtf',
-  dtf: 'a301dtf', 'textile-tx': 'aj-1904tx-pro', 'eco-solvent': 'aj-1902s', specialty: 'aj-s580',
+  dtf: 'a301dtf', 'textile-tx': 'aj-2008tx-plus', 'eco-solvent': 'aj-1902s', specialty: 'aj-s580',
 };

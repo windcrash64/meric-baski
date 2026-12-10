@@ -64,7 +64,7 @@ const models = (ids: string[], fam: string) =>
             {g.docs.map((d) => (
               <li class="docs__row">
                 <a class="docs__link" href={d.href} target="_blank" rel="noopener" type="application/pdf">
-                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 2h9l5 5v15H6z M15 2v5h5 M9 13h6 M9 17h6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+                  <span class="docs__cover" aria-hidden="true">{d.cover && <img src={d.cover.src} width={d.cover.w} height={d.cover.h} alt="" loading="lazy" decoding="async" />}</span>
                   <span class="docs__t">{d.title}</span>
                   <span class="docs__m">{docMeta(d, locale)}</span>
                 </a>
@@ -112,13 +112,26 @@ const models = (ids: string[], fam: string) =>
     text-decoration: none;
   }
 
-  .docs__link svg { grid-row: 1 / span 2; color: var(--cyan-ink); }
+  /* Page 1 of the PDF, so the catalogue is recognisable before it opens. */
+  .docs__link { grid-template-columns: 112px minmax(0, 1fr); align-items: start; align-content: start; }
+  .docs__cover {
+    grid-row: 1 / span 3;
+    display: grid;
+    place-items: center;
+    height: 84px;
+    border: var(--border) solid var(--rule);
+    background: #fff;
+    overflow: hidden;
+  }
+  .docs__cover img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+  .docs__t { padding-top: 2px; }
   .docs__t { font-weight: 600; font-size: var(--step-1); line-height: 1.2; }
   .docs__m { font-size: var(--step--1); color: var(--muted); }
-  .docs__models { margin: var(--sp-2) 0 0 calc(22px + var(--sp-3)); font-size: var(--step--1); color: var(--muted); }
+  .docs__models { margin: var(--sp-2) 0 0 calc(112px + var(--sp-3)); font-size: var(--step--1); color: var(--muted); }
   .docs__models a { color: var(--ink); }
 
   @media (hover: hover) {
     .docs__link:hover .docs__t, .docs__h2 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+    .docs__link:hover .docs__cover { border-color: var(--ink); }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { BUILD_ID } from '../lib/build';
 
 import { SITE, type Locale } from '../config/site';
 import { alternates, path, type RouteKey } from '../i18n/routes';
@@ -95,6 +96,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...s
 <html lang={locale} dir="ltr">
   <head>
     <meta charset="utf-8" />
+    <meta name="build" content={BUILD_ID} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
@@ -141,6 +143,20 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...s
     />
 
     <ClientRouter />
+    <script is:inline>
+      /* A tab left open across a deploy still runs the old build's scripts.
+         Swapping in a page from the new build would run both sets at once
+         (every click answered twice: menus open and shut, the search opens
+         twice), so a page from another build gets a full load instead. */
+      if (!window.__buildGuard) {
+        window.__buildGuard = true;
+        const first = document.querySelector('meta[name="build"]')?.getAttribute('content');
+        document.addEventListener('astro:before-swap', (e) => {
+          const next = e.newDocument.querySelector('meta[name="build"]')?.getAttribute('content');
+          if (first && next && next !== first) e.swap = () => location.assign(e.to.href);
+        });
+      }
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   </head>
 

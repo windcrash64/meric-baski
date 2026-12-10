@@ -39,11 +39,11 @@ const QUALITY = { avif: 55, webp: 74, jpeg: 78 };
  * 71% of the pixels below L 32. Only a browser with neither AVIF nor WebP ever
  * sees that file, but "renders as a black box" is not an acceptable fallback.
  *
- * One colour, not two. Cards sit on bone and the product page on white; bone
- * splits the difference at ΔL* ≈ 4.6 against white, which is far less visible
- * than doubling the JPEG count for a path almost nobody takes.
+ * White: every photo frame on the site is white now (cards, menu, product
+ * page), and the JPEG is also the og:image. A bone matte showed as a grey box
+ * on white cards in browsers that fell back to the JPEG (10 Dec).
  */
-const JPEG_MATTE = '#f2f1ed'; // --bone
+const JPEG_MATTE = '#ffffff';
 
 async function walk(dir) {
   if (!existsSync(dir)) return [];

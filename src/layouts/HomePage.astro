@@ -122,7 +122,7 @@ const description = tr
   />
 
   <!-- SEARCH ---------------------------------------------------------------- -->
-  <section class="finder" data-ground="bone" data-accent="cyan" aria-labelledby="ara-h">
+  <section class="finder" data-ground="paper" data-accent="cyan" aria-labelledby="ara-h">
     <div class="shell finder__inner">
       <div class="finder__main">
         <h2 id="ara-h" class="finder__h">{tr ? 'Makine, malzeme ya da iş arayın' : 'Search machines, materials or jobs'}</h2>
@@ -146,7 +146,7 @@ const description = tr
   </section>
 
   <!-- MACHINE GROUPS -------------------------------------------------------- -->
-  <section class="section" data-ground="paper" data-accent="cyan">
+  <section class="section" data-ground="bone" data-accent="cyan">
     <div class="shell">
       <header class="sh">
         <h2 class="sh__title">{tr ? 'Ürün grupları' : 'Product groups'}</h2>
@@ -172,7 +172,7 @@ const description = tr
   </section>
 
   <!-- APPLICATIONS ---------------------------------------------------------- -->
-  <section class="section" data-ground="bone" data-accent="cyan">
+  <section class="section" data-ground="paper" data-accent="cyan">
     <div class="shell">
       <header class="sh">
         <h2 class="sh__title">{tr ? 'Kullanım alanları' : 'Applications'}</h2>
@@ -249,7 +249,7 @@ const description = tr
 
 <style>
   /* --- search strip --- */
-  .finder { padding-block: var(--sp-8); border-bottom: var(--border) solid var(--hairline); }
+  .finder { padding-block: var(--sp-8); border-bottom: var(--border) solid var(--rule); }
 
   .finder__inner {
     display: grid;
@@ -306,7 +306,7 @@ const description = tr
     align-items: center;
     min-height: 40px;
     padding-inline: var(--sp-3);
-    border: var(--border) solid var(--hairline);
+    border: var(--border) solid var(--ink);
     background: var(--paper);
     color: var(--ink);
     font-size: var(--step--1);
@@ -362,7 +362,8 @@ const description = tr
     height: 100%;
     color: inherit;
     text-decoration: none;
-    border: var(--border) solid var(--rule);
+    border: var(--border) solid #dcdad4;
+    background: var(--paper);
   }
 
   .ftile__media {
@@ -423,7 +424,17 @@ const description = tr
     text-decoration: none;
   }
 
-  .apps__link :global(.apps__icon) { grid-row: 1 / span 2; color: var(--cyan-ink); }
+  .apps__link :global(.apps__icon) {
+    grid-row: 1 / span 2;
+    box-sizing: content-box;
+    padding: 8px;
+    color: var(--icon, var(--cyan-ink));
+    background: var(--bone);
+  }
+
+  /* The logo's colours, in order, on the icons only. */
+  .apps li:nth-child(3n + 2) { --icon: var(--magenta-ink); }
+  .apps li:nth-child(3n + 3) { --icon: var(--ink); }
   .apps__name { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
   .apps__words { font-size: var(--step--1); color: var(--muted); }
 
@@ -443,7 +454,9 @@ const description = tr
   @media (min-width: 768px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1280px) { .svc { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-  .svc__item { padding-top: var(--sp-4); border-top: 2px solid var(--yellow); }
+  .svc__item { padding-top: var(--sp-4); border-top: 3px solid var(--rule-c, var(--cyan)); }
+  .svc__item:nth-child(3n + 2) { --rule-c: var(--magenta); }
+  .svc__item:nth-child(3n + 3) { --rule-c: var(--yellow); }
 
   .svc__h {
     margin: 0 0 var(--sp-3);

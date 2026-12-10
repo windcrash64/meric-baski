@@ -415,25 +415,39 @@ function rails(): Cleanup {
    ------------------------------------------------------------------------- */
 function heroSlider(): Cleanup {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
-  const root = hero;
-  if (!root || !hero) return () => {};
+  if (!hero) return () => {};
 
-  const slides = [...root.querySelectorAll<HTMLElement>('[data-hero-slide]')];
+  const slides = [...hero.querySelectorAll<HTMLElement>('[data-hero-slide]')];
   const frames = [...hero.querySelectorAll<HTMLElement>('[data-hero-frame]')];
   const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')];
-  const count = hero.querySelector<HTMLElement>('[data-hero-count]');
-  const pause = hero.querySelector<HTMLButtonElement>('[data-hero-pause]');
-  const pauseIcon = hero.querySelector<HTMLElement>('[data-hero-pause-icon]');
-  const pauseLabel = hero.querySelector<HTMLElement>('[data-hero-pause-label]');
   if (slides.length < 2) return () => {};
 
-  const INTERVAL = 6500;
+  /* The bars are the timer: the active bar fills over --hero-interval (CSS),
+     and when its fill animation ends the next slide comes in. Hover and focus
+     pause the fill (animation-play-state), so the slide waits with it. Any
+     click, swipe or arrow stops the rotation for good, and so does one full
+     round: after that the visitor is reading, not watching. */
   let index = 0;
-  let timer: number | undefined;
+  let shown = 1;
   let stopped = reduced();
 
-  const show = (next: number) => {
+  const show = (next: number, dir = 1) => {
+    const prev = index;
     index = (next + slides.length) % slides.length;
+    if (index === prev && frames[index].dataset.active === 'true') return;
+    hero.style.setProperty('--dir', String(dir));
+
+    // Park the incoming frame on the side it enters from, without animating.
+    const incoming = frames[index];
+    incoming.style.transition = 'none';
+    incoming.dataset.state = 'enter';
+    void incoming.offsetWidth;
+    incoming.style.transition = '';
+
+    frames.forEach((el, i) => {
+      el.dataset.active = String(i === index);
+      el.dataset.state = i === index ? 'on' : i === prev ? 'leave' : 'off';
+    });
     slides.forEach((el, i) => {
       const on = i === index;
       el.dataset.active = String(on);
@@ -441,77 +455,45 @@ function heroSlider(): Cleanup {
       if (on) el.removeAttribute('aria-hidden');
       else el.setAttribute('aria-hidden', 'true');
     });
-    frames.forEach((el, i) => { el.dataset.active = String(i === index); });
     dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === index)));
-    if (count) {
-      count.textContent =
-        `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-    }
   };
 
-  const stop = () => {
-    window.clearInterval(timer);
-    timer = undefined;
-  };
-
-  const start = () => {
-    stop();
-    if (stopped) return;
-    timer = window.setInterval(() => show(index + 1), INTERVAL);
-  };
-
-  const setPaused = (value: boolean) => {
+  const setStopped = (value: boolean) => {
     stopped = value;
-    pause?.setAttribute('aria-pressed', String(value));
-    // CSS reads this to freeze the meter's fill.
     hero.setAttribute('data-hero-paused', String(value));
-    // A glyph, not a word: the label beside it is the accessible name and is
-    // visually hidden, so writing "pause" here printed the word on the button.
-    if (pauseIcon) pauseIcon.textContent = value ? '▶' : '❚❚';
-    if (pauseLabel) {
-      pauseLabel.textContent = value
-        ? (document.documentElement.lang === 'tr' ? 'Oynat' : 'Play')
-        : (document.documentElement.lang === 'tr' ? 'Duraklat' : 'Pause');
-    }
-    if (value) stop();
-    else start();
   };
 
-  const onPause = () => setPaused(!stopped);
-  const onPrev = () => { setPaused(true); show(index - 1); };
-  const onNext = () => { setPaused(true); show(index + 1); };
-  const onEnter = () => stop();
-  const onLeave = () => { if (!stopped) start(); };
-  const onVisibility = () => (document.hidden ? stop() : onLeave());
-  const onMotion = (e: MediaQueryListEvent) => setPaused(e.matches);
+  const onFill = (e: AnimationEvent) => {
+    if (stopped || e.animationName !== 'hero-fill') return;
+    if (shown >= slides.length) { show(0); setStopped(true); return; }
+    shown++;
+    show(index + 1);
+  };
 
-  pause?.addEventListener('click', onPause);
+  const onPrev = () => { setStopped(true); show(index - 1, -1); };
+  const onNext = () => { setStopped(true); show(index + 1, 1); };
+  const onMotion = (e: MediaQueryListEvent) => { if (e.matches) setStopped(true); };
+
+  hero.addEventListener('animationend', onFill);
   hero.querySelector('[data-hero-prev]')?.addEventListener('click', onPrev);
   hero.querySelector('[data-hero-next]')?.addEventListener('click', onNext);
-  dots.forEach((d, i) => d.addEventListener('click', () => { setPaused(true); show(i); }));
-  hero.addEventListener('mouseenter', onEnter);
-  hero.addEventListener('mouseleave', onLeave);
-  hero.addEventListener('focusin', onEnter);
-  hero.addEventListener('focusout', onLeave);
-  document.addEventListener('visibilitychange', onVisibility);
+  dots.forEach((d, i) => d.addEventListener('click', () => { setStopped(true); show(i, i < index ? -1 : 1); }));
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   motion.addEventListener('change', onMotion);
 
   /* --- swipe ---------------------------------------------------------------
-     A slider on a phone is expected to answer the thumb. Pointer events cover
-     touch and pen with one path, and the gesture is only claimed once it is
-     clearly horizontal — otherwise a diagonal flick meant for the page would be
-     swallowed and the hero would trap the scroll. */
+     Pointer events cover touch and pen with one path; the gesture is only
+     claimed once it is clearly horizontal, so a vertical flick still scrolls. */
   const swipeArea = hero.querySelector<HTMLElement>('.hero__media') ?? hero;
-  const SWIPE_MIN = 45;      // px of travel before it counts as a swipe
-  const SWIPE_SLOPE = 1.2;   // how much more horizontal than vertical it must be
+  const SWIPE_MIN = 45;
+  const SWIPE_SLOPE = 1.2;
   let startX = 0;
   let startY = 0;
   let tracking = false;
 
   const onPointerDown = (e: PointerEvent) => {
-    if (e.pointerType === 'mouse') return;   // a mouse has the arrows
+    if (e.pointerType === 'mouse') return;
     tracking = true;
     startX = e.clientX;
     startY = e.clientY;
@@ -523,8 +505,8 @@ function heroSlider(): Cleanup {
     const dx = e.clientX - startX;
     const dy = e.clientY - startY;
     if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * SWIPE_SLOPE) return;
-    setPaused(true);
-    show(index + (dx < 0 ? 1 : -1));
+    setStopped(true);
+    show(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   };
 
   const onPointerCancel = () => { tracking = false; };
@@ -533,17 +515,11 @@ function heroSlider(): Cleanup {
   swipeArea.addEventListener('pointerup', onPointerUp, { passive: true });
   swipeArea.addEventListener('pointercancel', onPointerCancel, { passive: true });
 
-  show(0);
-  setPaused(stopped);
+  frames.forEach((el, i) => { el.dataset.state = i === 0 ? 'on' : 'off'; });
+  setStopped(stopped);
 
   return () => {
-    stop();
-    pause?.removeEventListener('click', onPause);
-    hero.removeEventListener('mouseenter', onEnter);
-    hero.removeEventListener('mouseleave', onLeave);
-    hero.removeEventListener('focusin', onEnter);
-    hero.removeEventListener('focusout', onLeave);
-    document.removeEventListener('visibilitychange', onVisibility);
+    hero.removeEventListener('animationend', onFill);
     motion.removeEventListener('change', onMotion);
     swipeArea.removeEventListener('pointerdown', onPointerDown);
     swipeArea.removeEventListener('pointerup', onPointerUp);
