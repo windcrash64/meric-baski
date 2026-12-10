@@ -134,7 +134,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
 
     <div class="site-header__actions">
       <Search locale={locale} />
-      <a class="site-header__tel mono" href={`tel:${SITE.contact.phone.e164}`}>
+      <a class="site-header__tel" href={`tel:${SITE.contact.phone.e164}`}>
         {SITE.contact.phone.display[locale]}
       </a>
 
@@ -214,7 +214,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
       <a class="btn btn--outline" data-accent="cyan" href={path('quote', locale)}>
         {t('getQuote', locale)}
       </a>
-      <a class="mono" href={`tel:${SITE.contact.phone.e164}`}>
+      <a class="mobile-nav__tel" href={`tel:${SITE.contact.phone.e164}`}>
         {SITE.contact.phone.display[locale]}
       </a>
     </div>
@@ -689,7 +689,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     border: 0;
   }
 
-  .mobile-nav__foot a.mono {
+  .mobile-nav__foot .mobile-nav__tel {
     color: var(--paper);
     text-decoration: none;
     font-size: var(--step-1);

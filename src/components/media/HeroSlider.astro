@@ -69,7 +69,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           {s.metrics.length > 0 && (
             <dl class="hero__metrics">
               {s.metrics.map((m) => (
-                <div><dt>{m.label}</dt><dd class="mono">{m.value}</dd></div>
+                <div><dt>{m.label}</dt><dd>{m.value}</dd></div>
               ))}
             </dl>
           )}

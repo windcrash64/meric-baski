@@ -115,7 +115,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
     <!-- TTK m.39/2 requires the trade name, MERSİS number and registered
          address on the site. It is also the cheapest trust signal in this market. -->
     <div class="site-footer__legal">
-      <p class="mono">
+      <p>
         {SITE.legal.tradeName} · {SITE.contact.address.street},
         {SITE.contact.address.district} / {SITE.contact.address.city} ·
         {locale === 'tr' ? 'Vergi Dairesi' : 'Tax office'}: {SITE.legal.taxOffice}
@@ -127,10 +127,10 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
           <li><a class="link" href={path(key, locale)}>{label(key)}</a></li>
         ))}
       </ul>
-      <p class="mono site-footer__copy">
+      <p class="site-footer__copy">
         © {year} {SITE.brand.name}. {t('allRightsReserved', locale)}
       </p>
-      <p class="mono site-footer__credits">{t('imageCredits', locale)}</p>
+      <p class="site-footer__credits">{t('imageCredits', locale)}</p>
     </div>
   </div>
 </footer>

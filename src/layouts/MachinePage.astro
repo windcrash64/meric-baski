@@ -167,7 +167,7 @@ const productSchema = {
         <h1 class="model" lang="en">
           {p.model.split(' ').map((w, i) => <>{i > 0 ? ' ' : ''}<span>{w}</span></>)}
         </h1>
-        {sub && <p class="pdp__variant mono">{sub}</p>}
+        {sub && <p class="pdp__variant">{sub}</p>}
         <p class="lead">{summary(p, locale)}</p>
         <p class="pdp__seller" data-pagefind-ignore>
           {tr
@@ -252,7 +252,7 @@ const productSchema = {
             <div class="reveal chips-block">
               <h2 class="eyebrow">{t('applications', locale)}</h2>
               <ul class="chips" role="list">
-                {apps.map((a) => <li class="chip mono">{clean(a)}</li>)}
+                {apps.map((a) => <li class="chip">{clean(a)}</li>)}
               </ul>
             </div>
           )}
@@ -379,7 +379,7 @@ const productSchema = {
                     </span>
                   )}
                   <span class="sibling__model code" lang="en">{s.model}</span>
-                  {variant(s, locale) && <span class="sibling__variant mono">{variant(s, locale)}</span>}
+                  {variant(s, locale) && <span class="sibling__variant">{variant(s, locale)}</span>}
                   <span class="sibling__tagline muted">{summary(s, locale)}</span>
                   <span class="sibling__cta">
                     {t('explore', locale)} <span class="arrow" aria-hidden="true">›</span>

@@ -15,7 +15,8 @@
  * list with model counts; a dark band of four short after-sale lines; the
  * brands note; a closing action band that runs into the footer.
  */
-import { families, products } from '../lib/catalogue';
+import { families, products, brandName } from '../lib/catalogue';
+import { FAMILY_SHORT } from '../i18n/families';
 
 import { SITE, type Locale } from '../config/site';
 import { FAMILY_ROUTE, path } from '../i18n/routes';
@@ -43,6 +44,20 @@ const FAMILIES = families
     count: f.products.length,
     href: path(FAMILY_ROUTE[f.id as keyof typeof FAMILY_ROUTE], locale),
   }));
+
+/* --- the makers whose machines we sell, read from the catalogue ----------- */
+const BRANDS = (() => {
+  const m = new Map<string, { n: number; fams: Set<string> }>();
+  for (const p of products) {
+    const b = brandName(p);
+    if (!b) continue;
+    const e = m.get(b) ?? { n: 0, fams: new Set<string>() };
+    e.n += 1;
+    e.fams.add(FAMILY_SHORT[p.family]?.[locale] ?? p.family);
+    m.set(b, e);
+  }
+  return [...m.entries()].sort((a, b) => b[1].n - a[1].n).map(([name, e]) => ({ name, n: e.n, fams: [...e.fams] }));
+})();
 
 /* --- after the sale: one or two sentences each ----------------------------- */
 const AFTER = tr
@@ -131,7 +146,7 @@ const description = tr
   </section>
 
   <!-- 3 — AFTER THE SALE: dark band of four short lines ---------------------- -->
-  <section class="section" data-ground="ink" data-accent="cyan">
+  <section class="section" data-ground="ink" data-accent="yellow">
     <div class="shell">
       <header class="sh reveal">
         <h2 class="sh__title">{tr ? 'Satıştan sonra' : 'After the sale'}</h2>
@@ -162,6 +177,17 @@ const description = tr
             : 'We sell these machines under distribution agreements with the makers. Whose warranty a machine carries is written into the quote.'}
         </p>
       </header>
+      {BRANDS.length > 0 && (
+        <ul class="brands" role="list">
+          {BRANDS.map((b) => (
+            <li class="brands__item">
+              <span class="brands__name" lang="en">{b.name}</span>
+              <span class="brands__n">{b.n} {tr ? 'model' : b.n === 1 ? 'model' : 'models'}</span>
+              <span class="brands__fams">{b.fams.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </section>
 
@@ -291,10 +317,35 @@ const description = tr
     border-bottom: var(--border) solid var(--hairline);
   }
 
+  /* --- brands --- */
+  .brands {
+    display: grid;
+    gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) { .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .brands { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .brands__item {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-1);
+    padding: var(--sp-5);
+    border: var(--border) solid var(--rule);
+    border-top: 2px solid var(--ink);
+  }
+
+  .brands__name { font-size: var(--step-2); font-weight: 650; letter-spacing: -0.02em; }
+  .brands__n { font-weight: 600; }
+  .brands__fams { font-size: var(--step--1); color: var(--muted); }
+
   .after__h {
     font-size: var(--step-1);
-    font-weight: 500;
-    color: var(--accent-text);
+    font-weight: 600;
+    color: var(--on-ground);
   }
 
   .after__b {

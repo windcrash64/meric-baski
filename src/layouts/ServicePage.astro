@@ -219,7 +219,7 @@ const description = tr
         <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">
           WhatsApp<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
-        <a class="svc-tel mono" href={`tel:${SITE.contact.phone.e164}`}>
+        <a class="svc-tel" href={`tel:${SITE.contact.phone.e164}`}>
           {SITE.contact.phone.display[locale]}
         </a>
       </div>
@@ -292,7 +292,7 @@ const description = tr
         <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">
           WhatsApp<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
-        <a class="svc-tel mono" href={`tel:${SITE.contact.phone.e164}`}>
+        <a class="svc-tel" href={`tel:${SITE.contact.phone.e164}`}>
           {SITE.contact.phone.display[locale]}
         </a>
       </div>
@@ -322,6 +322,10 @@ const description = tr
   }
 
   /* Shared by the head and the closing band. */
+  @media (max-width: 479px) {
+    .svc-actions .btn { width: 100%; justify-content: center; }
+  }
+
   .svc-actions {
     display: flex;
     flex-wrap: wrap;

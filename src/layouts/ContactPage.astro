@@ -417,7 +417,7 @@ const schema = variant === 'contact'
                 <span>{cityLine}</span>
                 <span>{address.postalCode} {tr ? 'İstanbul, Türkiye' : 'Istanbul, Türkiye'}</span>
               </address>
-              <p class="loc__geo mono">{address.geo.lat}, {address.geo.lng}</p>
+              
               <p class="loc__note muted">
                 {tr
                   ? 'Gelmeden önce arayın.'
@@ -470,19 +470,19 @@ const schema = variant === 'contact'
             </div>
             <div>
               <dt>MERSİS</dt>
-              <dd class="mono">{SITE.legal.mersis}</dd>
+              <dd>{SITE.legal.mersis}</dd>
             </div>
             <div>
               <dt>{tr ? 'Ticaret sicil no' : 'Trade registry no'}</dt>
-              <dd class="mono">{SITE.legal.tradeRegistryNo}</dd>
+              <dd>{SITE.legal.tradeRegistryNo}</dd>
             </div>
             <div>
               <dt>{tr ? 'Vergi dairesi' : 'Tax office'}</dt>
-              <dd class="mono">{SITE.legal.taxOffice}</dd>
+              <dd>{SITE.legal.taxOffice}</dd>
             </div>
             <div>
               <dt>{tr ? 'Vergi kimlik no' : 'Tax number'}</dt>
-              <dd class="mono">{SITE.legal.taxNumber}</dd>
+              <dd>{SITE.legal.taxNumber}</dd>
             </div>
           </dl>
           <p class="ttk__note muted">
@@ -562,13 +562,13 @@ const schema = variant === 'contact'
             </p>
           </header>
           <div class="cluster alt reveal">
-            <a class="link link--accent mono" href={`tel:${SITE.contact.phone.e164}`}>
+            <a class="link link--accent" href={`tel:${SITE.contact.phone.e164}`}>
               {SITE.contact.phone.display[locale]}
             </a>
             <a class="link link--accent" href={wa} target="_blank" rel="noopener">
               {t('askWhatsApp', locale)} <span class="arrow" aria-hidden="true">›</span>
             </a>
-            <span class="mono alt__mail" set:html={mailAnchor(SITE.contact.email.sales)} />
+            <span class="alt__mail" set:html={mailAnchor(SITE.contact.email.sales)} />
           </div>
         </div>
       </section>
@@ -602,7 +602,7 @@ const schema = variant === 'contact'
             <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">
               {t('askWhatsApp', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
             </a>
-            <a class="link link--accent mono" href={`tel:${SITE.contact.phone.e164}`}>
+            <a class="link link--accent" href={`tel:${SITE.contact.phone.e164}`}>
               {SITE.contact.phone.display[locale]}
             </a>
           </div>

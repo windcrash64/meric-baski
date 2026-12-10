@@ -141,8 +141,8 @@ const description = tr
                     <th scope="row">
                       <a class="link code cmp__model" lang="en" href={machineHref(p, locale)}>{p.model}</a>
                       {/* Two rows share the name AJ-9060X4 UV; the variant tells them apart. */}
-                      {variant(p, locale) && <span class="cmp__variant mono">{variant(p, locale)}</span>}
-                      {brandName(p) && <span class="cmp__variant mono">{brandName(p)}</span>}
+                      {variant(p, locale) && <span class="cmp__variant">{variant(p, locale)}</span>}
+                      {brandName(p) && <span class="cmp__variant">{brandName(p)}</span>}
                     </th>
                     {b.cols.map((c) => <td>{clean(b.cells[r][c.i] ?? '—')}</td>)}
                   </tr>

@@ -330,3 +330,5 @@ li > .link,
   white-space: nowrap;
   border: 0;
 }
+
+a[href^="tel:"] { font-variant-numeric: tabular-nums; }

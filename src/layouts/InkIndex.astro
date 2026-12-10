@@ -123,7 +123,7 @@ const description = tr
                   <th scope="row">
                     <a class="link code ink__model" lang="en" href={machineHref(p, locale)}>{p.model}</a>
                     {/* Two catalogue entries share the name AJ-9060X4 UV; the variant tells them apart. */}
-                    {variant(p, locale) && <span class="ink__variant mono">{variant(p, locale)}</span>}
+                    {variant(p, locale) && <span class="ink__variant">{variant(p, locale)}</span>}
                   </th>
                   <td data-label={specLabel('inkType', locale)}>{cell(p, 'inkType') ?? '—'}</td>
                   <td data-label={specLabel('colors', locale)}>{cell(p, 'colors') ?? '—'}</td>
@@ -170,7 +170,7 @@ const description = tr
           {t('getQuote', locale)}<span class="btn__arrow" aria-hidden="true">→</span>
         </a>
         <a class="btn btn--outline" href={wa} target="_blank" rel="noopener">{t('askWhatsApp', locale)}</a>
-        <a class="close__tel mono" href={`tel:${SITE.contact.phone.e164}`}>{SITE.contact.phone.display[locale]}</a>
+        <a class="close__tel" href={`tel:${SITE.contact.phone.e164}`}>{SITE.contact.phone.display[locale]}</a>
       </div>
     </div>
   </section>
