@@ -400,9 +400,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-330e.webp",
-        "width": 1312,
-        "height": 1052,
-        "transparent": false,
+        "width": 1247,
+        "height": 911,
+        "transparent": true,
         "original": "images/originals/aj-330e/AJ-330E_p1_obj47.webp",
         "originalNote": "decoded from a Flate-compressed raw bitmap in the PDF and stored as lossless WebP (pixel-identical)",
         "source": {
@@ -410,7 +410,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-330E — Etiket Baskı",
           "en": "AJ-330E — Label Printing"

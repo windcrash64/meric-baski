@@ -534,9 +534,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-1800h.webp",
-        "width": 1600,
+        "width": 1581,
         "height": 827,
-        "transparent": false,
+        "transparent": true,
         "original": "images/originals/aj-1800h/AJ-1800H_1800HT_1_1_1_2__p1_obj17.jpg",
         "originalNote": null,
         "source": {
@@ -546,7 +546,7 @@
         "sharedWith": [
           "aj-1800ht"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1800H — Hibrit UV (rulo ve tabla)",
           "en": "AJ-1800H — Hybrid UV (roll and board)"
@@ -1029,9 +1029,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-1800ht.webp",
-        "width": 1600,
+        "width": 1581,
         "height": 827,
-        "transparent": false,
+        "transparent": true,
         "original": "images/originals/aj-1800h/AJ-1800H_1800HT_1_1_1_2__p1_obj17.jpg",
         "originalNote": null,
         "source": {
@@ -1041,7 +1041,7 @@
         "sharedWith": [
           "aj-1800h"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1800HT — Hibrit UV (rulo ve tabla)",
           "en": "AJ-1800HT — Hybrid UV (roll and board)"
@@ -1691,8 +1691,8 @@
       "image": {
         "web": "images/aj-3200hs.webp",
         "width": 1600,
-        "height": 551,
-        "transparent": false,
+        "height": 448,
+        "transparent": true,
         "original": "images/originals/aj-3200hs/AJ-3200HS_p1_obj28.jpg",
         "originalNote": null,
         "source": {
@@ -1700,7 +1700,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-3200HS — Hibrit UV (rulo ve tabla)",
           "en": "AJ-3200HS — Hybrid UV (roll and board)"

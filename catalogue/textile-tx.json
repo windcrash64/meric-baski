@@ -3481,8 +3481,8 @@
       "image": {
         "web": "images/aj-1301tx.webp",
         "width": 763,
-        "height": 493,
-        "transparent": false,
+        "height": 490,
+        "transparent": true,
         "original": "images/originals/aj-1301tx/AIN_SERIES_PRINTER_p13_obj662.jpg",
         "originalNote": null,
         "source": {
@@ -3490,7 +3490,7 @@
           "page": 13
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1301TX — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-1301TX — Sublimation and Textile (TX)"
@@ -3626,9 +3626,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-1904txq.webp",
-        "width": 435,
-        "height": 232,
-        "transparent": false,
+        "width": 430,
+        "height": 227,
+        "transparent": true,
         "original": "images/originals/aj-1904txq/AIN_SERIES_PRINTER_p12_obj415.jpg",
         "originalNote": null,
         "source": {
@@ -3636,7 +3636,7 @@
           "page": 12
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1904TXQ — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-1904TXQ — Sublimation and Textile (TX)"
@@ -3777,9 +3777,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-1906s-pro.webp",
-        "width": 321,
-        "height": 166,
-        "transparent": false,
+        "width": 309,
+        "height": 158,
+        "transparent": true,
         "original": "images/originals/aj-1906s-pro/AIN_SERIES_PRINTER_p11_obj359.jpg",
         "originalNote": null,
         "source": {
@@ -3789,7 +3789,7 @@
         "sharedWith": [
           "aj-1908s-pro"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1906S Pro — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-1906S Pro — Sublimation and Textile (TX)"
@@ -3930,9 +3930,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-1908s-pro.webp",
-        "width": 321,
-        "height": 166,
-        "transparent": false,
+        "width": 309,
+        "height": 158,
+        "transparent": true,
         "original": "images/originals/aj-1906s-pro/AIN_SERIES_PRINTER_p11_obj359.jpg",
         "originalNote": null,
         "source": {
@@ -3942,7 +3942,7 @@
         "sharedWith": [
           "aj-1906s-pro"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1908S Pro — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-1908S Pro — Sublimation and Textile (TX)"
@@ -4112,9 +4112,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-1912tx-plus.webp",
-        "width": 791,
-        "height": 410,
-        "transparent": false,
+        "width": 758,
+        "height": 388,
+        "transparent": true,
         "original": "images/originals/aj-1912tx-plus/AIN_SERIES_PRINTER_p11_obj353.webp",
         "originalNote": "decoded from a Flate-compressed raw bitmap in the PDF and stored as lossless WebP (pixel-identical)",
         "source": {
@@ -4122,7 +4122,7 @@
           "page": 11
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1912TX Plus — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-1912TX Plus — Sublimation and Textile (TX)"
@@ -4264,9 +4264,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-2008tx-pro.webp",
-        "width": 302,
-        "height": 163,
-        "transparent": false,
+        "width": 282,
+        "height": 151,
+        "transparent": true,
         "original": "images/originals/aj-2008tx-pro/AIN_SERIES_PRINTER_p11_obj357.jpg",
         "originalNote": null,
         "source": {
@@ -4276,7 +4276,7 @@
         "sharedWith": [
           "aj-2016tx-pro"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-2008TX Pro — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-2008TX Pro — Sublimation and Textile (TX)"
@@ -4418,9 +4418,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-2016tx-pro.webp",
-        "width": 302,
-        "height": 163,
-        "transparent": false,
+        "width": 282,
+        "height": 151,
+        "transparent": true,
         "original": "images/originals/aj-2008tx-pro/AIN_SERIES_PRINTER_p11_obj357.jpg",
         "originalNote": null,
         "source": {
@@ -4430,7 +4430,7 @@
         "sharedWith": [
           "aj-2008tx-pro"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-2016TX Pro — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-2016TX Pro — Sublimation and Textile (TX)"
@@ -4566,9 +4566,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-2216tx-plus.webp",
-        "width": 320,
-        "height": 166,
-        "transparent": false,
+        "width": 307,
+        "height": 158,
+        "transparent": true,
         "original": "images/originals/aj-2216tx-plus/AIN_SERIES_PRINTER_p11_obj347.jpg",
         "originalNote": null,
         "source": {
@@ -4576,7 +4576,7 @@
           "page": 11
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-2216TX Plus — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-2216TX Plus — Sublimation and Textile (TX)"
@@ -5456,9 +5456,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-3208tx-pro.webp",
-        "width": 374,
-        "height": 159,
-        "transparent": false,
+        "width": 364,
+        "height": 148,
+        "transparent": true,
         "original": "images/originals/aj-3208tx-pro/AIN_SERIES_PRINTER_p11_obj349.jpg",
         "originalNote": null,
         "source": {
@@ -5466,7 +5466,7 @@
           "page": 11
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-3208TX Pro — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-3208TX Pro — Sublimation and Textile (TX)"

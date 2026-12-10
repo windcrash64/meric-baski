@@ -174,9 +174,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-360c.webp",
-        "width": 545,
+        "width": 543,
         "height": 639,
-        "transparent": false,
+        "transparent": true,
         "original": "images/originals/aj-360c/AIN_SERIES_PRINTER_p16_obj575.jpg",
         "originalNote": null,
         "source": {
@@ -184,7 +184,7 @@
           "page": 16
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-360C — Özel Baskı (silindir, 3D doku)",
           "en": "AJ-360C — Specialty (cylinder, 3D texture)"
@@ -324,9 +324,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-s580.webp",
-        "width": 930,
-        "height": 432,
-        "transparent": false,
+        "width": 828,
+        "height": 368,
+        "transparent": true,
         "original": "images/originals/aj-s580/AIN_SERIES_PRINTER_p17_obj589.jpg",
         "originalNote": null,
         "source": {
@@ -334,7 +334,7 @@
           "page": 17
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-S580 — Özel Baskı (silindir, 3D doku)",
           "en": "AJ-S580 — Specialty (cylinder, 3D texture)"

@@ -3457,9 +3457,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-1904uv.webp",
-        "width": 964,
-        "height": 541,
-        "transparent": false,
+        "width": 893,
+        "height": 493,
+        "transparent": true,
         "original": "images/originals/aj-1904uv/AIN_SERIES_PRINTER_p9_obj317.jpg",
         "originalNote": null,
         "source": {
@@ -3467,7 +3467,7 @@
           "page": 9
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-1904UV — UV Rulodan Ruloya",
           "en": "AJ-1904UV — UV Roll-to-Roll"

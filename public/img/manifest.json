@@ -89,8 +89,8 @@
   },
   "catalogue/6090ct": {
     "intrinsic": {
-      "w": 607,
-      "h": 379
+      "w": 592,
+      "h": 377
     },
     "widths": [
       400
@@ -98,11 +98,11 @@
   },
   "catalogue/808-dtf-max": {
     "intrinsic": {
-      "w": 271,
-      "h": 171
+      "w": 272,
+      "h": 170
     },
     "widths": [
-      271
+      272
     ]
   },
   "catalogue/a-3202s": {
@@ -196,11 +196,11 @@
   },
   "catalogue/a3-dtf-max": {
     "intrinsic": {
-      "w": 280,
+      "w": 279,
       "h": 208
     },
     "widths": [
-      280
+      279
     ]
   },
   "catalogue/a3-uv-dtf": {
@@ -214,17 +214,17 @@
   },
   "catalogue/a301dtf": {
     "intrinsic": {
-      "w": 354,
-      "h": 159
+      "w": 351,
+      "h": 154
     },
     "widths": [
-      354
+      351
     ]
   },
   "catalogue/aj-1301tx": {
     "intrinsic": {
       "w": 763,
-      "h": 493
+      "h": 490
     },
     "widths": [
       400,
@@ -257,8 +257,8 @@
   },
   "catalogue/aj-1800h": {
     "intrinsic": {
-      "w": 1582,
-      "h": 827
+      "w": 1565,
+      "h": 607
     },
     "widths": [
       400,
@@ -269,8 +269,8 @@
   },
   "catalogue/aj-1800ht": {
     "intrinsic": {
-      "w": 1582,
-      "h": 827
+      "w": 1565,
+      "h": 607
     },
     "widths": [
       400,
@@ -348,11 +348,11 @@
   },
   "catalogue/aj-1904s": {
     "intrinsic": {
-      "w": 376,
+      "w": 375,
       "h": 208
     },
     "widths": [
-      376
+      375
     ]
   },
   "catalogue/aj-1904tx-pro": {
@@ -379,8 +379,8 @@
   },
   "catalogue/aj-1904txq": {
     "intrinsic": {
-      "w": 432,
-      "h": 230
+      "w": 430,
+      "h": 227
     },
     "widths": [
       400
@@ -388,13 +388,12 @@
   },
   "catalogue/aj-1904uv": {
     "intrinsic": {
-      "w": 964,
-      "h": 541
+      "w": 893,
+      "h": 493
     },
     "widths": [
       400,
-      640,
-      960
+      640
     ]
   },
   "catalogue/aj-1906s-pro": {
@@ -429,8 +428,8 @@
   },
   "catalogue/aj-1912tx-plus": {
     "intrinsic": {
-      "w": 761,
-      "h": 410
+      "w": 758,
+      "h": 344
     },
     "widths": [
       400,
@@ -451,20 +450,20 @@
   },
   "catalogue/aj-2008tx-pro": {
     "intrinsic": {
-      "w": 283,
-      "h": 153
+      "w": 282,
+      "h": 151
     },
     "widths": [
-      283
+      282
     ]
   },
   "catalogue/aj-2016tx-pro": {
     "intrinsic": {
-      "w": 283,
-      "h": 153
+      "w": 282,
+      "h": 151
     },
     "widths": [
-      283
+      282
     ]
   },
   "catalogue/aj-2216tx-plus": {
@@ -568,11 +567,11 @@
   },
   "catalogue/aj-3208tx-pro": {
     "intrinsic": {
-      "w": 371,
-      "h": 152
+      "w": 364,
+      "h": 148
     },
     "widths": [
-      371
+      364
     ]
   },
   "catalogue/aj-3216tx-plus": {
@@ -598,8 +597,8 @@
   },
   "catalogue/aj-330e": {
     "intrinsic": {
-      "w": 1271,
-      "h": 1004
+      "w": 1179,
+      "h": 911
     },
     "widths": [
       400,
@@ -609,7 +608,7 @@
   },
   "catalogue/aj-360c": {
     "intrinsic": {
-      "w": 545,
+      "w": 543,
       "h": 639
     },
     "widths": [
@@ -618,8 +617,8 @@
   },
   "catalogue/aj-606-max": {
     "intrinsic": {
-      "w": 698,
-      "h": 427
+      "w": 678,
+      "h": 392
     },
     "widths": [
       400,
@@ -628,8 +627,8 @@
   },
   "catalogue/aj-6090uv-pro": {
     "intrinsic": {
-      "w": 519,
-      "h": 281
+      "w": 502,
+      "h": 253
     },
     "widths": [
       400
@@ -648,8 +647,8 @@
   },
   "catalogue/aj-9060x3-uv": {
     "intrinsic": {
-      "w": 1086,
-      "h": 640
+      "w": 1077,
+      "h": 636
     },
     "widths": [
       400,
@@ -659,8 +658,8 @@
   },
   "catalogue/aj-9060x4-uv-pr": {
     "intrinsic": {
-      "w": 1086,
-      "h": 640
+      "w": 1077,
+      "h": 636
     },
     "widths": [
       400,
@@ -670,8 +669,8 @@
   },
   "catalogue/aj-9060x4-uv": {
     "intrinsic": {
-      "w": 1086,
-      "h": 640
+      "w": 1077,
+      "h": 636
     },
     "widths": [
       400,
@@ -681,8 +680,8 @@
   },
   "catalogue/aj-a301": {
     "intrinsic": {
-      "w": 750,
-      "h": 490
+      "w": 697,
+      "h": 459
     },
     "widths": [
       400,
@@ -691,8 +690,8 @@
   },
   "catalogue/aj-s580": {
     "intrinsic": {
-      "w": 882,
-      "h": 432
+      "w": 828,
+      "h": 368
     },
     "widths": [
       400,
@@ -729,7 +728,7 @@
   "catalogue/dtf-powder-shaker": {
     "intrinsic": {
       "w": 766,
-      "h": 772
+      "h": 758
     },
     "widths": [
       400,
@@ -738,8 +737,8 @@
   },
   "catalogue/dtf-super-6202-6203-6204": {
     "intrinsic": {
-      "w": 803,
-      "h": 740
+      "w": 778,
+      "h": 648
     },
     "widths": [
       400,

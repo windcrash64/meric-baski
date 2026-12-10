@@ -432,9 +432,9 @@
       "variant": null,
       "image": {
         "web": "images/6090ct.webp",
-        "width": 607,
-        "height": 392,
-        "transparent": false,
+        "width": 592,
+        "height": 377,
+        "transparent": true,
         "original": "images/originals/6090ct/AIN_DTF_SUPER__p10_obj988.jpg",
         "originalNote": null,
         "source": {
@@ -442,7 +442,7 @@
           "page": 10
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "6090CT — DTF Yan Ekipman",
           "en": "6090CT — DTF Accessories"
@@ -1119,7 +1119,7 @@
           "page": 9
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; white machine panels also cleared, so shown on white only",
         "alt": {
           "tr": "Double-station Electric Heat Press Machine — DTF Yan Ekipman",
           "en": "Double-station Electric Heat Press Machine — DTF Accessories"
@@ -1370,7 +1370,7 @@
       "image": {
         "web": "images/dtf-powder-shaker.webp",
         "width": 766,
-        "height": 772,
+        "height": 770,
         "transparent": false,
         "original": "images/originals/dtf-powder-shaker/AIN_DTF_SUPER__p4_obj316.jpg",
         "originalNote": null,
@@ -1379,7 +1379,7 @@
           "page": 4
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; white machine panels also cleared, so shown on white only",
         "alt": {
           "tr": "New DTF Powder Shaker — DTF Yan Ekipman",
           "en": "New DTF Powder Shaker — DTF Accessories"

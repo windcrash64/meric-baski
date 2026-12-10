@@ -2890,9 +2890,9 @@
       },
       "image": {
         "web": "images/aj-9060x3-uv.webp",
-        "width": 1095,
-        "height": 640,
-        "transparent": false,
+        "width": 1077,
+        "height": 636,
+        "transparent": true,
         "original": "images/originals/aj-9060x3-uv/AIN_AJ-9060X4_UV_1__p2_obj17.webp",
         "originalNote": "decoded from a Flate-compressed raw bitmap in the PDF and stored as lossless WebP (pixel-identical)",
         "source": {
@@ -2903,7 +2903,7 @@
           "aj-9060x4-uv",
           "aj-9060x4-uv-pr"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-9060X3 UV — UV Düz Tabla",
           "en": "AJ-9060X3 UV — UV Flatbed"
@@ -3486,9 +3486,9 @@
       },
       "image": {
         "web": "images/aj-9060x4-uv.webp",
-        "width": 1095,
-        "height": 640,
-        "transparent": false,
+        "width": 1077,
+        "height": 636,
+        "transparent": true,
         "original": "images/originals/aj-9060x3-uv/AIN_AJ-9060X4_UV_1__p2_obj17.webp",
         "originalNote": "decoded from a Flate-compressed raw bitmap in the PDF and stored as lossless WebP (pixel-identical)",
         "source": {
@@ -3499,7 +3499,7 @@
           "aj-9060x3-uv",
           "aj-9060x4-uv-pr"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-9060X4 UV — UV Düz Tabla",
           "en": "AJ-9060X4 UV — UV Flatbed"
@@ -4082,9 +4082,9 @@
       },
       "image": {
         "web": "images/aj-9060x4-uv-pr.webp",
-        "width": 1095,
-        "height": 640,
-        "transparent": false,
+        "width": 1077,
+        "height": 636,
+        "transparent": true,
         "original": "images/originals/aj-9060x3-uv/AIN_AJ-9060X4_UV_1__p2_obj17.webp",
         "originalNote": "decoded from a Flate-compressed raw bitmap in the PDF and stored as lossless WebP (pixel-identical)",
         "source": {
@@ -4095,7 +4095,7 @@
           "aj-9060x3-uv",
           "aj-9060x4-uv"
         ],
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-9060X4 UV — UV Düz Tabla",
           "en": "AJ-9060X4 UV — UV Flatbed"
@@ -7161,9 +7161,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-6090uv-pro.webp",
-        "width": 519,
-        "height": 281,
-        "transparent": false,
+        "width": 502,
+        "height": 253,
+        "transparent": true,
         "original": "images/originals/aj-6090uv-pro/AIN_SERIES_PRINTER_p2_obj28.jpg",
         "originalNote": null,
         "source": {
@@ -7171,7 +7171,7 @@
           "page": 2
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-6090UV PRO — UV Düz Tabla",
           "en": "AJ-6090UV PRO — UV Flatbed"
@@ -7371,8 +7371,8 @@
       "variant": null,
       "image": {
         "web": "images/aj-a301.webp",
-        "width": 750,
-        "height": 490,
+        "width": 697,
+        "height": 459,
         "transparent": false,
         "original": "images/originals/aj-a301/AIN_SERIES_PRINTER_p4_obj103.jpg",
         "originalNote": null,
@@ -7381,7 +7381,7 @@
           "page": 4
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; white machine panels also cleared, so shown on white only",
         "alt": {
           "tr": "AJ-A301 — UV Düz Tabla",
           "en": "AJ-A301 — UV Flatbed"

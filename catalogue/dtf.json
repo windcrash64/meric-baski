@@ -512,9 +512,9 @@
       "variant": null,
       "image": {
         "web": "images/dtf-super-6202-6203-6204.webp",
-        "width": 803,
-        "height": 740,
-        "transparent": false,
+        "width": 778,
+        "height": 722,
+        "transparent": true,
         "original": "images/originals/dtf-super-6202-6203-6204/AIN_DTF_SUPER__p3_obj215.jpg",
         "originalNote": null,
         "source": {
@@ -522,7 +522,7 @@
           "page": 3
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "A-6202/6203/6204 — DTF (Film Transfer)",
           "en": "A-6202/6203/6204 — DTF (Film Transfer)"
@@ -666,9 +666,9 @@
       "variant": null,
       "image": {
         "web": "images/808-dtf-max.webp",
-        "width": 280,
-        "height": 181,
-        "transparent": false,
+        "width": 272,
+        "height": 170,
+        "transparent": true,
         "original": "images/originals/808-dtf-max/AIN_SERIES_PRINTER_p7_obj172.jpg",
         "originalNote": null,
         "source": {
@@ -676,7 +676,7 @@
           "page": 7
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "808 DTF MAX — DTF (Film Transfer)",
           "en": "808 DTF MAX — DTF (Film Transfer)"
@@ -975,9 +975,9 @@
       "variant": null,
       "image": {
         "web": "images/a3-dtf-max.webp",
-        "width": 301,
-        "height": 233,
-        "transparent": false,
+        "width": 279,
+        "height": 208,
+        "transparent": true,
         "original": "images/originals/a3-dtf-max/AIN_SERIES_PRINTER_p7_obj182.jpg",
         "originalNote": null,
         "source": {
@@ -985,7 +985,7 @@
           "page": 7
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "A3 (30cm) DTF MAX — DTF (Film Transfer)",
           "en": "A3 (30cm) DTF MAX — DTF (Film Transfer)"
@@ -1133,9 +1133,9 @@
       "variant": null,
       "image": {
         "web": "images/a301dtf.webp",
-        "width": 394,
-        "height": 192,
-        "transparent": false,
+        "width": 351,
+        "height": 154,
+        "transparent": true,
         "original": "images/originals/a301dtf/AIN_SERIES_PRINTER_p7_obj178.jpg",
         "originalNote": null,
         "source": {
@@ -1143,7 +1143,7 @@
           "page": 7
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "A301DTF — DTF (Film Transfer)",
           "en": "A301DTF — DTF (Film Transfer)"
@@ -1278,9 +1278,9 @@
       "variant": null,
       "image": {
         "web": "images/aj-606-max.webp",
-        "width": 698,
-        "height": 427,
-        "transparent": false,
+        "width": 678,
+        "height": 392,
+        "transparent": true,
         "original": "images/originals/aj-606-max/AIN_SERIES_PRINTER_p7_obj180.jpg",
         "originalNote": null,
         "source": {
@@ -1288,7 +1288,7 @@
           "page": 7
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; background left as printed",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
         "alt": {
           "tr": "AJ-606 MAX — DTF (Film Transfer)",
           "en": "AJ-606 MAX — DTF (Film Transfer)"
