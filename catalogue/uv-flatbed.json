@@ -4905,7 +4905,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs)",
+        "treatment": "brochure page rendered with pdf.js, raster images only (callout lines, dots and labels left out), cropped to the photo (tools/photos/from-pdf.mjs); stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "FG3220PRO — UV Düz Tabla",
           "en": "FG3220PRO — UV Flatbed"

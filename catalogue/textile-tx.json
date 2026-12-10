@@ -2563,7 +2563,7 @@
       "image": {
         "web": "images/aj-1908tx.webp",
         "width": 1600,
-        "height": 784,
+        "height": 736,
         "transparent": true,
         "original": "images/originals/aj-1908tx/AJ-1908TX_1__p1_obj48.jpg",
         "originalNote": null,
@@ -2572,7 +2572,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "cropped from the brochure page; near-white page background removed; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-1908TX — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-1908TX — Sublimation and Textile (TX)"

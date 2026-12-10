@@ -28,7 +28,7 @@ const tr = locale === 'tr';
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 /* One machine per main family, each with a clear photo from its brochure. */
-const HERO_IDS = ['aj-2513-uv', 'em1800', 'aj-1908tx', 'a-600-pro', 'aj-1602s'];
+const HERO_IDS = ['fg3220pro', 'em1800', 'aj-1908tx', 'a-3202s', 'aj-1902uv'];
 const HERO = HERO_IDS.map((id) => getProduct(id)!).filter((p) => p && p.image.transparent && productImage(p.id)).map((p) => ({
   image: productImage(p.id)!,
   family: familyLabel(p.family, locale),

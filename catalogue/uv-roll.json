@@ -2508,8 +2508,8 @@
       "variant": null,
       "image": {
         "web": "images/aj-1902uv.webp",
-        "width": 1556,
-        "height": 871,
+        "width": 1490,
+        "height": 825,
         "transparent": true,
         "original": "images/originals/aj-1902uv/AJ-1902UV_p1_obj129.webp",
         "originalNote": "decoded from a Flate-compressed raw bitmap in the PDF and stored as lossless WebP (pixel-identical)",
@@ -2518,7 +2518,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "cropped from the brochure page; near-white page background removed; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-1902UV — UV Rulodan Ruloya",
           "en": "AJ-1902UV — UV Roll-to-Roll"

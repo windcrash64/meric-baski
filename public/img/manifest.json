@@ -304,8 +304,8 @@
   },
   "catalogue/aj-1902uv": {
     "intrinsic": {
-      "w": 1556,
-      "h": 871
+      "w": 1490,
+      "h": 825
     },
     "widths": [
       400,
@@ -417,7 +417,7 @@
   "catalogue/aj-1908tx": {
     "intrinsic": {
       "w": 1600,
-      "h": 767
+      "h": 736
     },
     "widths": [
       400,
