@@ -2,7 +2,7 @@
 /**
  * Cover thumbnails for the product catalogues: page 1 of each published PDF
  * in public/docs/, rendered with pdf.js to public/docs/covers/<slug>.webp
- * (480 px wide). Size goes into public/docs/docs.json as `cover`.
+ * (240 px wide). Size goes into public/docs/docs.json as `cover`.
  *
  *   node tools/docs/covers.mjs
  *
@@ -18,7 +18,7 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 const DOCS = path.join(ROOT, 'public', 'docs');
 const OUT = path.join(DOCS, 'covers');
 const PDFJS = process.env.PDFJS_DIR ?? 'C:/work/system/tools/node_modules/pdfjs-dist/build';
-const W = 480;
+const W = 240; // shown at 112 px; 2x for sharp screens
 fs.mkdirSync(OUT, { recursive: true });
 const indexFile = path.join(DOCS, 'docs.json');
 const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
@@ -43,7 +43,7 @@ for (const slug of Object.keys(index)) {
     const pdf = await pdfjs.getDocument({ url: 'http://local/doc.pdf?' + Math.random() }).promise;
     const pg = await pdf.getPage(1);
     const vp0 = pg.getViewport({ scale: 1 });
-    const vp = pg.getViewport({ scale: (w * 2) / vp0.width });
+    const vp = pg.getViewport({ scale: (w * 3) / vp0.width });
     const c = document.createElement('canvas');
     c.width = Math.round(vp.width); c.height = Math.round(vp.height);
     const ctx = c.getContext('2d');

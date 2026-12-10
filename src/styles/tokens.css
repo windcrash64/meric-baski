@@ -134,15 +134,6 @@
   --hairline: #c3cad1;
 }
 
-/* Maven yellow as a whole band. Ink on it is 15.22:1; muted grey 5:1. */
-[data-ground='yellow'] {
-  --ground: var(--yellow);
-  --on-ground: var(--ink);
-  --on-ground-muted: #3f4247;
-  --hairline: color-mix(in srgb, var(--ink) 22%, transparent);
-  --muted: #3f4247;
-}
-
 [data-ground='ink'] {
   --ground: var(--ink);
   --on-ground: var(--paper);
