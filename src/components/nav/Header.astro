@@ -6,7 +6,7 @@ import Logo from '../ui/Logo.astro';
 import Search from './Search.astro';
 import Picture from '../media/Picture.astro';
 import { families } from '../../lib/catalogue';
-import { productImage } from '../../lib/media';
+import { productImage, FAMILY_PHOTO } from '../../lib/media';
 import { FAMILY_ROUTE } from '../../i18n/routes';
 import { FAMILY_SHORT } from '../../i18n/families';
 
@@ -32,7 +32,7 @@ const NAV = [
 /* The machines panel: two ways in, side by side — by what you want to print
    (how an owner thinks) and by machine type (how the trade files it). */
 const PANEL_FAMILIES = families.map((f) => {
-  const rep = f.products.find((p) => productImage(p.id) && p.image.transparent) ?? f.products.find((p) => productImage(p.id));
+  const rep = f.products.find((p) => p.id === FAMILY_PHOTO[f.id] && productImage(p.id)) ?? f.products.find((p) => productImage(p.id) && p.image.transparent) ?? f.products.find((p) => productImage(p.id));
   return {
     name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale],
     href: path(FAMILY_ROUTE[f.id as keyof typeof FAMILY_ROUTE], locale),
@@ -104,7 +104,7 @@ const wa = `https://wa.me/${SITE.contact.whatsapp.e164}?text=${
                           <span class="mpanel__img">
                             {f.image && <Picture src={f.image} alt="" ratio="card" graded={false} fit="contain" sizes="120px" />}
                           </span>
-                          <span class="mpanel__name">{f.name}<small class="mono">{f.count} {locale === 'tr' ? 'model' : 'models'}</small></span>
+                          <span class="mpanel__name">{f.name.replace(/-/g, '‑')}<small class="mono">{f.count} {locale === 'tr' || f.count === 1 ? 'model' : 'models'}</small></span>
                         </a>
                       </li>
                     ))}

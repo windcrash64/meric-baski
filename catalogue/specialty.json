@@ -184,7 +184,7 @@
           "page": 16
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-360C — Özel Baskı (silindir, 3D doku)",
           "en": "AJ-360C — Specialty (cylinder, 3D texture)"
@@ -334,7 +334,7 @@
           "page": 17
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-S580 — Özel Baskı (silindir, 3D doku)",
           "en": "AJ-S580 — Specialty (cylinder, 3D texture)"

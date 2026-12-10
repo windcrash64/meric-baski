@@ -512,8 +512,8 @@
       "variant": null,
       "image": {
         "web": "images/dtf-super-6202-6203-6204.webp",
-        "width": 778,
-        "height": 722,
+        "width": 620,
+        "height": 521,
         "transparent": true,
         "original": "images/originals/dtf-super-6202-6203-6204/AIN_DTF_SUPER__p3_obj215.jpg",
         "originalNote": null,
@@ -522,7 +522,7 @@
           "page": 3
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "A-6202/6203/6204 — DTF (Film Transfer)",
           "en": "A-6202/6203/6204 — DTF (Film Transfer)"

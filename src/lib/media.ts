@@ -25,3 +25,10 @@ export function productImage(id: string): string | null {
   const key = `catalogue/${id}`;
   return KNOWN.has(key) ? key : null;
 }
+
+/* One front-view catalogue photo per family, so family grids (home, menu) read
+   as a set. Families not listed fall back to their first cut-out photo. */
+export const FAMILY_PHOTO: Record<string, string> = {
+  'uv-flatbed': 'if2513max', 'uv-hybrid': 'rm3200max', 'uv-roll': 'a-3202uv', 'uv-dtf': 'a3-uv-dtf',
+  dtf: 'a301dtf', 'textile-tx': 'aj-1904tx-pro', 'eco-solvent': 'aj-1902s', specialty: 'aj-s580',
+};

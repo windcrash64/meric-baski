@@ -1958,7 +1958,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "cropped from the brochure page; near-white page background removed; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-1904TX Pro — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-1904TX Pro — Sublimation and Textile (TX)"
@@ -3211,8 +3211,8 @@
       "variant": null,
       "image": {
         "web": "images/aj-2008tx-plus.webp",
-        "width": 1600,
-        "height": 874,
+        "width": 1554,
+        "height": 835,
         "transparent": true,
         "original": "images/originals/aj-2008tx-plus/AJ-2008TX_Plus____p1_obj48.jpg",
         "originalNote": null,
@@ -3221,7 +3221,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "cropped from the brochure page; near-white page background removed; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-2008TX Plus — Süblimasyon ve Tekstil (TX)",
           "en": "AJ-2008TX Plus — Sublimation and Textile (TX)"

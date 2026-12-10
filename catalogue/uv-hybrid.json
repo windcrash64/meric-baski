@@ -534,8 +534,8 @@
       "variant": null,
       "image": {
         "web": "images/aj-1800h.webp",
-        "width": 1581,
-        "height": 827,
+        "width": 1533,
+        "height": 575,
         "transparent": true,
         "original": "images/originals/aj-1800h/AJ-1800H_1800HT_1_1_1_2__p1_obj17.jpg",
         "originalNote": null,
@@ -546,7 +546,7 @@
         "sharedWith": [
           "aj-1800ht"
         ],
-        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-1800H — Hibrit UV (rulo ve tabla)",
           "en": "AJ-1800H — Hybrid UV (roll and board)"
@@ -1029,8 +1029,8 @@
       "variant": null,
       "image": {
         "web": "images/aj-1800ht.webp",
-        "width": 1581,
-        "height": 827,
+        "width": 1533,
+        "height": 575,
         "transparent": true,
         "original": "images/originals/aj-1800h/AJ-1800H_1800HT_1_1_1_2__p1_obj17.jpg",
         "originalNote": null,
@@ -1041,7 +1041,7 @@
         "sharedWith": [
           "aj-1800h"
         ],
-        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched",
+        "treatment": "cropped from the brochure page; printed background removed by border flood fill (tools/photos/cutout.mjs), machine untouched; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-1800HT — Hibrit UV (rulo ve tabla)",
           "en": "AJ-1800HT — Hybrid UV (roll and board)"

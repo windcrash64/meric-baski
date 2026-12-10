@@ -275,6 +275,22 @@ const revised = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', {
     color: var(--on-ground-muted);
   }
 
+  /* Identity block: the values are what the reader came for, so they carry
+     the weight and the labels step back. */
+  .prose :global(dl.ident dt) {
+    font-weight: 400;
+    font-size: var(--step--1);
+    color: var(--on-ground-muted);
+  }
+
+  .prose :global(dl.ident dd) {
+    font-size: var(--step-0);
+    font-weight: 500;
+    color: var(--on-ground);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
   /* --------------------------------------------------------------------
      Closing band
      -------------------------------------------------------------------- */

@@ -13,7 +13,7 @@ import { FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import { families, products, getProduct, familyLabel, summary, headlineMetrics } from '../lib/catalogue';
 import { machineHref } from '../lib/product';
-import { productImage } from '../lib/media';
+import { productImage, FAMILY_PHOTO } from '../lib/media';
 import Base from './Base.astro';
 import Picture from '../components/media/Picture.astro';
 import HeroSlider from '../components/media/HeroSlider.astro';
@@ -45,7 +45,7 @@ const HERO = HERO_IDS.map((id) => getProduct(id)!).filter((p) => p && p.image.tr
 
 const FAMILIES = families.map((f) => {
   const shown = f.products.filter((p) => productImage(p.id));
-  const rep = shown.find((p) => p.image.transparent) ?? shown[0];
+  const rep = shown.find((p) => p.id === FAMILY_PHOTO[f.id]) ?? shown.find((p) => p.image.transparent) ?? shown[0];
   return {
     key: f.id,
     name: FAMILY_SHORT[f.id]?.[locale] ?? f.label[locale],
@@ -163,7 +163,7 @@ const description = tr
                 )}
               </span>
               <span class="ftile__name">{f.name}</span>
-              <span class="ftile__count mono">{f.count} {t('models', locale)}</span>
+              <span class="ftile__count mono">{f.count} {f.count === 1 && !tr ? 'model' : t('models', locale)}</span>
             </a>
           </li>
         ))}

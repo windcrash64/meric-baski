@@ -333,7 +333,7 @@ const compareHref = path('machines.compare', locale);
               })();
             </script>
             <div class="cat__after">
-              <p class="cat__count mono">{machines.length} {t('models', locale)}</p>
+              <p class="cat__count mono">{machines.length} {machines.length === 1 && !tr ? 'model' : t('models', locale)}</p>
               {inCompare && (
                 <a class="sh__more" href={`${compareHref}#cmp-${family}`}>
                   {tr ? 'Yan yana karşılaştır' : 'Compare side by side'} <span aria-hidden="true">→</span>
@@ -357,7 +357,7 @@ const compareHref = path('machines.compare', locale);
                     <a class="sh__more" href={famHref}>
                       {n > CAP
                         ? (tr ? `Tümünü gör (${n})` : `See all (${n})`)
-                        : (tr ? `Tüm ${famShort(g.id)} modelleri` : `All ${famShort(g.id)} models`)}
+                        : (tr ? `${famShort(g.id)} sayfası` : `${famShort(g.id)} page`)}
                       {n > CAP && <span class="visually-hidden">: {famShort(g.id)}</span>}
                       <span aria-hidden="true">→</span>
                     </a>

@@ -3153,7 +3153,7 @@
       "variant": null,
       "image": {
         "web": "images/aj-1904e-uv.webp",
-        "width": 1444,
+        "width": 1433,
         "height": 810,
         "transparent": true,
         "original": "images/originals/aj-1904e-uv/AJ-1904E_UV_p1_obj94.webp",
@@ -3163,7 +3163,7 @@
           "page": 1
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "cropped from the brochure page; near-white page background removed; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "AJ-1904E UV — UV Rulodan Ruloya",
           "en": "AJ-1904E UV — UV Roll-to-Roll"

@@ -108,7 +108,7 @@ const description = tr
         <section class="cmp__block" id={`cmp-${b.family.id}`} aria-labelledby={`cmp-${b.family.id}-h`}>
           <header class="sh cmp__sh">
             <h2 class="sh__title cmp__title" id={`cmp-${b.family.id}-h`}>
-              {famShort(b.family.id, b.family.label[locale])} <span class="cmp__count mono">{b.rows.length} {t('models', locale)}</span>
+              {famShort(b.family.id, b.family.label[locale])} <span class="cmp__count mono">{b.rows.length} {b.rows.length === 1 && locale === 'en' ? 'model' : t('models', locale)}</span>
             </h2>
             <a class="sh__more" href={path(machineFamilyRoute(b.family.id), locale)}>
               {tr

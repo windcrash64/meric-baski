@@ -465,7 +465,7 @@
       "image": {
         "web": "images/a-600-pro.webp",
         "width": 712,
-        "height": 646,
+        "height": 569,
         "transparent": true,
         "original": "images/originals/a-600-pro/Ainkjet-600_Pro_1__p2_obj4.jpg",
         "originalNote": null,
@@ -474,7 +474,7 @@
           "page": 2
         },
         "sharedWith": null,
-        "treatment": "cropped from the brochure page; near-white page background removed",
+        "treatment": "cropped from the brochure page; near-white page background removed; stray brochure captions and marks removed (tools/photos/islands.mjs)",
         "alt": {
           "tr": "A-600 Pro — UV DTF",
           "en": "A-600 Pro — UV DTF"
