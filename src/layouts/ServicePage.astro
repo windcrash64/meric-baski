@@ -166,7 +166,23 @@ const FAQ_TEXT: Array<{ q: string; a: string }> = tr
       },
     ];
 
-const FAQ = FAQ_TEXT.map((f, i) => ({ ...f, id: FAQ_IDS[i] }));
+/* Answers written as "(1) … (2) …" read as a wall of text. Split them into an
+   intro, numbered steps and a closing remark. The last step keeps only its
+   own sentences; the final sentence after it is general advice, not step N. */
+function splitSteps(a: string) {
+  const parts = a.split(/\s*\(\d\)\s+/);
+  if (parts.length < 3) return { intro: a, steps: [] as string[], outro: '' };
+  const [intro, ...steps] = parts;
+  let outro = '';
+  const last = steps[steps.length - 1];
+  const m = last.match(/^(.*[.?!])\s+([A-ZÇĞİÖŞÜ][^]*)$/);
+  if (m && !/[.?!]\s+[A-ZÇĞİÖŞÜ]/.test(m[2])) { steps[steps.length - 1] = m[1]; outro = m[2]; }
+  // A step that started mid-sentence ("Sırayla: (1) üç …") still reads as its own item.
+  const cap = (x: string) => x.charAt(0).toLocaleUpperCase('tr-TR') + x.slice(1);
+  return { intro: intro.trim(), steps: steps.map(cap), outro };
+}
+
+const FAQ = FAQ_TEXT.map((f, i) => ({ ...f, id: FAQ_IDS[i], parts: splitSteps(f.a) }));
 
 const title = tr
   ? 'Teknik Servis: Kurulum, Bakım, Arıza Desteği | Maven'
@@ -269,7 +285,13 @@ const description = tr
               <h3 class="faq__q" id={item.id}>{item.q}</h3>
               <Chevron />
             </summary>
-            <div class="accordion__panel"><div><p>{item.a}</p></div></div>
+            <div class="accordion__panel"><div>
+              <p>{item.parts.intro}</p>
+              {item.parts.steps.length > 0 && (
+                <ol class="faq__steps">{item.parts.steps.map((st) => <li>{st}</li>)}</ol>
+              )}
+              {item.parts.outro && <p>{item.parts.outro}</p>}
+            </div></div>
           </details>
         ))}
       </div>
@@ -463,6 +485,37 @@ const description = tr
     color: var(--muted);
     max-width: 74ch;
     text-wrap: pretty;
+  }
+
+  .faq p:has(+ .faq__steps) {
+    padding-block-end: var(--sp-4);
+  }
+
+  .faq__steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--sp-6);
+    max-width: 74ch;
+    display: grid;
+    gap: var(--sp-3);
+  }
+
+  .faq__steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .faq__steps li::before {
+    content: counter(step);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6rem;
+    color: var(--ink);
+    font-weight: 600;
   }
 
   /* --- 4. closing band --- */
