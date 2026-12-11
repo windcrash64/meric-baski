@@ -12,12 +12,15 @@ import { path } from '../i18n/routes';
 import { FAMILY_SHORT } from '../i18n/families';
 import { t } from '../i18n/ui';
 import {
-  families, compact, bestSpeed, speedUnit, specLabel, brandName, variant, text as clean,
+  families, compact, bestSpeed, speedUnit, specLabel, specText, brandName, variant, text as clean,
   type Product,
 } from '../lib/catalogue';
 import { machineFamilyRoute, machineHref } from '../lib/product';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Picture from '../components/media/Picture.astro';
+import { productImage } from '../lib/media';
+import { inkChannels } from '../lib/ink';
 
 export interface Props {
   locale: Locale;
@@ -139,12 +142,25 @@ const description = tr
                 {b.rows.map((p, r) => (
                   <tr>
                     <th scope="row">
+                      {productImage(p.id) && (
+                        <span class="cmp__thumb" aria-hidden="true">
+                          <Picture src={productImage(p.id)!} alt="" ratio="none" fit="contain" graded={false} sizes="120px" />
+                        </span>
+                      )}
                       <a class="link code cmp__model" lang="en" href={machineHref(p, locale)}>{p.model}</a>
                       {/* Two rows share the name AJ-9060X4 UV; the variant tells them apart. */}
                       {variant(p, locale) && <span class="cmp__variant">{variant(p, locale)}</span>}
                       {brandName(p) && <span class="cmp__variant">{brandName(p)}</span>}
                     </th>
-                    {b.cols.map((c) => <td>{clean(b.cells[r][c.i] ?? '—')}</td>)}
+                    {b.cols.map((c) => {
+                      const ch = c.key === 'colors' ? inkChannels(specText(p, 'colors', 'en')) : null;
+                      return (
+                        <td>
+                          {ch && <span class="cmp__sw" aria-hidden="true">{ch.map((k) => <span class="cmp__dot" data-c={k.code} style={k.colour === 'varnish' ? undefined : `--c: ${k.colour}`} title={k[locale]}></span>)}</span>}
+                          {clean(b.cells[r][c.i] ?? (ch ? specText(p, 'colors', locale) : null) ?? '—')}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>
@@ -276,6 +292,10 @@ const description = tr
     z-index: 1;
   }
 
+  /* Every cell starts at the top of its row: the picture sits above the model
+     name, so baseline alignment put row one and the rest on different lines. */
+  .cmp__table tbody th, .cmp__table tbody td { vertical-align: top; }
+
   .cmp__table td { font-family: var(--font-sans); font-variant-numeric: tabular-nums; min-width: 8rem; }
 
   /* The code is ~20 px of text on a phone; an invisible ::before makes the
@@ -285,6 +305,21 @@ const description = tr
     position: absolute;
     inset: -13px 0;
   }
+
+  /* A small picture over the model name, so a row is recognised at a glance. */
+  .cmp__thumb {
+    display: block;
+    height: 64px;
+    margin-block-end: var(--sp-2);
+    background: #fff;
+    border: var(--border) solid var(--rule);
+  }
+  .cmp__thumb :global(picture) { height: 100%; padding: 4px; --photo-bg: #fff; }
+  .cmp__thumb :global(img) { width: 100%; height: 100%; object-fit: contain; }
+
+  .cmp__sw { display: flex; flex-wrap: wrap; gap: 3px; margin-block-end: 4px; }
+  .cmp__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.18); }
+  .cmp__dot[data-c='V'] { background: linear-gradient(135deg, #fff 0 35%, #dcdcdc 50%, #fff 65%); box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.35); }
 
   .cmp__partial { margin: 0 0 var(--sp-3); font-size: var(--step--1); color: var(--muted); }
 
@@ -300,6 +335,7 @@ const description = tr
     .cmp__table th[scope='row'],
     .cmp__table thead th:first-child { width: 7.5rem; min-width: 7.5rem; }
     .cmp__table td { min-width: 7rem; }
+    .cmp__thumb { height: 48px; }
   }
 </style>
 
