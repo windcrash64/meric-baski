@@ -33,7 +33,20 @@ const pad = Math.max(frontW, 3500) * 0.06;
 const fs = Math.max(frontW, 3500) / 24;   // ~12px labels on a 360px phone      // label size, ~constant on screen
 const dimOff = fs * 1.6;
 
-const vbFront = `${-pad} ${-frontH - pad} ${frontW + pad * 2} ${frontH + pad * 2 + dimOff + fs * 1.4}`;
+/* Labels are set in the mono face, so their width is known: 0.6 em a
+   character. The view box grows to hold them instead of letting a label
+   longer than the door, or the height figure, hang outside and get cut. */
+const textW = (str: string, size: number) => str.length * 0.6 * size;
+const doorLabel = tr ? 'Kapı 90 × 210 cm' : 'Door 90 × 210 cm';
+const hLabel = `${mm(h, locale)} mm`;
+const left = Math.max(pad, textW(doorLabel, fs * 0.9) / 2 - DOOR_W / 2 + fs * 0.3);
+const right = Math.max(pad, dimOff * 0.7 + textW(hLabel, fs) / 2 + fs * 0.3);
+/* On a long machine the labels are large next to the door and figure; when the
+   door label would run into the figure's, it goes up a line. */
+const doorRight = DOOR_W / 2 + textW(doorLabel, fs * 0.9) / 2;
+const personLeft = personX - textW('1,75 m', fs * 0.9) / 2;
+const lift = doorRight + fs * 0.4 > personLeft ? fs * 1.1 : 0;
+const vbFront = `${-left} ${-frontH - pad - fs - lift} ${frontW + left + right} ${frontH + pad + fs + lift + dimOff + fs * 1.6}`;
 
 /* ---- Top view: footprint on a 1 m floor grid -------------------------------- */
 const gridW = Math.ceil((w + 1000) / 1000) * 1000;
@@ -41,7 +54,7 @@ const gridD = Math.ceil((d + 1000) / 1000) * 1000;
 const offX = (gridW - w) / 2, offY = (gridD - d) / 2;
 const fsTop = Math.max(gridW, 3000) / 18;
 const padTop = fsTop * 1.5;
-const vbTop = `${-padTop} ${-padTop} ${gridW + padTop * 2} ${gridD + padTop * 2.4}`;
+const vbTop = `${-padTop} ${-padTop} ${gridW + padTop * 2} ${gridD + padTop * 2}`;
 const area = ((w / 1000) * (d / 1000)).toLocaleString(tr ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 1 });
 
 /* A standing figure, feet at (0,0), 1750 mm tall. Drawn once, placed with a transform. */
@@ -50,7 +63,7 @@ const PERSON = 'M-95,-1500 h190 l70,40 l40,560 l-60,10 l-40,-470 l-15,470 l-10,8
 const L = {
   front: tr ? 'Önden görünüş' : 'Front view',
   top: tr ? 'Üstten görünüş, 1 m kareler' : 'Plan view, 1 m squares',
-  door: tr ? 'Kapı 90 × 210 cm' : 'Door 90 × 210 cm',
+  door: doorLabel,
   person: '1,75 m',
   footprint: tr ? `Kapladığı alan ${m1(w, locale)} × ${m1(d, locale)} m, yaklaşık ${area} m²` : `Footprint ${m1(w, locale)} × ${m1(d, locale)} m, about ${area} m²`,
   title: tr ? `${model}: ölçekli boyut çizimi` : `${model}: scale size drawing`,
@@ -74,13 +87,13 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
         </defs>
 
         <!-- floor -->
-        <line x1={-pad} y1="0" x2={frontW + pad} y2="0" class="sd__floor" />
+        <line x1={-left} y1="0" x2={frontW + right} y2="0" class="sd__floor" />
 
         <!-- door: frame, leaf, swing -->
         <g class="sd__ref">
           <rect x={doorX} y={-DOOR_H} width={DOOR_W} height={DOOR_H} />
           <line x1={doorX + DOOR_W - 120} y1={-1000} x2={doorX + DOOR_W - 60} y2={-1000} />
-          <text x={doorX + DOOR_W / 2} y={-DOOR_H - fs * 0.6} font-size={fs * 0.9} text-anchor="middle">{L.door}</text>
+          <text x={doorX + DOOR_W / 2} y={-DOOR_H - fs * 0.6 - lift} font-size={fs * 0.9} text-anchor="middle">{L.door}</text>
         </g>
 
         <!-- person -->
@@ -106,7 +119,7 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
           <line x1={machX + w + dimOff * 0.7} y1={0} x2={machX + w + dimOff * 0.7} y2={-h} />
           <line x1={machX + w + dimOff * 0.7 - fs * 0.4} y1={-h} x2={machX + w + dimOff * 0.7 + fs * 0.4} y2={-h} />
           <line x1={machX + w + dimOff * 0.7 - fs * 0.4} y1={0} x2={machX + w + dimOff * 0.7 + fs * 0.4} y2={0} />
-          <text x={machX + w + dimOff * 0.7} y={-h - fs * 0.6} font-size={fs} text-anchor="middle">{mm(h, locale)} mm</text>
+          <text x={machX + w + dimOff * 0.7} y={-h - fs * 0.6} font-size={fs} text-anchor="middle">{hLabel}</text>
         </g>
       </svg>
       <p class="sd__cap mono">{L.front}</p>
@@ -125,9 +138,9 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
         </g>
         <rect x={offX} y={offY} width={w} height={d} class="sd__mach" fill={`url(#${uid}-hatch2)`} />
         <text x={offX + w / 2} y={offY + d / 2} font-size={fsTop} text-anchor="middle" dominant-baseline="middle" class="sd__name sd__name--plate">{mm(w, locale)} × {mm(d, locale)}</text>
-        <text x={gridW / 2} y={gridD + fsTop * 1.6} font-size={fsTop * 0.9} text-anchor="middle" class="sd__label">{L.footprint}</text>
       </svg>
       <p class="sd__cap mono">{L.top}</p>
+      <p class="sd__foot">{L.footprint}</p>
     </div>
   </div>
 </figure>
@@ -156,7 +169,6 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
     width: 100%;
     height: auto;
     max-height: 30rem;
-    overflow: visible;
     font-family: var(--font-mono);
   }
 
@@ -185,6 +197,13 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
   .sd__dim text { fill: var(--cyan-ink); font-weight: 600; }
 
   .sd__grid line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+  .sd__foot {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--step--1);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
 
   .sd__cap {
     margin: var(--sp-3) 0 0;

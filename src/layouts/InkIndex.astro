@@ -20,6 +20,9 @@ import {
 import { machineHref } from '../lib/product';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Picture from '../components/media/Picture.astro';
+import { productImage } from '../lib/media';
+import { inkChannels, type Channel } from '../lib/ink';
 
 export interface Props {
   locale: Locale;
@@ -38,6 +41,46 @@ const groups = INK_PROCESS_ORDER
   .filter((g) => g.rows.length > 0);
 
 const total = groups.reduce((n, g) => n + g.rows.length, 0);
+
+/* What each process is and what it uses up, in one line each. General facts
+   about the process (the catalogues describe the same steps), no product
+   claims: no brands, no sizes, no shelf life. */
+const PROCESS: Record<string, { what: L2; uses: L2 }> = {
+  uv: {
+    what: { tr: 'Baskıdan hemen sonra UV LED ışığıyla kürlenir; sert ve esnek yüzeye, beklemeden basılır. Beyaz ve vernik ayrı kanaldır.', en: 'Cured by UV LED light right after printing, on rigid and flexible surfaces, with no drying time. White and varnish run on their own channels.' },
+    uses: { tr: 'UV mürekkep; bazı modellerde vernik ve astar', en: 'UV ink; varnish and primer on some models' },
+  },
+  'uv-dtf': {
+    what: { tr: 'UV mürekkep A filme basılır, B filmle laminelenir; çıkan kristal etiket ısı ve pres olmadan yüzeye yapışır.', en: 'UV ink is printed on A film and laminated with B film; the crystal label sticks to a surface with no heat or press.' },
+    uses: { tr: 'UV mürekkep, A film, B film', en: 'UV ink, A film, B film' },
+  },
+  dtf: {
+    what: { tr: 'Pigment mürekkep PET filme basılır, üzerine toz serpilip eritilir, sonra kumaşa preslenir.', en: 'Pigment ink is printed on PET film, powder is spread and melted on it, then it is pressed onto fabric.' },
+    uses: { tr: 'DTF mürekkep, PET transfer filmi, toz', en: 'DTF ink, PET transfer film, powder' },
+  },
+  sublimation: {
+    what: { tr: 'Transfer kağıdına basılır; kalandır ya da pres ısısıyla polyesterin içine geçer.', en: 'Printed on transfer paper, then carried into polyester by the heat of a calender or press.' },
+    uses: { tr: 'Süblimasyon mürekkebi, transfer kağıdı', en: 'Sublimation ink, transfer paper' },
+  },
+  'eco-solvent': {
+    what: { tr: 'Rulo vinil, branda ve folyoya basılır; tabela ve araç giydirme işlerinde kullanılır.', en: 'Printed on roll vinyl, banner and film, for signage and vehicle wraps.' },
+    uses: { tr: 'Eko solvent mürekkep', en: 'Eco-solvent ink' },
+  },
+  other: {
+    what: { tr: 'Etiket ve özel baskı makineleri kendi mürekkebini kullanır; türü makineden makineye değişir.', en: 'Label and specialty machines each run their own ink; the type changes from machine to machine.' },
+    uses: { tr: 'Makineye göre', en: 'Depends on the machine' },
+  },
+};
+type L2 = { tr: string; en: string };
+
+const channelsOf = (p: Product) => inkChannels(specText(p, 'colors', 'en'));
+/* Every channel any machine in the group offers, in the house order. */
+const unionOf = (rows: Product[]) => {
+  const seen = new Map<string, Channel>();
+  for (const p of rows) for (const c of channelsOf(p) ?? []) seen.set(c.code, c);
+  return [...seen.values()];
+};
+const legend = unionOf(groups.flatMap((g) => g.rows));
 
 const cell = (p: Product, key: string) => specText(p, key, locale);
 
@@ -80,16 +123,30 @@ const description = tr
         <p class="ink-idx__lead">{INTRO[locale][0]}</p>
         <p class="ink-idx__note">{INTRO[locale][1]}</p>
       </header>
-      <ul class="ink-nav" role="list">
+      <ul class="proc" role="list">
         {groups.map((g) => (
-          <li>
-            <a href={`#ink-${g.key}`}>
-              <span>{INK_PROCESS_LABEL[g.key][locale]}</span>
-              <span class="ink-nav__n mono">{g.rows.length}</span>
+          <li class="proc__item">
+            <a class="proc__link" href={`#ink-${g.key}`}>
+              <span class="proc__top">
+                <span class="proc__name">{INK_PROCESS_LABEL[g.key][locale]}</span>
+                <span class="proc__n">{tr ? `${g.rows.length} makine` : `${g.rows.length} ${g.rows.length === 1 ? 'machine' : 'machines'}`}</span>
+              </span>
+              <span class="proc__what">{PROCESS[g.key].what[locale]}</span>
+              {unionOf(g.rows).length > 0 && (
+                <span class="sw" aria-label={(tr ? 'Renk kanalları: ' : 'Colour channels: ') + unionOf(g.rows).map((c) => c[locale]).join(', ')}>
+                  {unionOf(g.rows).map((c) => <span class="sw__dot" data-c={c.code} style={c.colour === 'varnish' ? undefined : `--c: ${c.colour}`} title={c[locale]}></span>)}
+                </span>
+              )}
+              <span class="proc__uses"><span class="proc__uses-l">{tr ? 'Tüketilen' : 'Uses'}</span> {PROCESS[g.key].uses[locale]}</span>
             </a>
           </li>
         ))}
       </ul>
+      <p class="legend" aria-hidden="true">
+        {legend.map((c) => (
+          <span class="legend__i"><span class="sw__dot" data-c={c.code} style={c.colour === 'varnish' ? undefined : `--c: ${c.colour}`}></span><b>{c.code}</b> {c[locale]}</span>
+        ))}
+      </p>
     </div>
   </div>
 
@@ -106,33 +163,31 @@ const description = tr
           <h2 id={`ink-${g.key}-h`} class="sh__title">{INK_PROCESS_LABEL[g.key][locale]}</h2>
           <p class="sh__lead">{tr ? `${g.rows.length} makine` : `${g.rows.length} ${g.rows.length === 1 ? 'machine' : 'machines'}`}</p>
         </header>
-        <div class="table-wrap">
-          <table class="spec-table ink-table">
-            <caption class="visually-hidden">{INK_PROCESS_LABEL[g.key][locale]}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{tr ? 'Makine' : 'Machine'}</th>
-                <th scope="col">{specLabel('inkType', locale)}</th>
-                <th scope="col">{specLabel('colors', locale)}</th>
-                <th scope="col">{specLabel('inkSupply', locale)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {g.rows.map((p, i) => (
-                <tr data-ink-more={i >= 3 ? '' : undefined}>
-                  <th scope="row">
-                    <a class="link code ink__model" lang="en" href={machineHref(p, locale)}>{p.model}</a>
-                    {/* Two catalogue entries share the name AJ-9060X4 UV; the variant tells them apart. */}
-                    {variant(p, locale) && <span class="ink__variant">{variant(p, locale)}</span>}
-                  </th>
-                  <td data-label={specLabel('inkType', locale)}>{cell(p, 'inkType') ?? '—'}</td>
-                  <td data-label={specLabel('colors', locale)}>{cell(p, 'colors') ?? '—'}</td>
-                  <td data-label={specLabel('inkSupply', locale)}>{cell(p, 'inkSupply') ?? '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul class="mc" role="list">
+          {g.rows.map((p, i) => {
+            const ch = channelsOf(p);
+            const img = productImage(p.id);
+            return (
+              <li class="mc__item" data-ink-more={i >= 3 ? '' : undefined}>
+                <a class="mc__media" href={machineHref(p, locale)} tabindex="-1" aria-hidden="true">
+                  {img && <Picture src={img} alt="" ratio="card" fit="contain" graded={false} sizes="(min-width: 1024px) 120px, 96px" />}
+                </a>
+                <div class="mc__body">
+                  <a class="mc__model code" lang="en" href={machineHref(p, locale)}>{p.model}</a>
+                  {variant(p, locale) && <span class="mc__variant">{variant(p, locale)}</span>}
+                  <dl class="mc__facts">
+                    <div><dt>{specLabel('inkType', locale)}</dt><dd>{cell(p, 'inkType') ?? '—'}</dd></div>
+                    <div><dt>{specLabel('colors', locale)}</dt><dd>
+                      {ch && <span class="sw sw--sm" aria-hidden="true">{ch.map((c) => <span class="sw__dot" data-c={c.code} style={c.colour === 'varnish' ? undefined : `--c: ${c.colour}`} title={c[locale]}></span>)}</span>}
+                      <span class="mc__colors">{cell(p, 'colors') ?? '—'}</span>
+                    </dd></div>
+                    {cell(p, 'inkSupply') && <div><dt>{specLabel('inkSupply', locale)}</dt><dd>{cell(p, 'inkSupply')}</dd></div>}
+                  </dl>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
         {g.rows.length > 3 && (
           <button type="button" class="ink__more" data-ink-toggle hidden>
             {tr ? `Tüm ${g.rows.length} makineyi göster` : `Show all ${g.rows.length} machines`}
@@ -151,7 +206,7 @@ const description = tr
       b.addEventListener('click', () => {
         g.setAttribute('data-ink-open', '');
         b.hidden = true;
-        const r = g.querySelector('tr[data-ink-more] a');
+        const r = g.querySelector('li[data-ink-more] .mc__model');
         r && r.focus();
       });
     });
@@ -203,73 +258,118 @@ const description = tr
 
   .ink-idx__note { margin: var(--sp-4) 0 0; max-width: 62ch; color: var(--on-ground-muted); text-wrap: pretty; }
 
-  /* The channel strip: one stop per ink process, as the home answers row. */
-  .ink-nav {
+  /* Ink types: what the process is, what it uses up, which colours. */
+  .proc {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
     margin: var(--sp-7) 0 0;
-    padding: 0 0 var(--sp-7);
+    padding: 0 0 var(--sp-8);
     list-style: none;
   }
 
-  @media (min-width: 768px) {
-    .ink-nav { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-  }
+  @media (min-width: 768px) { .proc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .proc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  .ink-nav a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+  .proc__link {
+    display: grid;
+    align-content: start;
     gap: var(--sp-3);
-    min-height: 56px;
-    padding: var(--sp-4) var(--sp-3) var(--sp-4) 0;
+    height: 100%;
+    padding: var(--sp-5);
+    border: var(--border) solid var(--rule);
     border-top: 2px solid var(--ink);
+    background: var(--paper);
     color: var(--ink);
     text-decoration: none;
-    font-weight: 600;
-    line-height: 1.2;
   }
-
-  .ink-nav li:nth-child(2n) a { padding-inline-start: var(--sp-3); }
-
-  @media (min-width: 768px) {
-    .ink-nav li:nth-child(2n) a { padding-inline-start: 0; }
-    .ink-nav li + li a { padding-inline-start: var(--sp-3); }
-  }
-
-  .ink-nav__n { font-size: var(--step--1); font-weight: 400; color: var(--muted); }
 
   @media (hover: hover) {
-    .ink-nav a:hover { background: var(--bone); }
+    .proc__link:hover { border-color: var(--ink); }
+    .proc__link:hover .proc__name { text-decoration: underline; text-underline-offset: 0.2em; }
   }
+
+  .proc__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); }
+  .proc__name { font-size: var(--step-1); font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
+  .proc__n { flex: none; font-size: var(--step--1); color: var(--muted); }
+  .proc__what { color: var(--muted); text-wrap: pretty; }
+  .proc__uses { font-size: var(--step--1); padding-top: var(--sp-3); border-top: var(--border) solid var(--rule); }
+  .proc__uses-l { font-weight: 600; margin-inline-end: var(--sp-2); }
+
+  /* Colour swatches: one dot per channel the catalogue lists. White carries a
+     ring; varnish is drawn as a clear, glossy dot. */
+  .sw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sw__dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.18);
+  }
+  .sw__dot[data-c='V'] { background: linear-gradient(135deg, #fff 0 35%, #dcdcdc 50%, #fff 65%); box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.35); }
+  .sw--sm { gap: 4px; margin-block-end: 4px; }
+  .sw--sm .sw__dot { width: 12px; height: 12px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    max-width: none;
+    margin: calc(var(--sp-8) * -0.5) 0 0;
+    padding: 0 0 var(--sp-8);
+    font-size: var(--step--2);
+    color: var(--muted);
+  }
+  .legend__i { display: inline-flex; align-items: center; gap: 6px; }
+  .legend__i .sw__dot { width: 12px; height: 12px; }
+  .legend b { color: var(--ink); font-weight: 600; }
 
   .ink-group { scroll-margin-block-start: var(--header-h-condensed); }
 
-  .ink-table { width: 100%; }
+  /* Machines per ink type: picture, model, and the three ink facts. */
+  .mc {
+    display: grid;
+    gap: 0 var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border) solid var(--hairline);
+  }
 
-  .ink-table th[scope='row'] { width: 18%; color: var(--ink); }
-  .ink-table th[scope='row'] .link { white-space: nowrap; }
-  .ink-table thead th { width: auto; font-size: var(--step--1); font-weight: 600; color: var(--on-ground); }
-  /* The code is ~20 px of text on a phone; an invisible ::before makes the
-     tap target 44 px tall without moving the row. */
-  .ink__model::before { content: ''; position: absolute; inset: -13px 0; }
-  .ink__variant { display: block; font-size: var(--step--2); color: var(--muted); margin-block-start: 2px; font-weight: 400; }
-  .ink-table td { font-family: var(--font-sans); font-variant-numeric: normal; }
+  @media (min-width: 900px) { .mc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  /* Phones: each machine becomes a short stack of labelled lines, so the
-     table never asks for sideways scrolling. */
+  .mc__item {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+    padding-block: var(--sp-5);
+    border-bottom: var(--border) solid var(--hairline);
+  }
+
+  @media (min-width: 1024px) { .mc__item { grid-template-columns: 120px minmax(0, 1fr); } }
+
+  .mc__media { display: block; background: #fff; border: var(--border) solid var(--rule); }
+  .mc__media :global(picture) { --photo-bg: #fff; }
+
+  .mc__body { display: grid; gap: 2px; min-width: 0; }
+  .mc__model { font-size: var(--step-1); font-weight: 650; color: var(--ink); text-decoration: none; justify-self: start; min-height: 32px; display: inline-flex; align-items: center; }
+  @media (hover: hover) { .mc__model:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+  .mc__variant { font-size: var(--step--1); color: var(--muted); }
+
+  .mc__facts { display: grid; gap: var(--sp-2); margin: var(--sp-3) 0 0; font-size: var(--step--1); }
+  .mc__facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--sp-3); }
+  .mc__facts dt { color: var(--on-ground-muted); }
+  .mc__facts dd { margin: 0; overflow-wrap: anywhere; }
+  .mc__colors { display: block; }
+
+  @media (max-width: 479px) {
+    .mc__facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+
+  /* Three machines per ink type on a phone; the button opens the rest. Only
+     once the script has run (data-ink-ready), so without JS every row is there. */
   @media (max-width: 767px) {
-    .ink-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .ink-table, .ink-table tbody, .ink-table tr, .ink-table th, .ink-table td { display: block; width: 100%; }
-    .ink-table tr { padding-block: var(--sp-4); border-bottom: var(--border) solid var(--hairline); }
-    .ink-table th[scope='row'], .ink-table td { padding: 0; border: 0; }
-    .ink-table th[scope='row'] { width: 100%; margin-block-end: var(--sp-2); font-size: var(--step-0); font-weight: 600; }
-    .ink-table td { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--sp-3); padding-block: 2px; }
-    .ink-table td::before { content: attr(data-label); color: var(--on-ground-muted); }
-
-    /* Three machines per ink type on a phone; the button opens the rest. Only
-       once the script has run (data-ink-ready), so without JS every row is there. */
-    .ink-group[data-ink-ready]:not([data-ink-open]) tr[data-ink-more] { display: none; }
+    .ink-group[data-ink-ready]:not([data-ink-open]) li[data-ink-more] { display: none; }
     .ink__more:not([hidden]) {
       display: flex; justify-content: center; align-items: center;
       width: 100%; min-height: 52px; margin-top: var(--sp-4);
