@@ -1,0 +1,22 @@
+---
+/**
+ * Dots and arrows under a swiped row. Pair it with a `data-pager-group`
+ * wrapper around the row (`data-pager-track`); `pagers()` in enhance.ts shows
+ * it only while the row actually scrolls, so desktop layouts that fit keep it
+ * hidden.
+ */
+import type { Locale } from '../../config/site';
+
+export interface Props {
+  locale: Locale;
+}
+
+const tr = Astro.props.locale === 'tr';
+---
+
+<div class="pager" data-pager hidden>
+  <button type="button" class="pager__btn" data-pager-prev aria-label={tr ? 'Önceki' : 'Previous'}>←</button>
+  <span class="pager__dots" data-pager-dots aria-hidden="true"></span>
+  <span class="visually-hidden" aria-live="polite" data-pager-status></span>
+  <button type="button" class="pager__btn" data-pager-next aria-label={tr ? 'Sonraki' : 'Next'}>→</button>
+</div>

@@ -17,6 +17,8 @@ import { productImage, FAMILY_PHOTO } from '../lib/media';
 import Base from './Base.astro';
 import Picture from '../components/media/Picture.astro';
 import HeroSlider from '../components/media/HeroSlider.astro';
+import Pager from '../components/ui/Pager.astro';
+import { pageOrder } from '../lib/pager';
 import ApplicationIcon from '../components/ui/ApplicationIcon.astro';
 
 export interface Props {
@@ -42,19 +44,6 @@ const HERO = HERO_IDS.map((id) => getProduct(id)!).filter((p) => p && p.image.tr
   href: machineHref(p, locale),
   alt: clean(p.image.alt[locale]),
 }));
-
-/* The swiped product-group pages fill column by column (CSS grid column
-   flow), so without help a 2 × 2 page reads 1 3 / 2 4. Each card carries its
-   place in that flow for 2-column pages (phones) and 3-column pages (tablets);
-   the page then reads in rows, left to right. DOM and tab order stay 1, 2, 3. */
-function pageOrder(i: number): string {
-  const at = (cols: number) => {
-    const per = cols * 2;
-    const k = i % per;
-    return Math.floor(i / per) * per + (k % cols) * 2 + Math.floor(k / cols);
-  };
-  return `--o2: ${at(2)}; --o3: ${at(3)}`;
-}
 
 const FAMILIES = families.map((f) => {
   const shown = f.products.filter((p) => productImage(p.id));
@@ -182,12 +171,7 @@ const description = tr
           </li>
         ))}
       </ul>
-      <div class="pager" data-pager hidden>
-        <button type="button" class="pager__btn" data-pager-prev aria-label={tr ? 'Önceki' : 'Previous'}>←</button>
-        <span class="pager__dots" data-pager-dots aria-hidden="true"></span>
-        <span class="visually-hidden" aria-live="polite" data-pager-status></span>
-        <button type="button" class="pager__btn" data-pager-next aria-label={tr ? 'Sonraki' : 'Next'}>→</button>
-      </div>
+      <Pager locale={locale} />
       </div>
     </div>
   </section>
@@ -229,12 +213,7 @@ const description = tr
           </li>
         ))}
       </ul>
-      <div class="pager" data-pager hidden>
-        <button type="button" class="pager__btn" data-pager-prev aria-label={tr ? 'Önceki' : 'Previous'}>←</button>
-        <span class="pager__dots" data-pager-dots aria-hidden="true"></span>
-        <span class="visually-hidden" aria-live="polite" data-pager-status></span>
-        <button type="button" class="pager__btn" data-pager-next aria-label={tr ? 'Sonraki' : 'Next'}>→</button>
-      </div>
+      <Pager locale={locale} />
       </div>
     </div>
   </section>
@@ -361,37 +340,6 @@ const description = tr
     .finder__quick li { flex: none; }
   }
 
-  /* --- pager (dots + arrows) under a swiped row --- */
-  .pager {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-4);
-    margin-top: var(--sp-4);
-  }
-  .pager[hidden] { display: none; }
-  .pager__dots { display: flex; gap: 6px; }
-  .pager__dots :global(i) {
-    width: 18px;
-    height: 3px;
-    background: currentColor;
-    opacity: 0.22;
-    transition: opacity var(--d-fast) var(--e-out), width var(--d-fast) var(--e-out);
-  }
-  .pager__dots :global(i[data-on]) { opacity: 1; width: 32px; }
-  .pager__btn {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: var(--border) solid currentColor;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-  .pager__btn:disabled { opacity: 0.3; cursor: default; }
-  .pager__btn:focus-visible { box-shadow: 0 0 0 3px var(--focus); outline: none; }
 
   @media (hover: hover) {
     .finder__quick a:hover { border-color: var(--ink); }

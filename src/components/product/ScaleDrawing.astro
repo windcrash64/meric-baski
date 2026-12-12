@@ -9,6 +9,7 @@
  * picture. The SVG works in millimetres, so the scale is literally 1 unit = 1 mm.
  */
 import type { Locale } from '../../config/site';
+import Pager from '../ui/Pager.astro';
 import { mm, m1, type Size } from '../../lib/dimensions';
 
 export interface Props {
@@ -74,8 +75,8 @@ const L = {
 const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
 ---
 
-<figure class="sd">
-  <div class="sd__views">
+<figure class="sd" data-pager-group>
+  <div class="sd__views swipe" data-pager-track>
     <div class="sd__view sd__view--front">
       <svg viewBox={vbFront} role="img" aria-labelledby={`${uid}-t ${uid}-d`} preserveAspectRatio="xMidYMax meet">
         <title id={`${uid}-t`}>{L.title}</title>
@@ -143,6 +144,7 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
       <p class="sd__foot">{L.footprint}</p>
     </div>
   </div>
+  <Pager locale={locale} />
 </figure>
 
 <style>
@@ -153,7 +155,13 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
     gap: var(--sp-6);
   }
 
-  @media (min-width: 1024px) {
+  /* Front and top views side by side from 768px; on phones they swipe, one
+     view a screen, instead of stacking to 1,400 px. */
+  @media (max-width: 767px) {
+    .sd__views.swipe.swipe.swipe { grid-auto-columns: 92%; align-items: start; }
+  }
+
+  @media (min-width: 768px) {
     .sd__views { grid-template-columns: 7fr 4fr; align-items: stretch; }
     .sd__view { display: flex; flex-direction: column; justify-content: space-between; }
   }
@@ -168,7 +176,9 @@ const uid = `sd-${model.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
     display: block;
     width: 100%;
     height: auto;
-    max-height: 30rem;
+    /* Capped by the screen as well, so the drawing and its caption fit one
+       laptop screen (1440 × 900 showed 1140 px of section). */
+    max-height: min(30rem, 42svh);
     font-family: var(--font-mono);
   }
 

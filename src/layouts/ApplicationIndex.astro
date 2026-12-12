@@ -28,6 +28,8 @@ import {
 } from '../lib/catalogue';
 import { machineFamilyRoute, machineHref } from '../lib/product';
 import { productImage, FAMILY_PHOTO } from '../lib/media';
+import { pageOrder } from '../lib/pager';
+import Pager from '../components/ui/Pager.astro';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import ApplicationIcon from '../components/ui/ApplicationIcon.astro';
@@ -281,14 +283,15 @@ const schema = app
             <h2 class="sh__title" id="makine">{c.machinesH}</h2>
             <a class="sh__more" href={path('machines', locale)}>{t('exploreMachines', locale)} <span aria-hidden="true">→</span></a>
           </header>
-          <ul class="mcards" role="list">
-            {shown.map((m) => {
+          <div data-pager-group>
+          <ul class="mcards pages" role="list" data-pager-track>
+            {shown.map((m, i) => {
               const img = productImage(m.id);
               return (
-                <li>
+                <li style={pageOrder(i)}>
                   <a href={machineHref(m, locale)}>
                     <span class="mcards__img">
-                      {img && <Picture src={img} alt="" ratio="card" graded={false} fit="contain" sizes="(min-width: 1024px) 22vw, 44vw" />}
+                      {img && <Picture src={img} alt="" ratio="card" graded={false} fit="contain" sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" />}
                     </span>
                     <span class="mcards__model code" lang="en">{m.model}</span>
                     <span class="mcards__meta">
@@ -300,6 +303,8 @@ const schema = app
               );
             })}
           </ul>
+          <Pager locale={locale} />
+          </div>
           <div class="fams">
             {appMachines.length > shown.length && <p class="fams__note">{c.machinesAll(appMachines.length)}</p>}
             <ul class="fams__list" role="list">
@@ -346,7 +351,8 @@ const schema = app
             <h2 class="sh__title" id="bilgi">{c.tipsH}</h2>
             <a class="sh__more" href={path('quote', locale)}>{c.sample} <span aria-hidden="true">→</span></a>
           </header>
-          <ul class="tips" role="list">
+          <div data-pager-group>
+          <ul class="tips swipe" role="list" data-pager-track>
             {copy!.faq.slice(0, 5).map((f) => (
               <li class="tip">
                 <h3 class="tip__q">{f.q}</h3>
@@ -354,6 +360,8 @@ const schema = app
               </li>
             ))}
           </ul>
+          <Pager locale={locale} />
+          </div>
         </div>
       </section>
     </>
@@ -500,6 +508,13 @@ const schema = app
   @media (min-width: 768px) { .mcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1024px) { .mcards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
+  /* Desktop: two rows of four with a flatter photo, so the eight cards fit
+     one screen; below 1100px they swipe in pages (.pages). */
+  @media (min-width: 1100px) {
+    .mcards { gap: var(--sp-4); }
+    .mcards__img :global(.ratio-card) { aspect-ratio: 2 / 1; }
+  }
+
   .mcards a {
     display: flex;
     flex-direction: column;
@@ -634,8 +649,13 @@ const schema = app
     border-top: 2px solid var(--ink);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 640px) {
     .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-8); }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .sectors { column-gap: var(--sp-6); }
+    .sectors__name { font-size: var(--step-2); }
   }
 
   .sectors a {
@@ -659,6 +679,7 @@ const schema = app
   .sectors a :global(.sectors__icon) { grid-column: 1; grid-row: 1 / span 3; color: var(--cyan-ink); margin-top: 2px; }
 
   .sectors__name { grid-column: 2; }
+
 
   .sectors__words {
     grid-column: 2;
@@ -685,6 +706,18 @@ const schema = app
   @media (hover: hover) {
     .sectors a:hover .sectors__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; text-decoration-color: var(--accent); }
     .sectors a:hover .sectors__go { transform: translateX(4px); }
+  }
+
+  /* Phones: two columns, icon above the name; the family line stays on the
+     sector page. Six sectors in three short rows instead of six tall ones. */
+  @media (max-width: 639px) {
+    .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-4); }
+    .sectors a { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-5) 0; }
+    .sectors a :global(.sectors__icon) { grid-column: 1; grid-row: auto; width: 28px; height: 28px; }
+    .sectors__name, .sectors__words { grid-column: 1; }
+    .sectors__name { font-size: var(--step-1); }
+    .sectors__words { font-size: var(--step--1); color: var(--on-ground-muted); }
+    .sectors__meta, .sectors__go { display: none; }
   }
 
   /* --- close --- */

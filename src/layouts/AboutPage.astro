@@ -25,6 +25,8 @@ import { machineFamilyName } from '../lib/product';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import Picture from '../components/media/Picture.astro';
+import Pager from '../components/ui/Pager.astro';
+import { pageOrder } from '../lib/pager';
 import { productImage, FAMILY_PHOTO } from '../lib/media';
 
 export interface Props {
@@ -132,11 +134,12 @@ const description = tr
         </p>
       </header>
 
-      <ul class="fams reveal" role="list">
-        {FAMILIES.map((f) => (
-          <li>
+      <div data-pager-group>
+      <ul class="fams pages reveal" role="list" data-pager-track>
+        {FAMILIES.map((f, i) => (
+          <li style={pageOrder(i)}>
             <a class="fams__row" href={f.href}>
-              <span class="fams__img">{f.image && <Picture src={f.image} alt="" ratio="card" graded={false} fit="contain" sizes="96px" />}</span>
+              <span class="fams__img">{f.image && <Picture src={f.image} alt="" ratio="card" graded={false} fit="contain" sizes="(max-width: 1099px) 46vw, 96px" />}</span>
               <span class="fams__name">{f.name}</span>
               <span class="fams__count mono">{f.count} {tr || f.count !== 1 ? t('models', locale) : 'model'}</span>
               <span class="arrow" aria-hidden="true">→</span>
@@ -144,6 +147,8 @@ const description = tr
           </li>
         ))}
       </ul>
+      <Pager locale={locale} />
+      </div>
 
       <p class="abt-inks reveal">
         <a class="link link--accent" href={path('inks', locale)}>
@@ -163,7 +168,8 @@ const description = tr
         </a>
       </header>
 
-      <dl class="after reveal" data-stagger>
+      <div data-pager-group>
+      <dl class="after swipe reveal" data-stagger data-pager-track>
         {AFTER.map((a) => (
           <div class="after__row">
             <dt class="after__h">{a.h}</dt>
@@ -171,6 +177,8 @@ const description = tr
           </div>
         ))}
       </dl>
+      <Pager locale={locale} />
+      </div>
     </div>
   </section>
 
@@ -315,6 +323,26 @@ const description = tr
     }
   }
 
+  /* Below 1100px the eleven families swipe as photo cards in pages (2 × 2,
+     then 3 × 2), the same shape as the home page's product groups. */
+  @media (max-width: 1099px) {
+    .fams { border-top: 0; gap: var(--gutter); }
+    .fams__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr auto;
+      align-items: start;
+      gap: var(--sp-1) var(--sp-2);
+      height: 100%;
+      padding: 0 var(--sp-4) var(--sp-4);
+      border: var(--border) solid var(--hairline);
+      background: var(--paper);
+    }
+    .fams__img { grid-column: 1 / -1; width: auto; margin-inline: calc(-1 * var(--sp-4)); margin-bottom: var(--sp-2); background: #fff; }
+    .fams__name { grid-column: 1 / -1; font-size: var(--step-0); line-height: 1.25; padding-top: var(--sp-2); }
+    .fams__count, .fams__row .arrow { align-self: end; }
+    .fams__count { grid-column: 1; }
+  }
+
   .abt-inks {
     margin-block-start: var(--sp-6);
     font-size: var(--step--1);
@@ -373,6 +401,13 @@ const description = tr
   .brands__name { font-size: var(--step-2); font-weight: 650; letter-spacing: -0.02em; }
   .brands__n { font-weight: 600; }
   .brands__fams { font-size: var(--step--1); color: var(--muted); }
+
+  /* Phones: four makers in a 2 × 2 grid instead of four stacked boxes. */
+  @media (max-width: 767px) {
+    .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+    .brands__item { padding: var(--sp-4); }
+    .brands__name { font-size: var(--step-1); }
+  }
 
   .after__h {
     font-size: var(--step-1);

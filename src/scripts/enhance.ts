@@ -437,9 +437,14 @@ function pagers(): Cleanup {
 
     let pages = 0;
     let last = -1;
+    const hasFocusable = !!track.querySelector('a[href], button, input, select, textarea, [tabindex]');
     const sync = () => {
       const scrollable = track.scrollWidth > track.clientWidth + 4;
       pager.hidden = !scrollable;
+      // A row of plain text cards has nothing to tab to, so the row itself
+      // takes focus while it scrolls (arrow keys then move it).
+      if (!hasFocusable) track.toggleAttribute('tabindex', scrollable);
+      if (scrollable && !hasFocusable) track.setAttribute('tabindex', '0');
       if (!scrollable) return;
       const w = pageW();
       const n = Math.max(1, Math.round((track.scrollWidth - track.clientWidth) / w) + 1);

@@ -21,6 +21,7 @@ import { live, path } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import Base from './Base.astro';
 import Chevron from '../components/ui/Chevron.astro';
+import Pager from '../components/ui/Pager.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 
 export interface Props {
@@ -249,7 +250,8 @@ const description = tr
         <h2 class="sh__title">{tr ? 'Neler yapıyoruz' : 'What we do'}</h2>
       </header>
 
-      <dl class="does" data-stagger>
+      <div data-pager-group>
+      <dl class="does swipe" data-stagger data-pager-track>
         {DOES.map((d) => (
           <div class="does__row reveal">
             <dt class="does__h">{d.h}</dt>
@@ -257,6 +259,8 @@ const description = tr
           </div>
         ))}
       </dl>
+      <Pager locale={locale} />
+      </div>
 
       <p class="does__note reveal">
         {tr
@@ -405,12 +409,25 @@ const description = tr
     background: var(--accent);
   }
 
+  /* Five short items: side by side from 768px (two, then three columns) so
+     the section is one screen, not five full-width rows; swiped on phones. */
   @media (min-width: 768px) {
-    .does__row {
-      grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-      align-items: baseline;
-      padding-block: var(--sp-6);
+    .does {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      border-top: 0;
     }
+    .does__row { align-content: start; border-top: var(--border) solid var(--hairline); border-bottom: 0; }
+  }
+
+  @media (min-width: 1024px) {
+    .does { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--sp-5); }
+  }
+
+  @media (max-width: 767px) {
+    .does { border-top: 0; }
+    .does__row { align-content: start; border-top: var(--border) solid var(--hairline); border-bottom: 0; }
   }
 
   .does__h {

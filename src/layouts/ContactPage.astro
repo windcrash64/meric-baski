@@ -9,6 +9,7 @@
  * letting the two copies drift.
  */
 import { SITE, type Locale } from '../config/site';
+import Pager from '../components/ui/Pager.astro';
 import { FAMILY_ROUTE, path, PLANNED, type RouteKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { machineFamilyName } from '../lib/product';
@@ -536,7 +537,8 @@ const schema = variant === 'contact'
           <header class="sh reveal">
             <h2 class="sh__title">{tr ? 'Teklifte ne yazar' : 'What the quote sets out'}</h2>
           </header>
-          <ol class="steps reveal" role="list" data-stagger>
+          <div data-pager-group>
+          <ol class="steps steps--quote swipe reveal" role="list" data-stagger data-pager-track>
             {QUOTE_LINES.map((line) => (
               <li class="step">
                 <span class="step__n mono">{line.n}</span>
@@ -547,6 +549,8 @@ const schema = variant === 'contact'
               </li>
             ))}
           </ol>
+          <Pager locale={locale} />
+          </div>
         </div>
       </section>
 
@@ -876,6 +880,27 @@ const schema = variant === 'contact'
   .step p {
     font-size: var(--step--1);
     max-width: 62ch;
+  }
+
+  /* The quote's five lines: two columns on wide screens, swiped cards on
+     phones, so the list is one screen instead of two. */
+  @media (min-width: 768px) {
+    .steps--quote { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-8); }
+    .steps--quote .step:last-child { border-bottom: 0; }
+  }
+
+  @media (max-width: 767px) {
+    .steps--quote { margin-block: var(--sp-6) 0; }
+    .steps--quote .step { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding-block: var(--sp-5); border-bottom: 0; }
+  }
+
+  /* Phones: the four ways to reach us as a 2 × 2 grid, not four tall cards. */
+  @media (max-width: 767px) {
+    .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+    .chan { padding: var(--sp-4); gap: var(--sp-2); }
+    .chan__value { font-size: var(--step-0); }
+    .chan__value--mail { font-size: var(--step--1); overflow-wrap: normal; }
+    .chan__cta { padding-block-start: var(--sp-2); }
   }
 
   .alt__mail {

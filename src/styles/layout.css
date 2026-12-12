@@ -721,3 +721,92 @@
 @media (hover: hover) {
   .chip[aria-pressed='false']:hover { border-color: var(--ink); }
 }
+
+/* --- Swiped rows -------------------------------------------------------------
+   Two shapes for card groups that would otherwise stack into several screens.
+   Selectors repeat the class so they beat a component's scoped grid rules
+   (Astro scoping lifts those to 0-2-0).
+
+   .swipe  — under 768px: one card and the edge of the next.
+   .pages  — under 700px: 2 × 2 pages; 700–1099px: 3 × 2 pages. Cards need
+             `style={pageOrder(i)}` (src/lib/pager.ts) so a page reads in rows.
+   Pair either with a `data-pager-group` wrapper, `data-pager-track` on the
+   list and <Pager /> after it. */
+@media (max-width: 767px) {
+  .swipe.swipe.swipe {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .swipe.swipe.swipe > * { scroll-snap-align: start; min-width: 0; }
+}
+
+@media (max-width: 1099px) {
+  .pages.pages.pages {
+    --cols: 2;
+    display: grid;
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+    gap: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .pages.pages.pages > * { order: var(--o2); min-width: 0; }
+  .pages.pages.pages > :nth-child(4n + 1) { scroll-snap-align: start; }
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .pages.pages.pages { --cols: 3; }
+  .pages.pages.pages > * { order: var(--o3); }
+  .pages.pages.pages > :nth-child(4n + 1) { scroll-snap-align: none; }
+  .pages.pages.pages > :nth-child(6n + 1) { scroll-snap-align: start; }
+}
+
+.swipe::-webkit-scrollbar,
+.pages::-webkit-scrollbar { display: none; }
+
+/* A scroller clips a focus ring drawn outside its cards; draw it inside. */
+@media (max-width: 1099px) {
+  :is(.swipe, .pages) :is(a, button):focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+.pager[hidden] { display: none; }
+.pager__dots { display: flex; gap: 6px; }
+.pager__dots i {
+  width: 18px;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.22;
+  transition: opacity var(--d-fast) var(--e-out), width var(--d-fast) var(--e-out);
+}
+.pager__dots i[data-on] { opacity: 1; width: 32px; }
+.pager__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--border) solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pager__btn:disabled { opacity: 0.3; cursor: default; }
+.pager__btn:focus-visible { box-shadow: 0 0 0 3px var(--focus); outline: none; }

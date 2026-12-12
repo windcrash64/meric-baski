@@ -168,7 +168,7 @@ const description = tr
             const ch = channelsOf(p);
             const img = productImage(p.id);
             return (
-              <li class="mc__item" data-ink-more={i >= 3 ? '' : undefined}>
+              <li class="mc__item" data-ink-more={i >= 3 ? '' : undefined} data-ink-far={i >= 6 ? '' : undefined}>
                 <a class="mc__media" href={machineHref(p, locale)} tabindex="-1" aria-hidden="true">
                   {img && <Picture src={img} alt="" ratio="card" fit="contain" graded={false} sizes="(min-width: 1024px) 120px, 96px" />}
                 </a>
@@ -189,7 +189,7 @@ const description = tr
           })}
         </ul>
         {g.rows.length > 3 && (
-          <button type="button" class="ink__more" data-ink-toggle hidden>
+          <button type="button" class="ink__more" data-ink-toggle data-ink-many={g.rows.length > 6 ? '' : undefined} hidden>
             {tr ? `Tüm ${g.rows.length} makineyi göster` : `Show all ${g.rows.length} machines`}
           </button>
         )}
@@ -206,7 +206,8 @@ const description = tr
       b.addEventListener('click', () => {
         g.setAttribute('data-ink-open', '');
         b.hidden = true;
-        const r = g.querySelector('li[data-ink-more] .mc__model');
+        const wide = matchMedia('(min-width: 768px)').matches;
+        const r = g.querySelector(wide ? 'li[data-ink-far] .mc__model' : 'li[data-ink-more] .mc__model');
         r && r.focus();
       });
     });
@@ -366,16 +367,27 @@ const description = tr
     .mc__facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
 
-  /* Three machines per ink type on a phone; the button opens the rest. Only
-     once the script has run (data-ink-ready), so without JS every row is there. */
+  /* Three machines per ink type on a phone, six (three rows) on wider
+     screens; the button opens the rest. UV listed 28 machines and ran to
+     3,400 px on a laptop. Only once the script has run (data-ink-ready), so
+     without JS every row is there. */
+  .ink__more { display: none; }
+  .ink__more:not([hidden]) {
+    justify-content: center; align-items: center;
+    width: 100%; min-height: 52px; margin-top: var(--sp-4);
+    border: var(--border) solid var(--ink); background: var(--paper);
+    font: inherit; font-weight: 600; color: var(--ink); cursor: pointer;
+  }
+  @media (hover: hover) { .ink__more:hover { background: var(--ink); color: var(--paper); } }
+
   @media (max-width: 767px) {
     .ink-group[data-ink-ready]:not([data-ink-open]) li[data-ink-more] { display: none; }
-    .ink__more:not([hidden]) {
-      display: flex; justify-content: center; align-items: center;
-      width: 100%; min-height: 52px; margin-top: var(--sp-4);
-      border: var(--border) solid var(--ink); background: var(--paper);
-      font: inherit; font-weight: 600; color: var(--ink); cursor: pointer;
-    }
+    .ink__more:not([hidden]) { display: flex; }
+  }
+
+  @media (min-width: 768px) {
+    .ink-group[data-ink-ready]:not([data-ink-open]) li[data-ink-far] { display: none; }
+    .ink__more[data-ink-many]:not([hidden]) { display: flex; }
   }
 
   @media (min-width: 768px) {
