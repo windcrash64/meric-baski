@@ -173,15 +173,15 @@ const description = tr
                   {img && <Picture src={img} alt="" ratio="card" fit="contain" graded={false} sizes="(min-width: 1024px) 120px, 96px" />}
                 </a>
                 <div class="mc__body">
-                  <a class="mc__model code" lang="en" href={machineHref(p, locale)}>{p.model}</a>
+                  <a class="mc__model code" lang="en" href={machineHref(p, locale)}>{p.model}</a>{' '}
                   {variant(p, locale) && <span class="mc__variant">{variant(p, locale)}</span>}
                   <dl class="mc__facts">
-                    <div><dt>{specLabel('inkType', locale)}</dt><dd>{cell(p, 'inkType') ?? '—'}</dd></div>
-                    <div><dt>{specLabel('colors', locale)}</dt><dd>
+                    <div><dt>{specLabel('inkType', locale)}</dt>{' '}<dd>{cell(p, 'inkType') ?? '—'}</dd>{' '}</div>
+                    <div><dt>{specLabel('colors', locale)}</dt>{' '}<dd>
                       {ch && <span class="sw sw--sm" aria-hidden="true">{ch.map((c) => <span class="sw__dot" data-c={c.code} style={c.colour === 'varnish' ? undefined : `--c: ${c.colour}`} title={c[locale]}></span>)}</span>}
                       <span class="mc__colors">{cell(p, 'colors') ?? '—'}</span>
-                    </dd></div>
-                    {cell(p, 'inkSupply') && <div><dt>{specLabel('inkSupply', locale)}</dt><dd>{cell(p, 'inkSupply')}</dd></div>}
+                    </dd>{' '}</div>
+                    {cell(p, 'inkSupply') && <div><dt>{specLabel('inkSupply', locale)}</dt>{' '}<dd>{cell(p, 'inkSupply')}</dd>{' '}</div>}
                   </dl>
                 </div>
               </li>
