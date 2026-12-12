@@ -27,7 +27,7 @@ import {
   inkProcess, INK_PROCESS_LABEL, INK_PROCESS_ORDER, type Product,
 } from '../lib/catalogue';
 import { machineFamilyRoute, machineHref } from '../lib/product';
-import { productImage } from '../lib/media';
+import { productImage, FAMILY_PHOTO } from '../lib/media';
 import Base from './Base.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import ApplicationIcon from '../components/ui/ApplicationIcon.astro';
@@ -82,14 +82,29 @@ function keyFigure(m: Product): string {
 }
 
 /* Eight cards, taken in turn from each family so a sector with four families
-   does not show eight flatbeds. Pictured machines first within a family. */
+   does not show eight flatbeds. Within a family: the family's pinned front-view
+   photo first, then pictured machines, and a size already shown waits until
+   every other size has had a card (A-3202UV and A-3203UV are the same 3.2 m
+   machine with a different head count; two of them read as a duplicate). */
 const CAP = 8;
+function familyQueue(key: string, id: string): Product[] {
+  const sorted = sectorProducts(key)
+    .filter((p) => p.family === id)
+    .sort((a, b) =>
+      Number(b.id === FAMILY_PHOTO[id]) - Number(a.id === FAMILY_PHOTO[id]) ||
+      Number(!!productImage(b.id)) - Number(!!productImage(a.id)));
+  const seen = new Set<string>();
+  const first: Product[] = [];
+  const later: Product[] = [];
+  for (const p of sorted) {
+    const fig = keyFigure(p);
+    if (fig && seen.has(fig)) later.push(p);
+    else { seen.add(fig); first.push(p); }
+  }
+  return [...first, ...later];
+}
 function pick(key: string): Product[] {
-  const queues = (SECTOR_FAMILIES[key] ?? []).map((id) =>
-    sectorProducts(key)
-      .filter((p) => p.family === id)
-      .sort((a, b) => Number(!!productImage(b.id)) - Number(!!productImage(a.id))),
-  );
+  const queues = (SECTOR_FAMILIES[key] ?? []).map((id) => familyQueue(key, id));
   const out: Product[] = [];
   for (let i = 0; out.length < CAP && queues.some((q) => q.length > i); i++) {
     for (const q of queues) if (q[i] && out.length < CAP) out.push(q[i]);
