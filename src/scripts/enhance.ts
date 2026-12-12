@@ -405,6 +405,82 @@ function rails(): Cleanup {
 }
 
 /* -------------------------------------------------------------------------
+   Pagers.
+
+   A swiped row that moves a page at a time (home: product groups, after-sale
+   cards). CSS does the swipe and the snap with no JS; this adds the dots, the
+   arrows and a spoken "2 / 3". A page is the visible width plus one gap. When
+   the row fits (desktop), the pager stays hidden.
+   ------------------------------------------------------------------------- */
+function pagers(): Cleanup {
+  const disposers: Cleanup[] = [];
+  const tr = document.documentElement.lang === 'tr';
+
+  document.querySelectorAll<HTMLElement>('[data-pager-group]').forEach((group) => {
+    const track = group.querySelector<HTMLElement>('[data-pager-track]');
+    const pager = group.querySelector<HTMLElement>('[data-pager]');
+    const dots = group.querySelector<HTMLElement>('[data-pager-dots]');
+    const status = group.querySelector<HTMLElement>('[data-pager-status]');
+    const prev = group.querySelector<HTMLButtonElement>('[data-pager-prev]');
+    const next = group.querySelector<HTMLButtonElement>('[data-pager-next]');
+    if (!track || !pager || !dots || !prev || !next) return;
+
+    const pageW = () => {
+      const first = track.firstElementChild as HTMLElement | null;
+      const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
+      // Single-card rows (after-sale on phones) page by one card.
+      if (first && first.getBoundingClientRect().width > track.clientWidth * 0.6) {
+        return first.getBoundingClientRect().width + gap;
+      }
+      return track.clientWidth + gap;
+    };
+
+    let pages = 0;
+    let last = -1;
+    const sync = () => {
+      const scrollable = track.scrollWidth > track.clientWidth + 4;
+      pager.hidden = !scrollable;
+      if (!scrollable) return;
+      const w = pageW();
+      const n = Math.max(1, Math.round((track.scrollWidth - track.clientWidth) / w) + 1);
+      if (n !== pages) {
+        pages = n;
+        dots.replaceChildren(...Array.from({ length: n }, () => document.createElement('i')));
+        last = -1;
+      }
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      const cur = atEnd ? n - 1 : Math.min(n - 1, Math.round(track.scrollLeft / w));
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = atEnd;
+      if (cur !== last) {
+        [...dots.children].forEach((d, i) => d.toggleAttribute('data-on', i === cur));
+        if (status && last !== -1) status.textContent = (tr ? 'Sayfa ' : 'Page ') + (cur + 1) + ' / ' + n;
+        last = cur;
+      }
+    };
+
+    const go = (dir: number) => track.scrollBy({ left: pageW() * dir, behavior: reduced() ? 'auto' : 'smooth' });
+    const onPrev = () => go(-1);
+    const onNext = () => go(1);
+    prev.addEventListener('click', onPrev);
+    next.addEventListener('click', onNext);
+    track.addEventListener('scroll', sync, { passive: true });
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(sync) : null;
+    ro?.observe(track);
+    sync();
+
+    disposers.push(() => {
+      prev.removeEventListener('click', onPrev);
+      next.removeEventListener('click', onNext);
+      track.removeEventListener('scroll', sync);
+      ro?.disconnect();
+    });
+  });
+
+  return () => disposers.forEach((d) => d());
+}
+
+/* -------------------------------------------------------------------------
    Hero slider.
 
    Autoplays because the design calls for a rotating hero, which makes the
@@ -555,7 +631,7 @@ function boot() {
   cleanups.forEach((c) => c());
   cleanups = [
     reveals(), header(), mobileNav(), counters(),
-    galleries(), marquees(), heroSlider(), rails(),
+    galleries(), marquees(), heroSlider(), rails(), pagers(),
   ];
 }
 

@@ -43,6 +43,19 @@ const HERO = HERO_IDS.map((id) => getProduct(id)!).filter((p) => p && p.image.tr
   alt: clean(p.image.alt[locale]),
 }));
 
+/* The swiped product-group pages fill column by column (CSS grid column
+   flow), so without help a 2 × 2 page reads 1 3 / 2 4. Each card carries its
+   place in that flow for 2-column pages (phones) and 3-column pages (tablets);
+   the page then reads in rows, left to right. DOM and tab order stay 1, 2, 3. */
+function pageOrder(i: number): string {
+  const at = (cols: number) => {
+    const per = cols * 2;
+    const k = i % per;
+    return Math.floor(i / per) * per + (k % cols) * 2 + Math.floor(k / cols);
+  };
+  return `--o2: ${at(2)}; --o3: ${at(3)}`;
+}
+
 const FAMILIES = families.map((f) => {
   const shown = f.products.filter((p) => productImage(p.id));
   const rep = shown.find((p) => p.id === FAMILY_PHOTO[f.id]) ?? shown.find((p) => p.image.transparent) ?? shown[0];
@@ -152,14 +165,15 @@ const description = tr
         <h2 class="sh__title">{tr ? 'Ürün grupları' : 'Product groups'}</h2>
         <a class="sh__more" href={path('machines', locale)}>{tr ? `Tüm ${products.length} model` : `All ${products.length} models`} <span aria-hidden="true">→</span></a>
       </header>
-      <ul class="fgrid" role="list">
-        {FAMILIES.map((f) => (
-          <li class="ftile">
+      <div data-pager-group>
+      <ul class="fgrid" role="list" data-pager-track>
+        {FAMILIES.map((f, i) => (
+          <li class="ftile" style={pageOrder(i)}>
             <a class="ftile__link" href={path(FAMILY_ROUTE[f.key as keyof typeof FAMILY_ROUTE], locale)}>
               <span class="ftile__media">
                 {f.image && (
                   <Picture src={f.image} alt="" ratio="card" graded={false} fit="contain"
-                           sizes="(min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 28vw, 44vw" />
+                           sizes="(min-width: 1100px) 15vw, (min-width: 700px) 30vw, 46vw" />
                 )}
               </span>
               <span class="ftile__name">{f.name}</span>
@@ -168,6 +182,13 @@ const description = tr
           </li>
         ))}
       </ul>
+      <div class="pager" data-pager hidden>
+        <button type="button" class="pager__btn" data-pager-prev aria-label={tr ? 'Önceki' : 'Previous'}>←</button>
+        <span class="pager__dots" data-pager-dots aria-hidden="true"></span>
+        <span class="visually-hidden" aria-live="polite" data-pager-status></span>
+        <button type="button" class="pager__btn" data-pager-next aria-label={tr ? 'Sonraki' : 'Next'}>→</button>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -199,7 +220,8 @@ const description = tr
         <h2 class="sh__title">{tr ? 'Satıştan sonra' : 'After the sale'}</h2>
         <a class="sh__more" href={path('service', locale)}>{tr ? 'Teknik servis' : 'Technical service'} <span aria-hidden="true">→</span></a>
       </header>
-      <ul class="svc" role="list">
+      <div data-pager-group>
+      <ul class="svc" role="list" data-pager-track>
         {SERVICES.map((s) => (
           <li class="svc__item">
             <h3 class="svc__h"><a href={s.href}>{s.h}</a></h3>
@@ -207,6 +229,13 @@ const description = tr
           </li>
         ))}
       </ul>
+      <div class="pager" data-pager hidden>
+        <button type="button" class="pager__btn" data-pager-prev aria-label={tr ? 'Önceki' : 'Previous'}>←</button>
+        <span class="pager__dots" data-pager-dots aria-hidden="true"></span>
+        <span class="visually-hidden" aria-live="polite" data-pager-status></span>
+        <button type="button" class="pager__btn" data-pager-next aria-label={tr ? 'Sonraki' : 'Next'}>→</button>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -255,6 +284,9 @@ const description = tr
     display: grid;
     gap: var(--sp-7) var(--gutter);
   }
+
+  /* The phone chip row scrolls; without this it widens its column instead. */
+  .finder__inner > * { min-width: 0; }
 
   @media (min-width: 1024px) {
     .finder__inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; }
@@ -315,6 +347,52 @@ const description = tr
 
   @media (pointer: coarse) { .finder__quick a { min-height: 44px; } }
 
+  @media (max-width: 639px) {
+    .finder { padding-block: var(--sp-7); }
+    .finder__quick {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    }
+    .finder__quick::-webkit-scrollbar { display: none; }
+    .finder__quick li { flex: none; }
+  }
+
+  /* --- pager (dots + arrows) under a swiped row --- */
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-top: var(--sp-4);
+  }
+  .pager[hidden] { display: none; }
+  .pager__dots { display: flex; gap: 6px; }
+  .pager__dots :global(i) {
+    width: 18px;
+    height: 3px;
+    background: currentColor;
+    opacity: 0.22;
+    transition: opacity var(--d-fast) var(--e-out), width var(--d-fast) var(--e-out);
+  }
+  .pager__dots :global(i[data-on]) { opacity: 1; width: 32px; }
+  .pager__btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: var(--border) solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .pager__btn:disabled { opacity: 0.3; cursor: default; }
+  .pager__btn:focus-visible { box-shadow: 0 0 0 3px var(--focus); outline: none; }
+
   @media (hover: hover) {
     .finder__quick a:hover { border-color: var(--ink); }
   }
@@ -353,8 +431,41 @@ const description = tr
     list-style: none;
   }
 
-  @media (min-width: 768px) { .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .fgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* Eleven families. Below 1100px they swipe in pages (2 × 2 on phones,
+     3 × 2 on tablets) instead of a column of squares five screens long; from
+     1100px all eleven sit in two rows of six, one screen high. The track is a
+     column-flow grid, so a page is just N columns and snap lands on the first
+     card of each page. */
+  @media (max-width: 1099px) {
+    .fgrid {
+      --cols: 2;
+      grid-template-columns: none;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .fgrid::-webkit-scrollbar { display: none; }
+    .fgrid > li { order: var(--o2); }
+    .fgrid > li:nth-child(4n + 1) { scroll-snap-align: start; }
+    /* Focus ring drawn inside: the scroller clips anything outside the card. */
+    .ftile__link:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+  }
+
+  @media (min-width: 700px) and (max-width: 1099px) {
+    .fgrid { --cols: 3; }
+    .fgrid > li { order: var(--o3); }
+    .fgrid > li:nth-child(4n + 1) { scroll-snap-align: none; }
+    .fgrid > li:nth-child(6n + 1) { scroll-snap-align: start; }
+  }
+
+  @media (min-width: 1100px) {
+    .fgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-4); }
+    .fgrid .ftile__name { font-size: var(--step-0); }
+  }
 
   .ftile__link {
     display: flex;
@@ -410,6 +521,7 @@ const description = tr
   }
 
   @media (min-width: 640px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); } }
+
   @media (min-width: 1024px) { .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   .apps__link {
@@ -438,6 +550,15 @@ const description = tr
   .apps__name { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
   .apps__words { font-size: var(--step--1); color: var(--muted); }
 
+  /* Phones: two columns, icon above the name, so six applications take three
+     short rows instead of six long ones. */
+  @media (max-width: 639px) {
+    .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-4); }
+    .apps__link { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-4) 0; }
+    .apps__link :global(.apps__icon) { grid-row: auto; width: 24px; height: 24px; }
+    .apps__name { font-size: var(--step-0); }
+  }
+
   @media (hover: hover) {
     .apps__link:hover .apps__name { text-decoration: underline; text-underline-offset: 0.2em; }
   }
@@ -449,6 +570,23 @@ const description = tr
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Phones: one card and the edge of the next, swiped, instead of four long
+     paragraphs stacked. */
+  @media (max-width: 767px) {
+    .svc {
+      grid-auto-flow: column;
+      grid-auto-columns: 82%;
+      gap: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .svc::-webkit-scrollbar { display: none; }
+    .svc__item { scroll-snap-align: start; }
+    .svc__h a:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
   }
 
   @media (min-width: 768px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

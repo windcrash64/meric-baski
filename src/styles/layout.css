@@ -107,7 +107,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--sp-3) var(--sp-7);
-  margin-block-end: clamp(var(--sp-6), 4vw, var(--sp-8));
+  margin-block-end: clamp(var(--sp-6), min(4vw, 6svh), var(--sp-8));
 }
 
 .sh__title {
